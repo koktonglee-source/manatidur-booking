@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book your stay · Manatidur</title>
+<meta name="claude:search" content="A hotel and serviced-apartment booking engine prototype in test mode. Guests pick dates and a room type, add pets, extra mattresses, early check-in, late checkout, airport transfers, hourly transport and room decoration packages, then pay. Guests can extend or cancel a booking under an Airbnb-style cancellation policy, and an admin view lists bookings, editable prices and the email outbox for guests, the hotel and outsourced vendors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1514);--ink:light-dark(#15211f,#e6eeec);--mut:light-dark(#5b6b68,#9aaba7);--pri:light-dark(#0d4f4a,#5cc2b5);--pin:light-dark(#ffffff,#062421);--hero:light-dark(#0d4f4a,#0b2b28);--acc:#e4572e;--soft:light-dark(#eef4f3,#172120);--line:light-dark(#d9e2e0,#2a3634);--card:light-dark(#ffffff,#141c1b);--ok:light-dark(#1d7a46,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.1;margin:0}h1{font-size:clamp(32px,6vw,52px);line-height:1.05}h2{font-size:24px;margin:32px 0 14px}h3{font-size:18px;margin-bottom:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--pri);color:var(--pin);font:600 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.warn{background:var(--acc);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}textarea{min-height:80px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:22px;color:var(--pri);text-decoration:none;margin-inline-end:auto}.logo span{color:var(--acc)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}.nav a.on{background:var(--soft);color:var(--pri)}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="#book"><svg width="28" height="32" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1C7.3 1 1 7.1 1 14.6 1 24.5 15 33 15 33s14-8.5 14-18.4C29 7.1 22.7 1 15 1z" fill="#F47B20"/><path d="M9 20v-7l6-4 6 4v7h-4v-5h-4v5z" fill="#fff"/></svg><span class="t">manatidur</span></a><nav class="nav" id="nav"><a href="#book" data-v="book">Book</a><a href="#manage" data-v="manage">My booking</a><a href="#admin" data-v="admin">Admin</a></nav><select id="lang" aria-label="Language" data-notr style="width:auto;min-height:40px;padding:4px 8px"></select></div></header>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding:40px 0 48px}.hero p{max-width:60ch;opacity:.9;margin:8px 0 22px}
+.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--pri);font-weight:600}.hero .tag{background:rgba(255,255,255,.15);color:#fff}
+.search{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));align-items:end}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+.rooms{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));padding-bottom:40px}
+.room{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}.room svg{display:block;width:100%;height:auto}
+.room .b{padding:16px;display:grid;gap:8px;flex:1}.room .p{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:auto;flex-wrap:wrap}.price{font-size:22px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft)}.chip.no{color:var(--acc)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px;font-size:14px}.steps b{padding:4px 10px;border-radius:99px;background:var(--soft);font-weight:500;color:var(--mut)}.steps b.on{background:var(--pri);color:var(--pin)}
+.lay{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);padding-bottom:48px}
+@media(min-width:900px){.lay{grid-template-columns:minmax(0,1fr) 360px}.lay>aside{position:sticky;top:84px;align-self:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px}.stp button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}.stp b{min-width:32px;text-align:center}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:48px}.opt input{width:20px;min-height:20px;accent-color:var(--pri);flex:none}.opt:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:10px}
+.sub{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.sum .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0}.sum .t{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-weight:700;font-size:18px}
+.err{color:var(--acc);font-weight:600;font-size:14px}.okc{color:var(--ok);font-weight:600}
+.pol{background:var(--soft);border-radius:10px;padding:12px;font-size:14px}
+.mail{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);padding:12px;border-radius:8px;margin:8px 0 0}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}summary{cursor:pointer;font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--mut);font-weight:600}
+td input,td select{min-width:70px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 8px}.tabs button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px inherit;cursor:pointer}.tabs button.on{background:var(--pri);color:var(--pin);border-color:var(--pri)}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}.badge.confirmed{background:var(--soft);color:var(--ok)}.badge.cancelled{background:var(--soft);color:var(--acc)}
+.big{font-size:30px;font-weight:700;color:var(--pri)}
+.bchips{display:flex;gap:10px;overflow-x:auto;padding:20px 0 4px;scroll-snap-type:x mandatory}.bchip{flex:none;scroll-snap-align:start;text-align:start;display:grid;gap:2px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Plus Jakarta Sans",sans-serif;cursor:pointer}.bchip span{font-size:13px;color:var(--mut)}.bchip.on{background:var(--pri);border-color:var(--pri);color:var(--pin)}.bchip.on span{color:inherit;opacity:.85}
+.lnk{background:none;border:0;color:var(--pri);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px;padding:0;margin-top:16px}
+.steps .sb{padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--pri);color:var(--pri);font:500 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:32px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.modal{position:fixed;z-index:21;inset:auto 0 0 0;max-height:92vh;display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;max-width:760px;margin:0 auto}
+@media(min-width:800px){.modal{inset:4vh 0 auto 0;border-radius:18px;max-height:92vh}}
+.mh,.mf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}.mf{border-top:1px solid var(--line);border-bottom:0}
+.mb{overflow-y:auto;padding:16px 18px}.mb svg{width:100%;height:auto;border-radius:12px}.mb h4{margin:20px 0 6px;font-size:16px}.mb ul{margin:0;padding-inline-start:20px}.mb p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}.fact{background:var(--soft);border-radius:10px;padding:10px}.fact span{display:block;font-size:13px;color:var(--mut)}
+.cov{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:var(--soft)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:14px}.gal>div{flex:0 0 100%;scroll-snap-align:start;position:relative}.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--soft)}.gal span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
+.adm{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.adm{grid-template-columns:320px minmax(0,1fr)}.alist{position:sticky;top:76px;align-self:start}}
+.ali{display:grid;gap:6px;margin-top:10px;max-height:62vh;overflow-y:auto;padding:2px}.ali button{text-align:start;display:grid;gap:2px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:48px}.ali button span{font-size:12px;color:var(--mut)}.ali button.on{border:2px solid var(--brand);background:var(--hero)}
+.fields{align-items:start}label.f{align-content:start}
+.ah{margin:22px 0 4px;font-size:15px;color:var(--pri)}.hint{font-size:12px;color:var(--mut);font-weight:500}label.f.w{grid-column:1/-1}label.f textarea{min-height:60px}
+.phs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.phs figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:6px}.phs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}.phs img.broken{outline:2px dashed var(--bad)}.phs figcaption{font-size:12px;overflow-wrap:anywhere}
+.ckg{background:var(--soft);border-radius:14px;padding:12px}.ckh{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}.ckh:first-child{margin-top:0}
+.cks{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}.ck{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;cursor:pointer}.ck input{width:20px;min-height:20px;accent-color:var(--pri);flex:none}.ck:has(input:checked){border-color:var(--pri);background:var(--hero)}
+.savebar{position:sticky;top:64px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 14px;border-radius:14px;background:var(--hero);border:2px solid var(--brand)}
+.pw{position:relative;display:block}.pw input{padding-inline-end:52px}.eye{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}.eye.on{color:var(--pri)}.eye.on .slash{display:none}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border:2px dashed var(--line);border-radius:12px;color:var(--mut);cursor:pointer;text-align:center;padding:10px;background:var(--card)}.drop b{color:var(--pri)}.drop span{font-size:12px}.drop:hover,.drop.over{border-color:var(--brand);background:var(--hero)}
+.btn.sm2{min-height:36px;padding:0 10px;font-size:13px}
+.cart{position:sticky;bottom:0;z-index:4;background:var(--hero);color:#fff;padding:12px 0;margin-top:-20px}.cart .btn{flex:none}
+</style>
+<style>
+/* Manatidur design: brand orange on white */
+:root{--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1c1b1a,#f2ede8);--mut:light-dark(#5e5a55,#b3aba3);--pri:light-dark(#b4530a,#f6a15c);--pin:light-dark(#ffffff,#1c1208);--hero:light-dark(#fff4ea,#2a1d12);--acc:light-dark(#b4530a,#f6a15c);--brand:#f47b20;--soft:light-dark(#fbf6f1,#221b15);--line:light-dark(#e8e2db,#3a312a);--card:light-dark(#ffffff,#1d1814);--ok:light-dark(#1d7a46,#6fd39a);--bad:light-dark(#b42318,#ff8a7a)}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:800;font-size:21px;letter-spacing:-.3px}.logo svg{flex:none}
+.top{box-shadow:0 1px 0 var(--line);border:0}.nav a.on{background:var(--hero);color:var(--pri);font-weight:700}
+.hero{background:var(--hero);color:var(--ink);padding:36px 0 40px}.hero h1{font-weight:800;letter-spacing:-1px}.hero p{opacity:1;color:var(--mut)}.hero .tag{background:var(--card);color:var(--pri)}
+.search{border-radius:22px;box-shadow:0 10px 30px rgba(60,40,20,.12);padding:14px;border:1px solid var(--line)}
+label.f{font-size:12px;font-weight:700;color:var(--mut)}
+.btn{border-radius:12px;font-weight:700}.btn.warn{background:var(--pri);color:var(--pin)}.btn.alt{border-color:var(--line)}
+.err{color:var(--bad)}.chip.no{color:var(--bad)}.badge.cancelled{color:var(--bad)}
+.room{border:0;background:transparent;border-radius:0;overflow:visible}.room>div:first-child svg{border-radius:16px}.room .b{padding:12px 2px 0;gap:6px}.room h3{font-size:17px;font-weight:700}.price{font-size:18px}
+.chip{border-radius:10px;padding:3px 10px;font-weight:600;font-size:12px}
+.bchip{border-radius:14px}.bchip.on{background:var(--hero);border:2px solid var(--brand);color:var(--ink)}.bchip.on span{color:var(--mut);opacity:1}
+.card{border:0;border-radius:18px;box-shadow:0 2px 14px rgba(60,40,20,.07)}
+.opt{border-radius:12px}.opt:has(input:checked){border:2px solid var(--pri);background:var(--hero)}
+.stp{border-radius:12px}.stp button{color:var(--pri)}
+.steps b,.steps .sb{border-radius:10px}.steps b.on{background:var(--pri)}
+.cart{background:var(--card);color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(60,40,20,.1)}
+.bchips{scrollbar-width:none}
+.big{color:var(--ink);font-weight:800;letter-spacing:.5px}
+.room .lnk{margin-top:0;min-height:36px}
+.top .wrap{flex-wrap:nowrap;min-height:58px;gap:8px}#lang{max-width:150px}
+@media(max-width:600px){.logo span.t{display:none}.nav{flex-wrap:nowrap;gap:0;margin-inline-start:auto}.nav a{padding:8px 7px;font-size:14px;white-space:nowrap}#lang{max-width:78px;font-size:13px;padding:4px 4px;min-height:38px!important}.top .wrap{padding:0 12px}.search{gap:8px;padding:12px}.search input,.search select{min-height:42px;padding:6px 8px}
+.hero{padding:22px 0 26px}.hero h1{font-size:28px}.hero p{display:none}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .btn{grid-column:1/-1}}
+</style>
+<main id="app"><section class="hero"><div class="wrap"><h1>Book your stay</h1><p>Loading…</p></div></section></main>
+
+<style>footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}</style>
+<footer><div class="wrap">Prototype in test mode · all prices are sample figures, editable in Admin · no real payments or emails are sent.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM '+(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const pdt=s=>{const[d,t]=s.split('T');const x=pd(d);const[h,m]=(t||'12:00').split(':').map(Number);x.setHours(h,m||0);return x};
+const fd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)};
+const nights=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const nice=s=>pd(s).toLocaleDateString((typeof LOC!=='undefined'&&LOC[LANG])||'en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const today=fd(new Date());
+
+const POL={
+ flexible:{name:'Flexible',text:'Full refund up to 24 hours before check-in. After that, the first night is non-refundable and the remaining nights are refunded.'},
+ moderate:{name:'Moderate',text:'Full refund up to 5 days before check-in. After that, the first night is non-refundable and 50% of the remaining nights is refunded.'},
+ firm:{name:'Firm',text:'Full refund up to 30 days before check-in. 50% refund from 30 to 7 days before check-in. No refund within 7 days.'},
+ strict:{name:'Strict',text:'Full refund if cancelled within 48 hours of booking and at least 14 days before check-in. 50% refund up to 7 days before check-in. No refund within 7 days.'}
+};
+const POLX='Cleaning fee and tourism tax are refunded in full if you cancel before check-in. Add-on services (transfers, transport, decoration) are refunded in full if cancelled at least 48 hours before the service time. Cancellation is not available after check-in time.';
+
+const LANGS={en:'English',zh:'简体中文',ms:'Bahasa Melayu',ja:'日本語',ko:'한국어',th:'ไทย',vi:'Tiếng Việt'};
+const LOC={en:'en-GB',zh:'zh-CN',ms:'ms-MY',ja:'ja-JP',ko:'ko-KR',th:'th-TH-u-ca-gregory',vi:'vi-VN'};
+const LI=['zh','ms','ja','ko','th','vi'];
+const TX=[
+['Book','预订','Tempah','予約','예약','จอง','Đặt phòng'],
+['My booking','我的订单','Tempahan saya','予約確認','내 예약','การจองของฉัน','Đặt chỗ của tôi'],
+['Prototype in test mode · all prices are sample figures, editable in Admin · no real payments or emails are sent.','测试版原型 · 所有价格均为示范 · 不会真实扣款或发送邮件。','Prototaip mod ujian · semua harga adalah contoh · tiada bayaran atau e-mel sebenar dihantar.','テスト版 · 料金はすべてサンプルです · 実際の決済やメール送信は行われません。','테스트 버전 · 모든 요금은 예시입니다 · 실제 결제나 이메일은 발송되지 않습니다.','ต้นแบบโหมดทดสอบ · ราคาทั้งหมดเป็นตัวอย่าง · ไม่มีการชำระเงินหรือส่งอีเมลจริง','Bản thử nghiệm · mọi giá chỉ là mẫu · không thanh toán hay gửi email thật.'],
+['Test mode · sample prices','测试模式 · 示范价格','Mod ujian · harga contoh','テストモード・サンプル料金','테스트 모드 · 예시 요금','โหมดทดสอบ · ราคาตัวอย่าง','Chế độ thử · giá mẫu'],
+['Find your stay in Malaysia','在马来西亚找到理想住处','Cari penginapan anda di Malaysia','マレーシアで泊まる場所を探す','말레이시아 숙소 찾기','ค้นหาที่พักในมาเลเซีย','Tìm chỗ ở tại Malaysia'],
+['Stay with Manatidur','入住 Manatidur','Menginap bersama Manatidur','Manatidurに泊まろう','Manatidur와 함께하는 숙박','พักกับ Manatidur','Lưu trú cùng Manatidur'],
+['Pick your dates and building, add as many rooms as you need, then add transfers, decoration and other extras in one booking.','选择日期和楼盘，需要几间房就加几间，再一并加上接送、布置等附加服务。','Pilih tarikh dan bangunan, tambah seberapa banyak bilik yang anda perlukan, kemudian tambah pengangkutan, hiasan dan lain-lain dalam satu tempahan.','日程と建物を選び、必要な部屋数を追加して、送迎やデコレーションなどもまとめて予約できます。','날짜와 건물을 고르고 필요한 만큼 객실을 담은 뒤, 픽업·장식 등 추가 옵션까지 한 번에 예약하세요.','เลือกวันและอาคาร เพิ่มห้องได้ตามต้องการ แล้วเพิ่มรถรับส่ง การตกแต่ง และบริการอื่นๆ ในการจองเดียว','Chọn ngày và tòa nhà, thêm bao nhiêu phòng tùy ý, rồi thêm đưa đón, trang trí và dịch vụ khác trong một lần đặt.'],
+['Check-in','入住','Daftar masuk','チェックイン','체크인','เช็คอิน','Nhận phòng'],
+['Checkout','退房','Daftar keluar','チェックアウト','체크아웃','เช็คเอาท์','Trả phòng'],
+['Adults','成人','Dewasa','大人','성인','ผู้ใหญ่','Người lớn'],
+['Children','儿童','Kanak-kanak','子ども','어린이','เด็ก','Trẻ em'],
+['Region','地区','Kawasan','エリア','지역','ภูมิภาค','Khu vực'],
+['All regions','所有地区','Semua kawasan','すべてのエリア','전체 지역','ทุกภูมิภาค','Tất cả khu vực'],
+['Property type','房源类型','Jenis hartanah','施設タイプ','숙소 유형','ประเภทที่พัก','Loại chỗ ở'],
+['All properties','所有房源','Semua hartanah','すべての施設','전체 숙소','ที่พักทั้งหมด','Tất cả chỗ ở'],
+['Room type','房型','Jenis bilik','部屋タイプ','객실 유형','ประเภทห้อง','Loại phòng'],
+['All room types','所有房型','Semua jenis bilik','すべての部屋タイプ','전체 객실 유형','ทุกประเภทห้อง','Tất cả loại phòng'],
+['Search','搜索','Cari','検索','검색','ค้นหา','Tìm kiếm'],
+['Klang Valley','巴生谷','Lembah Klang','クランバレー','클랑 밸리','หุบเขากลัง','Thung lũng Klang'],
+['Negeri Sembilan','森美兰','Negeri Sembilan','ヌグリ・スンビラン','느그리슴빌란','เนกรีเซมบีลัน','Negeri Sembilan'],
+['Condo / serviced apartment','公寓 / 服务式公寓','Kondo / pangsapuri servis','コンドミニアム / サービスアパート','콘도 / 서비스드 아파트','คอนโด / เซอร์วิสอพาร์ตเมนต์','Căn hộ / căn hộ dịch vụ'],
+['Hotel','酒店','Hotel','ホテル','호텔','โรงแรม','Khách sạn'],
+['Resort / nature stay','度假村 / 自然民宿','Resort / penginapan alam','リゾート / 自然の宿','리조트 / 자연 숙소','รีสอร์ท / ที่พักธรรมชาติ','Khu nghỉ dưỡng / lưu trú thiên nhiên'],
+['Studio','开放式单间','Studio','スタジオ','스튜디오','สตูดิโอ','Studio'],
+['3+ bedrooms','3 房以上','3+ bilik tidur','3ベッドルーム以上','침실 3개 이상','3 ห้องนอนขึ้นไป','Từ 3 phòng ngủ'],
+['Hotel room','酒店客房','Bilik hotel','ホテル客室','호텔 객실','ห้องพักโรงแรม','Phòng khách sạn'],
+['Hotel suite','酒店套房','Suite hotel','ホテルスイート','호텔 스위트','ห้องสวีทโรงแรม','Phòng suite khách sạn'],
+['Nature stay','自然民宿','Penginapan alam','自然の宿','자연 숙소','ที่พักธรรมชาติ','Lưu trú thiên nhiên'],
+['Only show available','只显示有空房','Tunjuk yang tersedia sahaja','空室のみ表示','예약 가능만 보기','แสดงเฉพาะที่ว่าง','Chỉ hiện phòng trống'],
+['No property matches these filters. Try another region, property or room type.','没有符合条件的房源，请换个地区、房源类型或房型。','Tiada hartanah sepadan. Cuba kawasan, jenis hartanah atau jenis bilik lain.','条件に合う施設がありません。エリアや施設・部屋タイプを変えてお試しください。','조건에 맞는 숙소가 없습니다. 다른 지역이나 숙소·객실 유형을 선택해 보세요.','ไม่พบที่พักที่ตรงกับตัวกรอง ลองเปลี่ยนภูมิภาค ประเภทที่พัก หรือประเภทห้อง','Không có chỗ ở phù hợp. Hãy thử khu vực, loại chỗ ở hoặc loại phòng khác.'],
+['Pets allowed','可带宠物','Haiwan peliharaan dibenarkan','ペット可','반려동물 동반 가능','อนุญาตสัตว์เลี้ยง','Cho phép thú cưng'],
+['No pets','不可带宠物','Tiada haiwan peliharaan','ペット不可','반려동물 불가','ห้ามนำสัตว์เลี้ยง','Không nhận thú cưng'],
+['Details to confirm','资料待确认','Butiran akan disahkan','詳細確認中','세부 정보 확인 중','รอยืนยันรายละเอียด','Đang xác nhận chi tiết'],
+['Flexible','灵活','Fleksibel','柔軟','유연','ยืดหยุ่น','Linh hoạt'],
+['Moderate','适中','Sederhana','普通','보통','ปานกลาง','Trung bình'],
+['Firm','严格','Tegas','やや厳しい','엄격','เข้มงวด','Chặt chẽ'],
+['Strict','非常严格','Ketat','厳しい','매우 엄격','เข้มงวดมาก','Nghiêm ngặt'],
+['View details →','查看详情 →','Lihat butiran →','詳細を見る →','상세 보기 →','ดูรายละเอียด →','Xem chi tiết →'],
+['/ night','/ 晚','/ malam','/ 泊','/ 박','/ คืน','/ đêm'],
+['Available','有空房','Tersedia','空室あり','예약 가능','ว่าง','Còn phòng'],
+['Sold out for these dates','这些日期已满房','Penuh untuk tarikh ini','この日程は満室です','해당 날짜는 매진','เต็มในวันที่เลือก','Hết phòng vào ngày này'],
+['Add','添加','Tambah','追加','추가','เพิ่ม','Thêm'],
+['Add this room','添加此房','Tambah bilik ini','この部屋を追加','이 객실 추가','เพิ่มห้องนี้','Thêm phòng này'],
+['Clear','清空','Kosongkan','クリア','비우기','ล้าง','Xóa hết'],
+['Continue','继续','Teruskan','次へ','계속','ดำเนินการต่อ','Tiếp tục'],
+['Back','返回','Kembali','戻る','뒤로','กลับ','Quay lại'],
+['← Back to rooms','← 返回选房','← Kembali ke bilik','← 部屋選択に戻る','← 객실 선택으로','← กลับไปเลือกห้อง','← Quay lại chọn phòng'],
+['← Back to extras','← 返回附加服务','← Kembali ke tambahan','← 追加オプションに戻る','← 추가 옵션으로','← กลับไปบริการเสริม','← Quay lại dịch vụ thêm'],
+['Rooms','选房','Bilik','部屋','객실','ห้องพัก','Phòng'],
+['Extras','附加服务','Tambahan','追加オプション','추가 옵션','บริการเสริม','Dịch vụ thêm'],
+['Details & pay','资料与付款','Butiran & bayaran','情報入力・お支払い','정보 입력·결제','รายละเอียดและชำระเงิน','Thông tin & thanh toán'],
+['Confirmed','已确认','Disahkan','確定','확정','ยืนยันแล้ว','Đã xác nhận'],
+['Cancelled','已取消','Dibatalkan','キャンセル済み','취소됨','ยกเลิกแล้ว','Đã hủy'],
+['Sample details from the current listing, to confirm in Admin. Photos will come from the property.','资料取自现有房源，仅供示范。照片将由房源提供。','Butiran contoh daripada senarai semasa. Foto akan disediakan oleh hartanah.','現在の掲載情報に基づくサンプルです。写真は施設から提供されます。','현재 게시 정보 기반 예시입니다. 사진은 숙소에서 제공됩니다.','รายละเอียดตัวอย่างจากประกาศปัจจุบัน รูปภาพจะมาจากที่พัก','Thông tin mẫu từ tin đăng hiện tại. Ảnh sẽ do chỗ ở cung cấp.'],
+['Size','面积','Saiz','広さ','크기','ขนาด','Diện tích'],
+['Bedrooms','卧室','Bilik tidur','ベッドルーム','침실','ห้องนอน','Phòng ngủ'],
+['Bathrooms','浴室','Bilik air','バスルーム','욕실','ห้องน้ำ','Phòng tắm'],
+['Beds','床','Katil','ベッド','침대','เตียง','Giường'],
+['Sleeps','可住','Muatan','定員','수용 인원','พักได้','Sức chứa'],
+['Great for','适合','Sesuai untuk','おすすめ','추천 대상','เหมาะสำหรับ','Phù hợp cho'],
+['About this home','房源介绍','Tentang kediaman ini','この宿について','숙소 소개','เกี่ยวกับที่พักนี้','Về chỗ ở này'],
+['In the room','房内设施','Dalam bilik','室内設備','객실 내 시설','ในห้องพัก','Trong phòng'],
+['Building facilities','楼内设施','Kemudahan bangunan','館内設備','건물 시설','สิ่งอำนวยความสะดวกในอาคาร','Tiện ích tòa nhà'],
+['Parking','停车','Tempat letak kereta','駐車場','주차','ที่จอดรถ','Đỗ xe'],
+['House rules','房屋规则','Peraturan rumah','ハウスルール','이용 규칙','กฎของที่พัก','Nội quy'],
+['Location','位置','Lokasi','場所','위치','ที่ตั้ง','Vị trí'],
+['Price & policy','价格与政策','Harga & polisi','料金とポリシー','요금 및 정책','ราคาและนโยบาย','Giá & chính sách'],
+['Exact address is shared after booking.','预订后提供详细地址。','Alamat tepat dikongsi selepas tempahan.','正確な住所はご予約後にお知らせします。','정확한 주소는 예약 후 안내됩니다.','แจ้งที่อยู่ที่แน่นอนหลังการจอง','Địa chỉ chính xác sẽ được gửi sau khi đặt.'],
+['Open in Google Maps','在 Google 地图打开','Buka dalam Google Maps','Googleマップで開く','Google 지도에서 열기','เปิดใน Google Maps','Mở trên Google Maps'],
+['No smoking','禁止吸烟','Dilarang merokok','禁煙','금연','ห้ามสูบบุหรี่','Không hút thuốc'],
+['No parties or events','禁止派对或活动','Tiada parti atau acara','パーティー・イベント禁止','파티 및 행사 금지','ห้ามจัดปาร์ตี้หรืองานรื่นเริง','Không tổ chức tiệc hay sự kiện'],
+['Quiet hours 10 PM – 8 AM','安静时间：晚上10点至早上8点','Waktu senyap 10 malam – 8 pagi','静粛時間 22時〜8時','조용한 시간 오후 10시~오전 8시','ช่วงเวลาเงียบ 22:00–08:00','Giờ yên tĩnh 22:00 – 8:00'],
+['Fibre Wi-Fi','光纤 Wi-Fi','Wi-Fi gentian optik','光回線Wi-Fi','광랜 Wi-Fi','Wi-Fi ไฟเบอร์','Wi-Fi cáp quang'],
+['Air-conditioning','空调','Penghawa dingin','エアコン','에어컨','เครื่องปรับอากาศ','Điều hòa'],
+['Kitchen','厨房','Dapur','キッチン','주방','ห้องครัว','Bếp'],
+['Washer','洗衣机','Mesin basuh','洗濯機','세탁기','เครื่องซักผ้า','Máy giặt'],
+['TV','电视','TV','テレビ','TV','ทีวี','TV'],
+['Iron','熨斗','Seterika','アイロン','다리미','เตารีด','Bàn ủi'],
+['Hair dryer','吹风机','Pengering rambut','ドライヤー','헤어드라이어','ไดร์เป่าผม','Máy sấy tóc'],
+['Essentials','基本用品','Kelengkapan asas','アメニティ','기본 용품','ของใช้จำเป็น','Đồ dùng cơ bản'],
+['Minibar','迷你吧','Minibar','ミニバー','미니바','มินิบาร์','Minibar'],
+['Kitchenette: microwave & sink (no cooking)','小厨房：微波炉和水槽（不可煮食）','Dapur kecil: ketuhar gelombang mikro & sinki (tiada memasak)','簡易キッチン：電子レンジ・シンク（調理不可）','간이 주방: 전자레인지 및 싱크대 (조리 불가)','ครัวเล็ก: ไมโครเวฟและอ่างล้าง (ห้ามทำอาหาร)','Bếp nhỏ: lò vi sóng & bồn rửa (không nấu ăn)'],
+['Pool','泳池','Kolam renang','プール','수영장','สระว่ายน้ำ','Hồ bơi'],
+['Pool (access card required)','泳池（需门卡）','Kolam renang (perlu kad akses)','プール（カードキー必要）','수영장 (출입 카드 필요)','สระว่ายน้ำ (ต้องใช้คีย์การ์ด)','Hồ bơi (cần thẻ ra vào)'],
+['Gym','健身房','Gimnasium','ジム','헬스장','ฟิตเนส','Phòng gym'],
+['Fast check-in, no deposit','快速入住，免押金','Daftar masuk pantas, tiada deposit','スピードチェックイン・デポジット不要','빠른 체크인, 보증금 없음','เช็คอินรวดเร็ว ไม่ต้องวางมัดจำ','Nhận phòng nhanh, không cần cọc'],
+['Free parking on premises','免费停车场','Tempat letak kereta percuma di premis','敷地内無料駐車場','구내 무료 주차','ที่จอดรถฟรีในที่พัก','Đỗ xe miễn phí trong khuôn viên'],
+['Couples','情侣','Pasangan','カップル','커플','คู่รัก','Cặp đôi'],
+['Business travellers','商务旅客','Pengembara perniagaan','ビジネス客','출장객','นักเดินทางเพื่อธุรกิจ','Khách công tác'],
+['Solo travellers','独自旅行者','Pengembara solo','一人旅','혼자 여행','นักเดินทางคนเดียว','Khách đi một mình'],
+['Families','家庭','Keluarga','ファミリー','가족','ครอบครัว','Gia đình'],
+['Friends travelling together','朋友结伴出游','Rakan melancong bersama','友人グループ','친구와 함께','เพื่อนที่เดินทางด้วยกัน','Nhóm bạn đi cùng nhau'],
+['Long stays','长住','Penginapan jangka panjang','長期滞在','장기 숙박','พักระยะยาว','Lưu trú dài ngày'],
+['2-pax dual-key','2 人双钥匙房','Dwi-kunci 2 orang','2名・デュアルキー','2인 듀얼키','ดูอัลคีย์ 2 ท่าน','Căn hai chìa 2 khách'],
+['2-pax dual-key studio','2 人双钥匙开放式单间','Studio dwi-kunci 2 orang','2名・デュアルキースタジオ','2인 듀얼키 스튜디오','สตูดิโอดูอัลคีย์ 2 ท่าน','Studio hai chìa 2 khách'],
+['2-pax suite','2 人套房','Suite 2 orang','2名・スイート','2인 스위트','ห้องสวีท 2 ท่าน','Suite 2 khách'],
+['2–4-pax suite','2–4 人套房','Suite 2–4 orang','2〜4名・スイート','2~4인 스위트','ห้องสวีท 2–4 ท่าน','Suite 2–4 khách'],
+['2–6-pax suite','2–6 人套房','Suite 2–6 orang','2〜6名・スイート','2~6인 스위트','ห้องสวีท 2–6 ท่าน','Suite 2–6 khách'],
+['2-pax studio','2 人开放式单间','Studio 2 orang','2名・スタジオ','2인 스튜디오','สตูดิโอ 2 ท่าน','Studio 2 khách'],
+['1 queen bed','1 张大床（Queen）','1 katil queen','クイーンベッド1台','퀸 침대 1개','เตียงควีน 1 เตียง','1 giường queen'],
+['2 single beds','2 张单人床','2 katil bujang','シングルベッド2台','싱글 침대 2개','เตียงเดี่ยว 2 เตียง','2 giường đơn'],
+['1 bed','1 张床','1 katil','ベッド1台','침대 1개','1 เตียง','1 giường'],
+['1 king bed','1 张特大床（King）','1 katil king','キングベッド1台','킹 침대 1개','เตียงคิง 1 เตียง','1 giường king'],
+['living & dining area','客厅与用餐区','ruang tamu & makan','リビング・ダイニング','거실 및 식사 공간','ห้องนั่งเล่นและรับประทานอาหาร','phòng khách & khu ăn uống'],
+['Queen bed with bathtub','大床，附浴缸','Katil queen dengan tab mandi','クイーンベッド・バスタブ付き','퀸 침대, 욕조 포함','เตียงควีน พร้อมอ่างอาบน้ำ','Giường queen, có bồn tắm'],
+['Queen bed, separate living area','大床，独立客厅','Katil queen, ruang tamu berasingan','クイーンベッド・独立リビング','퀸 침대, 별도 거실','เตียงควีน แยกห้องนั่งเล่น','Giường queen, phòng khách riêng'],
+['Ask for details','请咨询详情','Tanya untuk butiran','詳細はお問い合わせください','문의해 주세요','สอบถามรายละเอียด','Liên hệ để biết chi tiết'],
+['Add extras to your stay','为您的住宿添加附加服务','Tambah pilihan untuk penginapan anda','追加オプションを選ぶ','숙박 추가 옵션 선택','เพิ่มบริการเสริมให้การเข้าพัก','Thêm dịch vụ cho kỳ nghỉ'],
+['Guests, pets & bedding','客人、宠物与床铺','Tetamu, haiwan & tempat tidur','ゲスト・ペット・寝具','투숙객, 반려동물, 침구','ผู้เข้าพัก สัตว์เลี้ยง และที่นอน','Khách, thú cưng & giường'],
+['Pets','宠物','Haiwan peliharaan','ペット','반려동물','สัตว์เลี้ยง','Thú cưng'],
+['Pets are not allowed in one or more of your rooms','您所选的房间中有不可带宠物的房间','Haiwan tidak dibenarkan di sekurang-kurangnya satu bilik anda','選択した部屋の一部はペット不可です','선택한 객실 중 반려동물 불가 객실이 있습니다','มีห้องที่เลือกไว้ที่ไม่อนุญาตสัตว์เลี้ยง','Có phòng bạn chọn không nhận thú cưng'],
+['Extra mattress','加床垫','Tilam tambahan','追加マットレス','추가 매트리스','ที่นอนเสริม','Nệm phụ'],
+['each adds 1 guest','每张多住 1 人','setiap satu tambah 1 tetamu','1枚につき1名追加','1개당 1명 추가','เพิ่มได้ 1 คนต่อชิ้น','mỗi nệm thêm 1 khách'],
+['Not available','不提供','Tidak tersedia','利用不可','이용 불가','ไม่มีให้บริการ','Không có'],
+['Check-in & checkout time','入住与退房时间','Masa daftar masuk & keluar','チェックイン・チェックアウト時間','체크인·체크아웃 시간','เวลาเช็คอินและเช็คเอาท์','Giờ nhận & trả phòng'],
+['free','免费','percuma','無料','무료','ฟรี','miễn phí'],
+['Airport transfer','机场接送','Pengangkutan lapangan terbang','空港送迎','공항 픽업·샌딩','รถรับส่งสนามบิน','Đưa đón sân bay'],
+['Operated by our transport partner, who receives your trip details by email.','由我们的交通合作伙伴提供，对方会通过电邮收到您的行程资料。','Dikendalikan oleh rakan pengangkutan kami yang menerima butiran perjalanan anda melalui e-mel.','提携の送迎会社が運行し、旅程はメールで共有されます。','협력 운송업체가 운행하며 일정은 이메일로 전달됩니다.','ให้บริการโดยพันธมิตรด้านการเดินทาง ซึ่งจะได้รับรายละเอียดทางอีเมล','Do đối tác vận chuyển thực hiện, họ sẽ nhận thông tin chuyến đi qua email.'],
+['Airport pickup','接机','Jemputan lapangan terbang','空港お迎え','공항 픽업','รับจากสนามบิน','Đón sân bay'],
+['Airport drop-off','送机','Hantar ke lapangan terbang','空港お送り','공항 샌딩','ส่งสนามบิน','Tiễn sân bay'],
+['KLIA / KLIA2 → property','KLIA / KLIA2 → 住处','KLIA / KLIA2 → penginapan','KLIA / KLIA2 → 宿泊先','KLIA / KLIA2 → 숙소','KLIA / KLIA2 → ที่พัก','KLIA / KLIA2 → chỗ ở'],
+['Property → KLIA / KLIA2','住处 → KLIA / KLIA2','Penginapan → KLIA / KLIA2','宿泊先 → KLIA / KLIA2','숙소 → KLIA / KLIA2','ที่พัก → KLIA / KLIA2','Chỗ ở → KLIA / KLIA2'],
+['Vehicle','车型','Kenderaan','車種','차량','ยานพาหนะ','Loại xe'],
+['Date','日期','Tarikh','日付','날짜','วันที่','Ngày'],
+['Landing time','抵达时间','Masa mendarat','到着時刻','도착 시간','เวลาเครื่องลง','Giờ hạ cánh'],
+['Pickup time','接载时间','Masa jemputan','お迎え時刻','픽업 시간','เวลารับ','Giờ đón'],
+['Flight no.','航班号','No. penerbangan','便名','항공편 번호','เที่ยวบิน','Số hiệu chuyến bay'],
+['Passengers','乘客人数','Penumpang','乗車人数','승객 수','จำนวนผู้โดยสาร','Số hành khách'],
+['Sedan','轿车','Sedan','セダン','세단','รถเก๋ง','Sedan'],
+['Transport with driver','包车（含司机）','Pengangkutan dengan pemandu','運転手付きチャーター','기사 포함 차량','รถพร้อมคนขับ','Xe kèm tài xế'],
+['Hourly car with driver for city trips','按小时包车，含司机','Kereta dengan pemandu mengikut jam untuk perjalanan bandar','市内観光向け・時間制の運転手付き車両','시내 이동용 시간제 기사 포함 차량','รถพร้อมคนขับรายชั่วโมงสำหรับเที่ยวในเมือง','Thuê xe kèm tài xế theo giờ đi trong thành phố'],
+['Remove','删除','Buang','削除','삭제','ลบ','Xóa'],
+['Hours','小时','Jam','時間','시간','ชั่วโมง','Số giờ'],
+['Start time','开始时间','Masa mula','開始時刻','시작 시간','เวลาเริ่ม','Giờ bắt đầu'],
+['Pickup','上车地点','Lokasi jemputan','乗車場所','픽업 장소','จุดรับ','Điểm đón'],
+['Destination','目的地','Destinasi','目的地','목적지','จุดหมาย','Điểm đến'],
+['Property','住处','Penginapan','宿泊先','숙소','ที่พัก','Chỗ ở'],
+['e.g. Genting, Melaka','例如：云顶、马六甲','cth. Genting, Melaka','例：ゲンティン、マラッカ','예: 겐팅, 말라카','เช่น เก็นติ้ง มะละกา','vd. Genting, Melaka'],
+['+ Add a trip','+ 添加行程','+ Tambah perjalanan','+ 行程を追加','+ 일정 추가','+ เพิ่มเที่ยว','+ Thêm chuyến'],
+['Room decoration','房间布置','Hiasan bilik','客室デコレーション','객실 장식','ตกแต่งห้อง','Trang trí phòng'],
+['Set up before you arrive by our decoration partner','由布置合作伙伴在您抵达前布置好','Disediakan oleh rakan hiasan kami sebelum anda tiba','ご到着前に提携業者が飾り付けします','도착 전 협력업체가 장식을 준비합니다','พันธมิตรตกแต่งจะจัดให้ก่อนคุณมาถึง','Đối tác trang trí sẽ chuẩn bị trước khi bạn đến'],
+['Surprise birthday','惊喜生日','Hari jadi kejutan','サプライズ誕生日','깜짝 생일','วันเกิดเซอร์ไพรส์','Sinh nhật bất ngờ'],
+['Proposal','求婚','Lamaran','プロポーズ','프러포즈','ขอแต่งงาน','Cầu hôn'],
+['Valentine’s','情人节','Hari Valentine','バレンタイン','밸런타인데이','วันวาเลนไทน์','Lễ tình nhân'],
+['Christmas','圣诞节','Krismas','クリスマス','크리스마스','คริสต์มาส','Giáng sinh'],
+['Anniversary','纪念日','Ulang tahun','記念日','기념일','วันครบรอบ','Kỷ niệm'],
+['Balloons, banner, cake table, petals','气球、横幅、蛋糕桌、花瓣','Belon, sepanduk, meja kek, kelopak bunga','風船・バナー・ケーキテーブル・花びら','풍선, 배너, 케이크 테이블, 꽃잎','ลูกโป่ง ป้าย โต๊ะเค้ก กลีบดอกไม้','Bóng bay, băng rôn, bàn bánh, cánh hoa'],
+['Rose petals, candles, marquee letters, photo corner','玫瑰花瓣、蜡烛、灯字、拍照角','Kelopak mawar, lilin, huruf lampu, sudut foto','バラの花びら・キャンドル・ライトレター・フォトコーナー','장미꽃잎, 초, 조명 글자, 포토존','กลีบกุหลาบ เทียน ตัวอักษรไฟ มุมถ่ายรูป','Cánh hoa hồng, nến, chữ đèn, góc chụp ảnh'],
+['Heart balloons, roses, candlelight','心形气球、玫瑰、烛光','Belon hati, mawar, cahaya lilin','ハートの風船・バラ・キャンドル','하트 풍선, 장미, 촛불','ลูกโป่งหัวใจ ดอกกุหลาบ แสงเทียน','Bóng tim, hoa hồng, ánh nến'],
+['Mini tree, lights, stockings','小圣诞树、灯饰、圣诞袜','Pokok mini, lampu, stoking','ミニツリー・ライト・靴下','미니 트리, 조명, 양말','ต้นคริสต์มาสเล็ก ไฟประดับ ถุงเท้า','Cây thông nhỏ, đèn, tất Noel'],
+['Balloons, flowers, welcome card','气球、鲜花、欢迎卡','Belon, bunga, kad aluan','風船・花・ウェルカムカード','풍선, 꽃, 웰컴 카드','ลูกโป่ง ดอกไม้ การ์ดต้อนรับ','Bóng bay, hoa, thiệp chào mừng'],
+['Ready on','布置日期','Siap pada','準備日','준비 날짜','พร้อมวันที่','Sẵn sàng ngày'],
+['Ready by','完成时间','Siap sebelum','完了時刻','완료 시간','พร้อมภายในเวลา','Xong trước'],
+['Name on banner, colours, surprise notes','横幅名字、颜色、惊喜安排','Nama pada sepanduk, warna, nota kejutan','バナーの名前・色・サプライズの要望','배너 이름, 색상, 깜짝 요청 사항','ชื่อบนป้าย สี และรายละเอียดเซอร์ไพรส์','Tên trên băng rôn, màu sắc, ghi chú bất ngờ'],
+['Other requests','其他要求','Permintaan lain','その他のご要望','기타 요청','คำขออื่นๆ','Yêu cầu khác'],
+['High floor, baby cot, arrival details…','高楼层、婴儿床、抵达安排…','Tingkat tinggi, katil bayi, butiran ketibaan…','高層階、ベビーベッド、到着予定など…','고층, 아기 침대, 도착 정보…','ชั้นสูง เตียงเด็ก รายละเอียดการมาถึง…','Tầng cao, cũi em bé, thông tin đến…'],
+['Free requests, not guaranteed.','免费要求，不保证安排。','Permintaan percuma, tidak dijamin.','無料のご要望です（確約ではありません）。','무료 요청이며 보장되지 않습니다.','คำขอฟรี ไม่รับประกัน','Yêu cầu miễn phí, không đảm bảo.'],
+['Total','总计','Jumlah','合計','합계','รวม','Tổng cộng'],
+['Tourism tax applies: foreign passport holder.','需缴旅游税：外国护照持有人。','Cukai pelancongan dikenakan: pemegang pasport asing.','観光税対象：外国パスポート所持者','관광세 부과: 외국 여권 소지자','เสียภาษีการท่องเที่ยว: ผู้ถือหนังสือเดินทางต่างชาติ','Áp dụng thuế du lịch: hộ chiếu nước ngoài.'],
+['No tourism tax: Malaysian IC / PR holder.','无需旅游税：马来西亚身份证 / 永久居民。','Tiada cukai pelancongan: pemegang MyKad / PR Malaysia.','観光税なし：マレーシアIC / 永住権保持者','관광세 없음: 말레이시아 IC / 영주권자','ไม่เสียภาษีการท่องเที่ยว: ผู้ถือบัตรประชาชน / PR มาเลเซีย','Không thuế du lịch: CCCD / thường trú Malaysia.'],
+['Cleaning fee','清洁费','Yuran pembersihan','清掃料','청소비','ค่าทำความสะอาด','Phí dọn dẹp'],
+['Pet fee','宠物费','Yuran haiwan peliharaan','ペット料金','반려동물 요금','ค่าสัตว์เลี้ยง','Phí thú cưng'],
+['Early check-in','提早入住','Daftar masuk awal','アーリーチェックイン','얼리 체크인','เช็คอินก่อนเวลา','Nhận phòng sớm'],
+['Late checkout','延迟退房','Daftar keluar lewat','レイトチェックアウト','레이트 체크아웃','เช็คเอาท์ล่าช้า','Trả phòng muộn'],
+['Transport','包车','Pengangkutan','チャーター','차량 이용','รถรับส่ง','Thuê xe'],
+['Tourism tax','旅游税','Cukai pelancongan','観光税','관광세','ภาษีการท่องเที่ยว','Thuế du lịch'],
+['Selangor sustainability fee','雪兰莪永续费','Caj Kelestarian Selangor','セランゴール州サステナビリティ料','슬랑오르 지속가능성 요금','ค่าธรรมเนียมความยั่งยืนสลังงอร์','Phí bền vững Selangor'],
+['Your details','您的资料','Butiran anda','お客様情報','투숙객 정보','ข้อมูลของคุณ','Thông tin của bạn'],
+['Main guest','主要入住人','Tetamu utama','代表者','대표 투숙객','ผู้เข้าพักหลัก','Khách chính'],
+['Name must match the ID shown at check-in.','姓名必须与入住时出示的证件一致。','Nama mesti sama dengan ID semasa daftar masuk.','お名前はチェックイン時の身分証と一致させてください。','이름은 체크인 시 제시하는 신분증과 같아야 합니다.','ชื่อต้องตรงกับบัตรที่แสดงตอนเช็คอิน','Tên phải trùng với giấy tờ khi nhận phòng.'],
+['Full name (as in IC / passport)','全名（与身份证 / 护照一致）','Nama penuh (seperti dalam MyKad / pasport)','氏名（IC / パスポート表記）','성명 (IC / 여권과 동일)','ชื่อ-นามสกุล (ตามบัตร / หนังสือเดินทาง)','Họ tên (theo CMND / hộ chiếu)'],
+['Email','电邮','E-mel','メールアドレス','이메일','อีเมล','Email'],
+['Phone / WhatsApp','电话 / WhatsApp','Telefon / WhatsApp','電話番号 / WhatsApp','전화 / WhatsApp','โทรศัพท์ / WhatsApp','Điện thoại / WhatsApp'],
+['Identification','身份证明','Pengenalan diri','身分証明','신분 확인','การยืนยันตัวตน','Giấy tờ tùy thân'],
+['MyKad (Malaysian IC)','MyKad（马来西亚身份证）','MyKad','MyKad（マレーシアIC）','MyKad (말레이시아 IC)','MyKad (บัตรประชาชนมาเลเซีย)','MyKad (CCCD Malaysia)'],
+['MyPR (Malaysian PR)','MyPR（马来西亚永久居民）','MyPR','MyPR（マレーシア永住権）','MyPR (말레이시아 영주권)','MyPR (ผู้มีถิ่นพำนักถาวรมาเลเซีย)','MyPR (thường trú Malaysia)'],
+['Passport','护照','Pasport','パスポート','여권','หนังสือเดินทาง','Hộ chiếu'],
+['Nationality (passport country)','国籍（护照签发国）','Warganegara (negara pasport)','国籍（パスポート発行国）','국적 (여권 발급국)','สัญชาติ (ประเทศที่ออกหนังสือเดินทาง)','Quốc tịch (nước cấp hộ chiếu)'],
+['Choose…','请选择…','Pilih…','選択…','선택…','เลือก…','Chọn…'],
+['Passport number','护照号码','Nombor pasport','パスポート番号','여권 번호','เลขหนังสือเดินทาง','Số hộ chiếu'],
+['MyPR number','永久居民证号码','Nombor MyPR','MyPR番号','MyPR 번호','เลข MyPR','Số MyPR'],
+['IC number','身份证号码','Nombor MyKad','IC番号','IC 번호','เลขบัตรประชาชน','Số MyKad'],
+['Cancellation policy','取消政策','Polisi pembatalan','キャンセルポリシー','취소 정책','นโยบายการยกเลิก','Chính sách hủy'],
+['Full refund up to 24 hours before check-in. After that, the first night is non-refundable and the remaining nights are refunded.','入住前 24 小时之前取消可全额退款。之后取消，第一晚不退，其余晚数退款。','Bayaran balik penuh sehingga 24 jam sebelum daftar masuk. Selepas itu, malam pertama tidak dipulangkan dan baki malam dipulangkan.','チェックイン24時間前まで全額返金。それ以降は初日分を除き返金します。','체크인 24시간 전까지 전액 환불. 이후에는 첫날 요금을 제외하고 환불됩니다.','คืนเงินเต็มจำนวนหากยกเลิกก่อนเช็คอิน 24 ชั่วโมง หลังจากนั้นไม่คืนเงินคืนแรก แต่คืนเงินคืนที่เหลือ','Hoàn tiền toàn bộ nếu hủy trước giờ nhận phòng 24 giờ. Sau đó, đêm đầu không hoàn, các đêm còn lại được hoàn.'],
+['Full refund up to 5 days before check-in. After that, the first night is non-refundable and 50% of the remaining nights is refunded.','入住前 5 天之前取消可全额退款。之后取消，第一晚不退，其余晚数退 50%。','Bayaran balik penuh sehingga 5 hari sebelum daftar masuk. Selepas itu, malam pertama tidak dipulangkan dan 50% baki malam dipulangkan.','チェックイン5日前まで全額返金。それ以降は初日分を除き、残りの50%を返金します。','체크인 5일 전까지 전액 환불. 이후에는 첫날 요금을 제외한 나머지의 50%가 환불됩니다.','คืนเงินเต็มจำนวนหากยกเลิกก่อนเช็คอิน 5 วัน หลังจากนั้นไม่คืนเงินคืนแรก และคืน 50% ของคืนที่เหลือ','Hoàn tiền toàn bộ nếu hủy trước 5 ngày. Sau đó, đêm đầu không hoàn và hoàn 50% các đêm còn lại.'],
+['Full refund up to 30 days before check-in. 50% refund from 30 to 7 days before check-in. No refund within 7 days.','入住前 30 天之前取消全额退款；入住前 30 至 7 天取消退 50%；7 天内取消不退款。','Bayaran balik penuh sehingga 30 hari sebelum daftar masuk. 50% dari 30 hingga 7 hari sebelum. Tiada bayaran balik dalam 7 hari.','30日前まで全額返金、30〜7日前は50%返金、7日以内は返金なし。','30일 전까지 전액 환불, 30~7일 전 50% 환불, 7일 이내 환불 불가.','คืนเงินเต็มจำนวนก่อน 30 วัน คืน 50% ช่วง 30–7 วันก่อนเช็คอิน ไม่คืนเงินภายใน 7 วัน','Hoàn toàn bộ nếu hủy trước 30 ngày. Hoàn 50% nếu hủy từ 30 đến 7 ngày trước. Không hoàn trong vòng 7 ngày.'],
+['Full refund if cancelled within 48 hours of booking and at least 14 days before check-in. 50% refund up to 7 days before check-in. No refund within 7 days.','预订后 48 小时内且离入住至少 14 天取消可全额退款；入住前 7 天之前取消退 50%；7 天内不退款。','Bayaran balik penuh jika dibatalkan dalam 48 jam selepas tempahan dan sekurang-kurangnya 14 hari sebelum daftar masuk. 50% sehingga 7 hari sebelum. Tiada bayaran balik dalam 7 hari.','予約後48時間以内かつ14日以上前のキャンセルは全額返金。7日前まで50%返金、7日以内は返金なし。','예약 후 48시간 이내이며 체크인 14일 전 이상이면 전액 환불. 7일 전까지 50% 환불, 7일 이내 환불 불가.','คืนเงินเต็มจำนวนหากยกเลิกภายใน 48 ชั่วโมงหลังจองและก่อนเช็คอินอย่างน้อย 14 วัน คืน 50% ก่อน 7 วัน ไม่คืนเงินภายใน 7 วัน','Hoàn toàn bộ nếu hủy trong 48 giờ sau khi đặt và trước ít nhất 14 ngày. Hoàn 50% đến 7 ngày trước. Không hoàn trong vòng 7 ngày.'],
+['Cleaning fee and tourism tax are refunded in full if you cancel before check-in. Add-on services (transfers, transport, decoration) are refunded in full if cancelled at least 48 hours before the service time. Cancellation is not available after check-in time.','入住前取消，清洁费和旅游税全额退还。附加服务（接送、包车、布置）在服务时间 48 小时前取消可全额退款。入住时间过后无法取消。','Yuran pembersihan dan cukai pelancongan dipulangkan sepenuhnya jika dibatalkan sebelum daftar masuk. Perkhidmatan tambahan dipulangkan sepenuhnya jika dibatalkan sekurang-kurangnya 48 jam sebelum masa perkhidmatan. Pembatalan tidak boleh dibuat selepas masa daftar masuk.','チェックイン前のキャンセルは清掃料と観光税を全額返金します。追加サービス（送迎・チャーター・デコレーション）は48時間前までのキャンセルで全額返金。チェックイン時刻以降はキャンセルできません。','체크인 전 취소 시 청소비와 관광세는 전액 환불됩니다. 추가 서비스(픽업, 차량, 장식)는 서비스 48시간 전까지 취소하면 전액 환불됩니다. 체크인 시간 이후에는 취소할 수 없습니다.','หากยกเลิกก่อนเช็คอิน จะคืนค่าทำความสะอาดและภาษีการท่องเที่ยวเต็มจำนวน บริการเสริมคืนเงินเต็มจำนวนหากยกเลิกก่อนเวลาบริการอย่างน้อย 48 ชั่วโมง ไม่สามารถยกเลิกหลังเวลาเช็คอิน','Hủy trước khi nhận phòng sẽ được hoàn toàn bộ phí dọn dẹp và thuế du lịch. Dịch vụ thêm được hoàn toàn bộ nếu hủy trước giờ dịch vụ ít nhất 48 giờ. Không thể hủy sau giờ nhận phòng.'],
+['Your booking mixes rooms with different policies, so the strictest one applies.','您的订单包含不同取消政策的房间，按最严格的政策计算。','Tempahan anda mengandungi bilik dengan polisi berbeza, jadi polisi paling ketat digunakan.','異なるポリシーの部屋が含まれるため、最も厳しいポリシーが適用されます。','정책이 다른 객실이 포함되어 가장 엄격한 정책이 적용됩니다.','การจองมีห้องที่ใช้นโยบายต่างกัน จึงใช้นโยบายที่เข้มงวดที่สุด','Đơn có phòng với chính sách khác nhau nên áp dụng chính sách nghiêm nhất.'],
+['I agree to the cancellation policy and house rules','我同意取消政策和房屋规则','Saya bersetuju dengan polisi pembatalan dan peraturan rumah','キャンセルポリシーとハウスルールに同意します','취소 정책 및 이용 규칙에 동의합니다','ฉันยอมรับนโยบายการยกเลิกและกฎของที่พัก','Tôi đồng ý với chính sách hủy và nội quy'],
+['Payment','付款','Bayaran','お支払い','결제','การชำระเงิน','Thanh toán'],
+['Test mode: no card is charged. The live version will open the payment gateway here.','测试模式：不会扣款。正式版会在这里打开付款页面。','Mod ujian: tiada caj kad. Versi sebenar akan membuka gerbang pembayaran di sini.','テストモード：課金されません。本番ではここで決済画面が開きます。','테스트 모드: 결제되지 않습니다. 정식 버전에서는 여기서 결제 창이 열립니다.','โหมดทดสอบ: ไม่มีการตัดเงิน เวอร์ชันจริงจะเปิดหน้าชำระเงินที่นี่','Chế độ thử: không trừ tiền. Bản chính thức sẽ mở cổng thanh toán tại đây.'],
+['Please fill in your name, a valid email and phone number.','请填写姓名、有效电邮和电话号码。','Sila isi nama, e-mel yang sah dan nombor telefon.','お名前、有効なメールアドレス、電話番号を入力してください。','이름, 유효한 이메일, 전화번호를 입력해 주세요.','กรุณากรอกชื่อ อีเมลที่ถูกต้อง และเบอร์โทรศัพท์','Vui lòng nhập tên, email hợp lệ và số điện thoại.'],
+['Please choose your ID type.','请选择证件类型。','Sila pilih jenis ID anda.','身分証の種類を選択してください。','신분증 종류를 선택해 주세요.','กรุณาเลือกประเภทบัตร','Vui lòng chọn loại giấy tờ.'],
+['Please choose the country of your passport.','请选择护照签发国。','Sila pilih negara pasport anda.','パスポート発行国を選択してください。','여권 발급 국가를 선택해 주세요.','กรุณาเลือกประเทศของหนังสือเดินทาง','Vui lòng chọn nước cấp hộ chiếu.'],
+['IC number must be 12 digits, e.g. 900101-14-5678.','身份证号码必须是 12 位数字，例如 900101-14-5678。','Nombor MyKad mesti 12 digit, cth. 900101-14-5678.','IC番号は12桁です（例：900101-14-5678）。','IC 번호는 12자리여야 합니다. 예: 900101-14-5678','เลขบัตรต้องมี 12 หลัก เช่น 900101-14-5678','Số MyKad phải có 12 chữ số, vd. 900101-14-5678.'],
+['Please enter a valid ID number.','请输入有效的证件号码。','Sila masukkan nombor ID yang sah.','有効な番号を入力してください。','유효한 번호를 입력해 주세요.','กรุณากรอกเลขบัตรที่ถูกต้อง','Vui lòng nhập số giấy tờ hợp lệ.'],
+['Please agree to the cancellation policy.','请同意取消政策。','Sila bersetuju dengan polisi pembatalan.','キャンセルポリシーに同意してください。','취소 정책에 동의해 주세요.','กรุณายอมรับนโยบายการยกเลิก','Vui lòng đồng ý với chính sách hủy.'],
+['Sorry, one of your rooms was just booked. Please go back and choose another.','抱歉，您选的其中一间房刚被订走，请返回重新选择。','Maaf, salah satu bilik anda baru sahaja ditempah. Sila kembali dan pilih yang lain.','申し訳ありません。選択した部屋の一つが予約されました。戻って選び直してください。','죄송합니다. 선택한 객실 중 하나가 방금 예약되었습니다. 돌아가서 다시 선택해 주세요.','ขออภัย มีห้องหนึ่งที่เพิ่งถูกจองไป กรุณากลับไปเลือกห้องอื่น','Xin lỗi, một phòng vừa được đặt. Vui lòng quay lại chọn phòng khác.'],
+['Please add the date and time for your airport transfer.','请填写机场接送的日期和时间。','Sila tambah tarikh dan masa pengangkutan lapangan terbang.','空港送迎の日付と時刻を入力してください。','공항 픽업·샌딩 날짜와 시간을 입력해 주세요.','กรุณาระบุวันที่และเวลารถรับส่งสนามบิน','Vui lòng nhập ngày giờ đưa đón sân bay.'],
+['Please add your arrival flight number.','请填写抵达航班号。','Sila tambah nombor penerbangan ketibaan.','到着便名を入力してください。','도착 항공편 번호를 입력해 주세요.','กรุณาระบุเที่ยวบินขาเข้า','Vui lòng nhập số hiệu chuyến bay đến.'],
+['Please complete the date, time and destination for each transport trip.','请填写每趟包车的日期、时间和目的地。','Sila lengkapkan tarikh, masa dan destinasi setiap perjalanan.','各行程の日付・時刻・目的地を入力してください。','각 일정의 날짜, 시간, 목적지를 입력해 주세요.','กรุณากรอกวันที่ เวลา และจุดหมายของแต่ละเที่ยว','Vui lòng nhập ngày, giờ và điểm đến cho mỗi chuyến.'],
+['Checkout must be after check-in.','退房日期必须晚于入住日期。','Tarikh keluar mesti selepas tarikh masuk.','チェックアウトはチェックイン以降にしてください。','체크아웃은 체크인 이후여야 합니다.','วันเช็คเอาท์ต้องอยู่หลังวันเช็คอิน','Ngày trả phòng phải sau ngày nhận phòng.'],
+['Check-in cannot be in the past.','入住日期不能是过去的日期。','Tarikh masuk tidak boleh pada masa lalu.','過去の日付は選べません。','지난 날짜는 선택할 수 없습니다.','ไม่สามารถเลือกวันที่ผ่านมาแล้ว','Ngày nhận phòng không thể ở quá khứ.'],
+["You're booked.",'预订成功！','Tempahan berjaya.','ご予約が完了しました。','예약이 완료되었습니다.','จองสำเร็จแล้ว','Đặt phòng thành công.'],
+['Manage this booking','管理此订单','Urus tempahan ini','この予約を管理','이 예약 관리','จัดการการจองนี้','Quản lý đơn này'],
+['New booking','新订单','Tempahan baru','新しい予約','새 예약','จองใหม่','Đặt mới'],
+['Preview only. In the live version these go out automatically.','仅为预览，正式版会自动发送。','Pratonton sahaja. Dalam versi sebenar ia dihantar secara automatik.','プレビューのみ。本番では自動送信されます。','미리보기입니다. 정식 버전에서는 자동 발송됩니다.','แสดงตัวอย่างเท่านั้น เวอร์ชันจริงจะส่งอัตโนมัติ','Chỉ xem trước. Bản chính thức sẽ tự động gửi.'],
+['Find your booking','查找您的订单','Cari tempahan anda','予約を探す','예약 찾기','ค้นหาการจองของคุณ','Tìm đơn đặt phòng'],
+['Booking reference','订单编号','Rujukan tempahan','予約番号','예약 번호','หมายเลขการจอง','Mã đặt phòng'],
+['Find booking','查找订单','Cari tempahan','予約を検索','예약 찾기','ค้นหาการจอง','Tìm đơn'],
+['Sample booking filled in for testing.','已填入示范订单供测试。','Tempahan contoh diisi untuk ujian.','テスト用のサンプル予約が入力されています。','테스트용 예시 예약이 입력되어 있습니다.','กรอกการจองตัวอย่างไว้สำหรับทดสอบ','Đã điền sẵn đơn mẫu để thử.'],
+['No booking found with that reference and email.','找不到符合编号和电邮的订单。','Tiada tempahan dengan rujukan dan e-mel tersebut.','該当する予約が見つかりません。','해당 번호와 이메일의 예약이 없습니다.','ไม่พบการจองที่ตรงกับหมายเลขและอีเมลนี้','Không tìm thấy đơn với mã và email này.'],
+['Find another booking','查找其他订单','Cari tempahan lain','別の予約を探す','다른 예약 찾기','ค้นหาการจองอื่น','Tìm đơn khác'],
+['Extend your stay','续住','Lanjutkan penginapan','延泊する','숙박 연장','ขยายการเข้าพัก','Gia hạn lưu trú'],
+['New checkout date','新退房日期','Tarikh keluar baru','新しいチェックアウト日','새 체크아웃 날짜','วันเช็คเอาท์ใหม่','Ngày trả phòng mới'],
+['Check price','查看价格','Semak harga','料金を確認','요금 확인','ดูราคา','Xem giá'],
+['To pay','应付','Perlu dibayar','お支払い額','결제 금액','ยอดที่ต้องชำระ','Cần thanh toán'],
+['Your airport drop-off moves to the new checkout date and the transport partner is notified.','您的送机会改到新的退房日期，并通知交通合作伙伴。','Penghantaran ke lapangan terbang akan dipindahkan ke tarikh keluar baru dan rakan pengangkutan dimaklumkan.','空港送りは新しいチェックアウト日に変更され、送迎会社に通知されます。','공항 샌딩이 새 체크아웃 날짜로 변경되며 운송업체에 알립니다.','รถส่งสนามบินจะเลื่อนไปวันเช็คเอาท์ใหม่ และแจ้งพันธมิตรด้านการเดินทางแล้ว','Chuyến tiễn sân bay sẽ dời sang ngày trả phòng mới và báo cho đối tác vận chuyển.'],
+['Choose a date after your current checkout.','请选择现在退房日期之后的日期。','Pilih tarikh selepas tarikh keluar semasa.','現在のチェックアウト日より後の日付を選んでください。','현재 체크아웃 이후 날짜를 선택해 주세요.','กรุณาเลือกวันหลังวันเช็คเอาท์ปัจจุบัน','Chọn ngày sau ngày trả phòng hiện tại.'],
+['Sorry, not all of your rooms are free for those extra nights.','抱歉，您的房间在续住期间不全有空。','Maaf, tidak semua bilik anda kosong untuk malam tambahan itu.','申し訳ありません。延泊期間に空いていない部屋があります。','죄송합니다. 연장 기간에 비어 있지 않은 객실이 있습니다.','ขออภัย บางห้องไม่ว่างในคืนที่ขยาย','Xin lỗi, không phải phòng nào cũng trống cho các đêm thêm.'],
+['Sorry, those nights were just booked.','抱歉，那几晚刚被订走。','Maaf, malam tersebut baru sahaja ditempah.','申し訳ありません。その日程は予約されました。','죄송합니다. 해당 날짜가 방금 예약되었습니다.','ขออภัย คืนดังกล่าวเพิ่งถูกจองไป','Xin lỗi, các đêm đó vừa được đặt.'],
+['Cancel booking','取消订单','Batal tempahan','予約をキャンセル','예약 취소','ยกเลิกการจอง','Hủy đặt phòng'],
+['Item','项目','Item','項目','항목','รายการ','Mục'],
+['Paid','已付','Dibayar','支払済み','결제됨','ชำระแล้ว','Đã trả'],
+['Refund','退款','Bayaran balik','返金','환불','เงินคืน','Hoàn tiền'],
+['Refund if you cancel now','现在取消可退','Bayaran balik jika batal sekarang','今キャンセルした場合の返金額','지금 취소 시 환불액','เงินคืนหากยกเลิกตอนนี้','Hoàn lại nếu hủy bây giờ'],
+['Yes, cancel booking','确定取消','Ya, batalkan','はい、キャンセルします','네, 취소합니다','ใช่ ยกเลิกการจอง','Có, hủy đơn'],
+['Keep booking','保留订单','Kekalkan tempahan','予約を残す','예약 유지','เก็บการจองไว้','Giữ đơn'],
+['Check-in time has passed, so this booking can no longer be cancelled online. Please contact us.','已过入住时间，无法在网上取消，请联系我们。','Masa daftar masuk telah berlalu, tempahan tidak boleh dibatalkan dalam talian. Sila hubungi kami.','チェックイン時刻を過ぎたため、オンラインでのキャンセルはできません。お問い合わせください。','체크인 시간이 지나 온라인 취소가 불가합니다. 문의해 주세요.','เลยเวลาเช็คอินแล้ว ไม่สามารถยกเลิกออนไลน์ได้ กรุณาติดต่อเรา','Đã qua giờ nhận phòng nên không thể hủy trực tuyến. Vui lòng liên hệ chúng tôi.'],
+['Emails for this booking','此订单的邮件','E-mel untuk tempahan ini','この予約のメール','이 예약의 이메일','อีเมลของการจองนี้','Email của đơn này'],
+['Payments','付款记录','Bayaran','お支払い履歴','결제 내역','รายการชำระเงิน','Thanh toán'],
+['Refunded','已退款','Dipulangkan','返金済み','환불됨','คืนเงินแล้ว','Đã hoàn'],
+['Service tax','服务税','Cukai perkhidmatan','サービス税','서비스세','ภาษีบริการ','Thuế dịch vụ'],
+['Singapore','新加坡','Singapura','シンガポール','싱가포르','สิงคโปร์','Singapore'],
+['China','中国','China','中国','중국','จีน','Trung Quốc'],
+['Hong Kong','香港','Hong Kong','香港','홍콩','ฮ่องกง','Hồng Kông'],
+['Taiwan','台湾','Taiwan','台湾','대만','ไต้หวัน','Đài Loan'],
+['Indonesia','印度尼西亚','Indonesia','インドネシア','인도네시아','อินโดนีเซีย','Indonesia'],
+['Thailand','泰国','Thailand','タイ','태국','ไทย','Thái Lan'],
+['Vietnam','越南','Vietnam','ベトナム','베트남','เวียดนาม','Việt Nam'],
+['Philippines','菲律宾','Filipina','フィリピン','필리핀','ฟิลิปปินส์','Philippines'],
+['Brunei','文莱','Brunei','ブルネイ','브루나이','บรูไน','Brunei'],
+['Japan','日本','Jepun','日本','일본','ญี่ปุ่น','Nhật Bản'],
+['South Korea','韩国','Korea Selatan','韓国','대한민국','เกาหลีใต้','Hàn Quốc'],
+['India','印度','India','インド','인도','อินเดีย','Ấn Độ'],
+['Australia','澳大利亚','Australia','オーストラリア','호주','ออสเตรเลีย','Úc'],
+['United Kingdom','英国','United Kingdom','イギリス','영국','สหราชอาณาจักร','Vương quốc Anh'],
+['United States','美国','Amerika Syarikat','アメリカ','미국','สหรัฐอเมริกา','Hoa Kỳ'],
+['Other','其他','Lain-lain','その他','기타','อื่นๆ','Khác'],
+['Towels','毛巾','Tuala','タオル','수건','ผ้าเช็ดตัว','Khăn tắm'],
+['Toiletries','洗漱用品','Kelengkapan mandian','洗面用具','세면도구','ของใช้ในห้องน้ำ','Đồ vệ sinh cá nhân'],
+['Wardrobe','衣柜','Almari pakaian','クローゼット','옷장','ตู้เสื้อผ้า','Tủ quần áo'],
+['Workspace','办公桌','Ruang kerja','ワークスペース','업무 공간','โต๊ะทำงาน','Bàn làm việc'],
+['Fridge','冰箱','Peti sejuk','冷蔵庫','냉장고','ตู้เย็น','Tủ lạnh'],
+['Microwave','微波炉','Ketuhar gelombang mikro','電子レンジ','전자레인지','ไมโครเวฟ','Lò vi sóng'],
+['Induction cooker','电磁炉','Dapur induksi','IHコンロ','인덕션','เตาแม่เหล็กไฟฟ้า','Bếp từ'],
+['Kettle','电热水壶','Cerek','電気ケトル','전기 주전자','กาต้มน้ำ','Ấm đun nước'],
+['Rice cooker','电饭锅','Periuk nasi','炊飯器','전기밥솥','หม้อหุงข้าว','Nồi cơm điện'],
+['Cooking basics','基本厨具','Peralatan memasak asas','基本的な調理器具','기본 조리도구','อุปกรณ์ทำอาหารพื้นฐาน','Dụng cụ nấu ăn cơ bản'],
+['Dishes & cutlery','碗碟餐具','Pinggan & sudu garpu','食器・カトラリー','식기류','จานชามและช้อนส้อม','Chén đĩa & dao nĩa'],
+['Dining table','餐桌','Meja makan','ダイニングテーブル','식탁','โต๊ะอาหาร','Bàn ăn'],
+['Water dispenser','饮水机','Penapis air','ウォーターサーバー','정수기','ตู้กดน้ำ','Máy lọc nước'],
+['Dryer','烘干机','Pengering','乾燥機','건조기','เครื่องอบผ้า','Máy sấy quần áo'],
+['Drying rack','晾衣架','Rak penyidai','物干しラック','빨래 건조대','ราวตากผ้า','Giá phơi đồ'],
+['Smart TV','智能电视','TV pintar','スマートテレビ','스마트 TV','สมาร์ททีวี','Smart TV'],
+['Netflix','Netflix','Netflix','Netflix','넷플릭스','Netflix','Netflix'],
+['Sofa','沙发','Sofa','ソファ','소파','โซฟา','Ghế sofa'],
+['Water heater','热水器','Pemanas air','給湯器','온수기','เครื่องทำน้ำอุ่น','Bình nóng lạnh'],
+['Bathtub','浴缸','Tab mandi','バスタブ','욕조','อ่างอาบน้ำ','Bồn tắm'],
+['Shampoo & body wash','洗发水和沐浴露','Syampu & sabun mandi','シャンプー・ボディソープ','샴푸 및 바디워시','แชมพูและสบู่เหลว','Dầu gội & sữa tắm'],
+['Smoke alarm','烟雾报警器','Penggera asap','煙探知機','연기 감지기','เครื่องตรวจจับควัน','Báo khói'],
+['Fire extinguisher','灭火器','Alat pemadam api','消火器','소화기','ถังดับเพลิง','Bình chữa cháy'],
+['First aid kit','急救箱','Peti pertolongan cemas','救急箱','구급상자','ชุดปฐมพยาบาล','Hộp sơ cứu'],
+['Keyless entry','免钥匙入住','Masuk tanpa kunci','キーレスエントリー','키리스 출입','เข้าห้องแบบไม่ใช้กุญแจ','Mở cửa không cần chìa'],
+['Balcony','阳台','Balkoni','バルコニー','발코니','ระเบียง','Ban công'],
+['City view','城市景观','Pemandangan bandar','シティビュー','도시 전망','วิวเมือง','View thành phố'],
+['Baby cot on request','可要求婴儿床','Katil bayi atas permintaan','ベビーベッド（要予約）','아기 침대 요청 가능','เตียงเด็กตามคำขอ','Cũi em bé theo yêu cầu'],
+['Groups','团体','Kumpulan','グループ','단체','กลุ่ม','Nhóm đông người'],
+['Pet owners','宠物主人','Pemilik haiwan peliharaan','ペット連れ','반려동물 동반객','ผู้เลี้ยงสัตว์','Người nuôi thú cưng'],
+['Paid parking','收费停车场','Tempat letak kereta berbayar','有料駐車場','유료 주차','ที่จอดรถเสียค่าบริการ','Đỗ xe có phí'],
+['Lift','电梯','Lif','エレベーター','엘리베이터','ลิฟต์','Thang máy'],
+['24-hour security','24 小时保安','Keselamatan 24 jam','24時間警備','24시간 보안','รักษาความปลอดภัย 24 ชม.','An ninh 24 giờ'],
+['Playground','儿童游乐场','Taman permainan','遊び場','놀이터','สนามเด็กเล่น','Sân chơi'],
+['BBQ area','烧烤区','Kawasan BBQ','バーベキューエリア','바비큐 공간','พื้นที่บาร์บีคิว','Khu BBQ'],
+['Sky lounge','空中休息区','Sky lounge','スカイラウンジ','스카이 라운지','สกายเลานจ์','Sky lounge'],
+['Convenience store','便利店','Kedai serbaneka','コンビニ','편의점','ร้านสะดวกซื้อ','Cửa hàng tiện lợi'],
+['No shoes inside','室内请脱鞋','Tanggalkan kasut di dalam','室内は土足禁止','실내 신발 금지','ห้ามใส่รองเท้าในห้อง','Không mang giày vào trong'],
+['No durian','禁止携带榴莲','Dilarang membawa durian','ドリアン持ち込み禁止','두리안 반입 금지','ห้ามนำทุเรียนเข้า','Không mang sầu riêng'],
+['No cooking','禁止煮食','Dilarang memasak','調理禁止','취사 금지','ห้ามทำอาหาร','Không nấu ăn'],
+['ID required at check-in','入住须出示证件','ID diperlukan semasa daftar masuk','チェックイン時に身分証が必要','체크인 시 신분증 필요','ต้องแสดงบัตรตอนเช็คอิน','Cần giấy tờ khi nhận phòng'],
+['Language','语言','Bahasa','言語','언어','ภาษา','Ngôn ngữ']
+];
+const PX=[
+[/^(\d+) nights?$/,'$1 晚','$1 malam','$1泊','$1박','$1 คืน','$1 đêm'],
+[/^(\d+) rooms?$/,'$1 间','$1 bilik','$1室','객실 $1개','$1 ห้อง','$1 phòng'],
+[/^(\d+) guests?$/,'$1 位客人','$1 tetamu','$1名','$1명','$1 คน','$1 khách'],
+[/^(\d+) bedrooms?$/,'$1 房','$1 bilik tidur','$1ベッドルーム','침실 $1개','$1 ห้องนอน','$1 phòng ngủ'],
+[/^(\d+) rooms? left$/,'剩 $1 间','Tinggal $1 bilik','残り$1室','$1개 남음','เหลือ $1 ห้อง','Còn $1 phòng'],
+[/^(\d+) left$/,'剩 $1 间','Tinggal $1','残り$1室','$1개 남음','เหลือ $1','Còn $1'],
+[/^up to (\d+) guests \(\+(\d+) with extra mattress\)$/,'最多 $1 人（加床垫 +$2）','sehingga $1 tetamu (+$2 dengan tilam tambahan)','最大$1名（追加マットレスで+$2名）','최대 $1명 (추가 매트리스 시 +$2)','สูงสุด $1 คน (+$2 เมื่อเสริมที่นอน)','tối đa $1 khách (+$2 với nệm phụ)'],
+[/^up to (\d+) guests$/,'最多 $1 人','sehingga $1 tetamu','最大$1名','최대 $1명','สูงสุด $1 คน','tối đa $1 khách'],
+[/^up to (\d+) pax$/,'最多 $1 人','sehingga $1 orang','最大$1名','최대 $1명','สูงสุด $1 คน','tối đa $1 khách'],
+[/^(\d+) \(\+(\d+) with extra mattress\)$/,'$1（加床垫 +$2）','$1 (+$2 dengan tilam tambahan)','$1名（追加マットレスで+$2名）','$1명 (추가 매트리스 시 +$2)','$1 (+$2 เมื่อเสริมที่นอน)','$1 (+$2 với nệm phụ)'],
+[/^(Flexible|Moderate|Firm|Strict) cancellation$/,'@1取消','Pembatalan @1','キャンセル：@1','취소: @1','ยกเลิกแบบ@1','Hủy @1'],
+[/^(Flexible|Moderate|Firm|Strict) cancellation policy$/,'@1取消政策','Polisi pembatalan @1','キャンセルポリシー：@1','취소 정책: @1','นโยบายการยกเลิกแบบ@1','Chính sách hủy @1'],
+[/^(Flexible|Moderate|Firm|Strict): (.+)$/,'@1：@2','@1: @2','@1：@2','@1: @2','@1: @2','@1: @2'],
+[/^(Flexible|Moderate|Firm|Strict) cancellation: (.+)$/,'@1取消：@2','Pembatalan @1: @2','キャンセル（@1）：@2','취소(@1): @2','ยกเลิกแบบ@1: @2','Hủy @1: @2'],
+[/^(RM [\d,.]+) for (\d+) nights? \+ cleaning, before tax$/,'$2 晚 $1 + 清洁费（未含税）','$1 untuk $2 malam + pembersihan, sebelum cukai','$2泊 $1＋清掃料（税抜）','$2박 $1 + 청소비 (세전)','$1 สำหรับ $2 คืน + ค่าทำความสะอาด ก่อนภาษี','$1 cho $2 đêm + phí dọn, chưa thuế'],
+[/^(RM [\d,.]+) for (\d+) nights?, before tax$/,'$2 晚 $1（未含税）','$1 untuk $2 malam, sebelum cukai','$2泊 $1（税抜）','$2박 $1 (세전)','$1 สำหรับ $2 คืน ก่อนภาษี','$1 cho $2 đêm, chưa thuế'],
+[/^(RM [\d,.]+) \/ night$/,'$1 / 晚','$1 / malam','$1 / 泊','$1 / 박','$1 / คืน','$1 / đêm'],
+[/^(RM [\d,.]+) per night$/,'每晚 $1','$1 semalam','1泊 $1','1박 $1','$1 ต่อคืน','$1 mỗi đêm'],
+[/^cleaning fee (RM [\d,.]+) per stay$/,'清洁费每次 $1','yuran pembersihan $1 setiap penginapan','清掃料 $1（1滞在）','청소비 1회 $1','ค่าทำความสะอาด $1 ต่อการเข้าพัก','phí dọn $1 mỗi lần ở'],
+[/^(.+) (RM [\d,.]+) per room per night$/,'@1 每间每晚 $2','@1 $2 setiap bilik semalam','@1 1室1泊 $2','@1 객실당 1박 $2','@1 $2 ต่อห้องต่อคืน','@1 $2 mỗi phòng mỗi đêm'],
+[/^(\d+) guests, these rooms sleep (\d+) \((\d+) with extra mattresses\)\. Add another room\.$/,'$1 位客人，这些房间可住 $2 人（加床垫 $3 人），请再加一间房。','$1 tetamu, bilik ini muat $2 ($3 dengan tilam tambahan). Tambah bilik lain.','$1名様に対し定員$2名（追加マットレスで$3名）です。部屋を追加してください。','투숙객 $1명, 선택한 객실 수용 $2명(추가 매트리스 시 $3명). 객실을 추가해 주세요.','ผู้เข้าพัก $1 คน ห้องเหล่านี้พักได้ $2 คน ($3 คนเมื่อเสริมที่นอน) กรุณาเพิ่มห้อง','$1 khách, các phòng này chứa $2 ($3 với nệm phụ). Hãy thêm phòng.'],
+[/^(\d+) guests, these rooms sleep (\d+)\. Add another room\.$/,'$1 位客人，这些房间只可住 $2 人，请再加一间房。','$1 tetamu, bilik ini muat $2. Tambah bilik lain.','$1名様に対し定員$2名です。部屋を追加してください。','투숙객 $1명, 선택한 객실 수용 $2명. 객실을 추가해 주세요.','ผู้เข้าพัก $1 คน ห้องเหล่านี้พักได้ $2 คน กรุณาเพิ่มห้อง','$1 khách, các phòng này chứa $2. Hãy thêm phòng.'],
+[/^(.+): (RM [\d,.]+) per room per night, charged separately\.$/,'@1：每间每晚 $2，另行收取。','@1: $2 setiap bilik semalam, dikenakan berasingan.','@1：1室1泊 $2（別途）','@1: 객실당 1박 $2 별도 부과','@1: $2 ต่อห้องต่อคืน เรียกเก็บแยก','@1: $2 mỗi phòng mỗi đêm, thu riêng.'],
+[/^(RM [\d,.]+) per pet per stay$/,'每只宠物每次入住 $1','$1 setiap haiwan setiap penginapan','ペット1匹につき $1（1滞在）','반려동물 1마리당 $1 (1회 숙박)','$1 ต่อสัตว์เลี้ยงต่อการเข้าพัก','$1 mỗi thú cưng mỗi lần ở'],
+[/^Pets allowed$/,'可带宠物','Haiwan dibenarkan','ペット可','반려동물 동반 가능','อนุญาตสัตว์เลี้ยง','Cho phép thú cưng'],
+[/^(RM [\d,.]+) per pet per stay, max (\d+)$/,'每只宠物每次 $1，最多 $2 只','$1 setiap haiwan, maks $2','ペット1匹 $1、最大$2匹','1마리당 $1, 최대 $2마리','$1 ต่อตัว สูงสุด $2 ตัว','$1 mỗi thú cưng, tối đa $2'],
+[/^(RM [\d,.]+) per mattress per night$/,'每张床垫每晚 $1','$1 setiap tilam semalam','マットレス1枚1泊 $1','매트리스 1개 1박 $1','$1 ต่อที่นอนต่อคืน','$1 mỗi nệm mỗi đêm'],
+[/^max (\d+)$/,'最多 $1','maks $1','最大$1','최대 $1','สูงสุด $1','tối đa $1'],
+[/^(\d+) needed for (\d+) guests$/,'$2 位客人需要 $1 张','$1 diperlukan untuk $2 tetamu','$2名様には$1枚必要','$2명에 $1개 필요','ต้องใช้ $1 ชิ้นสำหรับ $2 คน','cần $1 cho $2 khách'],
+[/^(.+) does not allow pets$/,'$1 不允许携带宠物','$1 tidak membenarkan haiwan peliharaan','$1 はペット不可です','$1 은(는) 반려동물 불가입니다','$1 ไม่อนุญาตสัตว์เลี้ยง','$1 không nhận thú cưng'],
+[/^Standard check-in (.+), checkout (.+)\. Early and late times are confirmed by the property; you are refunded if they cannot be arranged\.$/,'标准入住 $1，退房 $2。提早入住和延迟退房由房源确认，无法安排会退款。','Daftar masuk biasa $1, keluar $2. Masa awal dan lewat disahkan oleh hartanah; bayaran dipulangkan jika tidak dapat diatur.','通常チェックイン $1、チェックアウト $2。アーリー・レイトは施設が確認し、手配できない場合は返金します。','기본 체크인 $1, 체크아웃 $2. 얼리·레이트는 숙소에서 확정하며 불가 시 환불됩니다.','เช็คอินปกติ $1 เช็คเอาท์ $2 เวลาก่อน/หลังกำหนดจะยืนยันโดยที่พัก หากจัดให้ไม่ได้จะคืนเงิน','Nhận phòng tiêu chuẩn $1, trả phòng $2. Giờ sớm/muộn do chỗ ở xác nhận; được hoàn tiền nếu không sắp xếp được.'],
+[/^from (RM [\d,.]+)$/,'$1 起','dari $1','$1〜','$1부터','เริ่มต้น $1','từ $1'],
+[/^minimum (\d+) hours\.$/,'最少 $1 小时。','minimum $1 jam.','最低$1時間','최소 $1시간','ขั้นต่ำ $1 ชั่วโมง','tối thiểu $1 giờ.'],
+[/^Trip (\d+)$/,'第 $1 趟','Perjalanan $1','行程 $1','일정 $1','เที่ยวที่ $1','Chuyến $1'],
+[/^book at least (\d+) hours ahead\.$/,'须提前至少 $1 小时预订。','tempah sekurang-kurangnya $1 jam lebih awal.','$1時間前までにご予約ください','최소 $1시간 전에 예약','จองล่วงหน้าอย่างน้อย $1 ชั่วโมง','đặt trước ít nhất $1 giờ.'],
+[/^(\d+)\. (Rooms|Extras|Details & pay|Confirmed)( ✓)?$/,'$1. @2$3','$1. @2$3','$1. @2$3','$1. @2$3','$1. @2$3','$1. @2$3'],
+[/^(.+) × (\d+) rooms$/,'$1 × $2 间','$1 × $2 bilik','$1 × $2室','$1 × $2실','$1 × $2 ห้อง','$1 × $2 phòng'],
+[/^(\d+) nights? × (RM [\d,.]+)$/,'$1 晚 × $2','$1 malam × $2','$1泊 × $2','$1박 × $2','$1 คืน × $2','$1 đêm × $2'],
+[/^extra (\d+) nights? × (RM [\d,.]+)$/,'续住 $1 晚 × $2','tambahan $1 malam × $2','延泊 $1泊 × $2','연장 $1박 × $2','เพิ่ม $1 คืน × $2','thêm $1 đêm × $2'],
+[/^(\d+) pets? × (RM [\d,.]+)$/,'$1 只 × $2','$1 haiwan × $2','$1匹 × $2','$1마리 × $2','$1 ตัว × $2','$1 thú cưng × $2'],
+[/^(\d+) × (\d+) nights? × (RM [\d,.]+)$/,'$1 张 × $2 晚 × $3','$1 × $2 malam × $3','$1枚 × $2泊 × $3','$1개 × $2박 × $3','$1 ชิ้น × $2 คืน × $3','$1 × $2 đêm × $3'],
+[/^(\d+) × (\d+) nights?$/,'$1 张 × $2 晚','$1 × $2 malam','$1枚 × $2泊','$1개 × $2박','$1 ชิ้น × $2 คืน','$1 × $2 đêm'],
+[/^(\d+) rooms? × (\d+) nights? × (RM [\d,.]+)$/,'$1 间 × $2 晚 × $3','$1 bilik × $2 malam × $3','$1室 × $2泊 × $3','객실 $1개 × $2박 × $3','$1 ห้อง × $2 คืน × $3','$1 phòng × $2 đêm × $3'],
+[/^Service tax (\d+)%$/,'服务税 $1%','Cukai perkhidmatan $1%','サービス税 $1%','서비스세 $1%','ภาษีบริการ $1%','Thuế dịch vụ $1%'],
+[/^(\d+)h$/,'$1 小时','$1 jam','$1時間','$1시간','$1 ชม.','$1 giờ'],
+[/^Foreign passport holders pay tourism tax of (RM [\d,.]+) per room per night, added once you enter your ID\.$/,'持外国护照者需缴旅游税，每间每晚 $1，填写证件后计入。','Pemegang pasport asing membayar cukai pelancongan $1 setiap bilik semalam, ditambah selepas anda masukkan ID.','外国パスポート所持者は観光税（1室1泊 $1）がかかり、身分証入力後に加算されます。','외국 여권 소지자는 관광세(객실당 1박 $1)가 부과되며 신분증 입력 후 추가됩니다.','ผู้ถือหนังสือเดินทางต่างชาติเสียภาษีการท่องเที่ยว $1 ต่อห้องต่อคืน จะเพิ่มหลังกรอกข้อมูลบัตร','Khách hộ chiếu nước ngoài trả thuế du lịch $1 mỗi phòng mỗi đêm, được cộng sau khi nhập giấy tờ.'],
+[/^Required for registration\. Foreign passport holders pay tourism tax of (RM [\d,.]+) per room per night; Malaysian citizens and PR holders don't\.$/,'登记入住必填。持外国护照者需缴旅游税，每间每晚 $1；马来西亚公民和永久居民免缴。','Wajib untuk pendaftaran. Pemegang pasport asing membayar cukai pelancongan $1 setiap bilik semalam; warganegara dan PR Malaysia tidak perlu.','宿泊登録に必要です。外国パスポート所持者は観光税（1室1泊 $1）がかかります。マレーシア国民・永住者は不要です。','투숙 등록에 필요합니다. 외국 여권 소지자는 관광세(객실당 1박 $1)가 부과되며, 말레이시아 국민·영주권자는 면제입니다.','จำเป็นสำหรับการลงทะเบียน ผู้ถือหนังสือเดินทางต่างชาติเสียภาษีการท่องเที่ยว $1 ต่อห้องต่อคืน พลเมืองและ PR มาเลเซียไม่ต้องเสีย','Bắt buộc khi đăng ký. Khách hộ chiếu nước ngoài trả thuế du lịch $1 mỗi phòng mỗi đêm; công dân và thường trú Malaysia được miễn.'],
+[/^Pay (RM [\d,.]+) \(test\)$/,'付款 $1（测试）','Bayar $1 (ujian)','$1 を支払う（テスト）','$1 결제 (테스트)','ชำระ $1 (ทดสอบ)','Thanh toán $1 (thử)'],
+[/^paid (RM [\d,.]+) \(test\)$/,'已付 $1（测试）','dibayar $1 (ujian)','支払済み $1（テスト）','결제 완료 $1 (테스트)','ชำระแล้ว $1 (ทดสอบ)','đã trả $1 (thử)'],
+[/^Emails sent \((\d+)\)$/,'已发送邮件（$1）','E-mel dihantar ($1)','送信メール（$1）','발송된 이메일 ($1)','อีเมลที่ส่งแล้ว ($1)','Email đã gửi ($1)'],
+[/^Check-in ([^·]+)$/,'入住 $1','Daftar masuk $1','チェックイン $1','체크인 $1','เช็คอิน $1','Nhận phòng $1'],
+[/^checkout ([^·]+)$/,'退房 $1','daftar keluar $1','チェックアウト $1','체크아웃 $1','เช็คเอาท์ $1','trả phòng $1'],
+[/^Request: (.+)$/,'要求：$1','Permintaan: $1','ご要望：$1','요청: $1','คำขอ: $1','Yêu cầu: $1'],
+[/^Refunded (RM [\d,.]+) on (.+)\.$/,'已于 $2 退款 $1。','Dipulangkan $1 pada $2.','$2 に $1 を返金しました。','$2에 $1 환불 완료.','คืนเงิน $1 เมื่อ $2','Đã hoàn $1 vào $2.'],
+[/^Pay (RM [\d,.]+) and extend \(test\)$/,'付款 $1 并续住（测试）','Bayar $1 dan lanjutkan (ujian)','$1 を支払って延泊（テスト）','$1 결제 후 연장 (테스트)','ชำระ $1 และขยายเวลา (ทดสอบ)','Trả $1 và gia hạn (thử)'],
+[/^Cancel (MTD-\d+) and refund (RM [\d,.]+)\? This cannot be undone\.$/,'确定取消 $1 并退款 $2？取消后无法恢复。','Batalkan $1 dan pulangkan $2? Tindakan ini tidak boleh dibatalkan.','$1 をキャンセルし $2 を返金しますか？元に戻せません。','$1을(를) 취소하고 $2를 환불할까요? 되돌릴 수 없습니다.','ยกเลิก $1 และคืนเงิน $2 ใช่หรือไม่ ไม่สามารถย้อนกลับได้','Hủy $1 và hoàn $2? Không thể hoàn tác.'],
+[/^Extended to (.+)\. Confirmation emails sent\.$/,'已续住至 $1，确认邮件已发送。','Dilanjutkan hingga $1. E-mel pengesahan dihantar.','$1 まで延泊しました。確認メールを送信しました。','$1까지 연장되었습니다. 확인 이메일을 보냈습니다.','ขยายถึง $1 แล้ว ส่งอีเมลยืนยันแล้ว','Đã gia hạn đến $1. Đã gửi email xác nhận.'],
+[/^Cancelled\. (RM [\d,.]+) refund issued \(test\)\.$/,'已取消，退款 $1（测试）。','Dibatalkan. Bayaran balik $1 (ujian).','キャンセルしました。$1 を返金（テスト）。','취소되었습니다. $1 환불 (테스트).','ยกเลิกแล้ว คืนเงิน $1 (ทดสอบ)','Đã hủy. Hoàn $1 (thử).'],
+[/^(\d+) guests need (\d+) extra mattress\(es\) for these rooms\.$/,'$1 位客人需要加 $2 张床垫。','$1 tetamu memerlukan $2 tilam tambahan.','$1名様には追加マットレスが$2枚必要です。','투숙객 $1명에 추가 매트리스 $2개가 필요합니다.','ผู้เข้าพัก $1 คนต้องเสริมที่นอน $2 ชิ้น','$1 khách cần thêm $2 nệm phụ.'],
+[/^Decoration must be booked at least (\d+) hours ahead\.$/,'房间布置须提前至少 $1 小时预订。','Hiasan mesti ditempah sekurang-kurangnya $1 jam lebih awal.','デコレーションは$1時間前までにご予約ください。','장식은 최소 $1시간 전에 예약해야 합니다.','ต้องจองการตกแต่งล่วงหน้าอย่างน้อย $1 ชั่วโมง','Trang trí phải đặt trước ít nhất $1 giờ.'],
+[/^Please set when the (.+) decoration should be ready\.$/,'请设定「@1」布置的完成时间。','Sila tetapkan bila hiasan @1 perlu siap.','「@1」の準備日時を入力してください。','@1 장식 완료 시간을 입력해 주세요.','กรุณาระบุเวลาที่การตกแต่ง @1 ต้องพร้อม','Vui lòng chọn thời gian hoàn tất trang trí @1.'],
+[/^(.+) with (.+), sleeps (\d+)\.$/,'@1，@2，可住 $3 人。','@1, @2, muat $3 orang.','@1・@2・定員$3名','@1, @2, 최대 $3명','@1 @2 พักได้ $3 คน','@1, @2, chứa $3 khách.'],
+[/^(.+)\. Unit number is shared after booking\.$/,'$1。单位号码于预订后提供。','$1. Nombor unit dikongsi selepas tempahan.','$1。部屋番号はご予約後にお知らせします。','$1. 호수는 예약 후 안내됩니다.','$1 แจ้งเลขห้องหลังการจอง','$1. Số căn hộ được gửi sau khi đặt.']
+];
+const DICT={};for(const row of TX){DICT[row[0].toLowerCase()]=row.slice(1)}
+let LANG='en';
+function tr(s){
+ if(LANG==='en'||!s)return s;const li=LI.indexOf(LANG);if(li<0)return s;
+ const d=DICT[s.toLowerCase()];if(d)return d[li];
+ for(const p of PX){const m=s.match(p[0]);if(m){return p[li+1].replace(/([$@])(\d)/g,(_,k,i)=>{const v=m[+i]||'';return k==='@'?tr(v):v})}}
+ for(const sep of [' · ',' — ']){if(s.includes(sep)){const parts=s.split(sep),out=parts.map(tr);if(out.some((x,i)=>x!==parts[i]))return out.join(sep)}}
+ return s;
+}
+function trDom(root){
+ if(LANG==='en')return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('pre,summary,script,style,[data-notr]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){const raw=n.nodeValue,t=raw.trim();if(!t||!/[A-Za-z]/.test(t))continue;const x=tr(t);if(x!==t)n.nodeValue=raw.replace(t,x)}
+ for(const el of root.querySelectorAll('[placeholder],[aria-label]')){for(const a of ['placeholder','aria-label']){const v=el.getAttribute(a);if(v){const x=tr(v);if(x!==v)el.setAttribute(a,x)}}}
+}
+
+const DEF={
+ buildings:[
+  {id:'hub',region:'Klang Valley',ptype:'condo',name:'The Hub SS2',city:'Petaling Jaya',hue:'#efe4d8',acc:'#b4530a',fee:0,feeLabel:'',pets:true,near:'SS2, Petaling Jaya',address:'',map:'',facilities:['Pool'],parking:'Free parking on premises',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'una',region:'Klang Valley',ptype:'condo',name:'UNA Serviced Apartment',city:'Kuala Lumpur · Maluri',hue:'#f3e3d3',acc:'#c8631f',fee:0,feeLabel:'',pets:true,near:'Sunway Velocity Mall 50 m · Maluri MRT 200 m · Maluri LRT 400 m',address:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'ukiyo',region:'Klang Valley',ptype:'hotel',name:'Ukiyo Hotel',city:'Petaling Jaya',hue:'#dfe4f3',acc:'#2b4fb3',fee:5,feeLabel:'Selangor sustainability fee',pets:false,near:'Petaling Jaya',address:'',map:'',facilities:['Fast check-in, no deposit'],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'h103',region:'Klang Valley',ptype:'hotel',name:'103 Hotel',city:'Kuala Lumpur · Cheras',hue:'#efe0dc',acc:'#9b2c2c',fee:0,feeLabel:'',pets:false,near:'Malls, public transport, hospitals and universities nearby',address:'Menara PGRM, Jalan Pudu Ulu, Cheras, Kuala Lumpur',map:'',facilities:['Pool (access card required)','Gym'],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'baron',region:'Klang Valley',ptype:'condo',name:'Baron Residence @ Lake City',city:'Kuala Lumpur North',hue:'#e6e1d5',acc:'#6b5a2e',fee:0,feeLabel:'',pets:false,near:'Lake City, KL North',address:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'dinara',region:'Negeri Sembilan',ptype:'resort',name:'D’INaRA Jelebu',city:'Negeri Sembilan',hue:'#dde9d6',acc:'#3f6b2a',fee:0,feeLabel:'',pets:false,near:'Kuala Klawang, Jelebu',address:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']}
+ ],
+ rooms:[],
+ fees:{pet:60,petMax:2,mat:40,sst:8,tt:10,minHours:3,lead:48},
+ early:[{label:'12:00 PM',price:50},{label:'10:00 AM',price:100}],
+ late:[{label:'2:00 PM',price:50},{label:'4:00 PM',price:100},{label:'6:00 PM',price:150}],
+ vehicles:[{name:'Sedan · up to 3 pax',transfer:120,hourly:60},{name:'MPV · up to 6 pax',transfer:180,hourly:80},{name:'Van · up to 10 pax',transfer:260,hourly:110}],
+ deco:[{id:'bday',name:'Surprise birthday',price:350,desc:'Balloons, banner, cake table, petals'},{id:'propose',name:'Proposal',price:899,desc:'Rose petals, candles, marquee letters, photo corner'},{id:'valentine',name:'Valentine’s',price:450,desc:'Heart balloons, roses, candlelight'},{id:'xmas',name:'Christmas',price:300,desc:'Mini tree, lights, stockings'},{id:'anniv',name:'Anniversary',price:400,desc:'Balloons, flowers, welcome card'}],
+ vendors:{transfer:{name:'Transport partner',email:'transport-partner@example.com'},deco:{name:'Decoration partner',email:'deco-partner@example.com'},hotel:'reservations@manatidur.com'}
+};
+{
+ const add=(b,type,size,beds,max,matMax,clean,pets,policy,units,list)=>{for(const [name,price] of list)DEF.rooms.push({id:(b+'-'+name).toLowerCase().replace(/[^a-z0-9]+/g,'-'),b,name,type,size,beds,max,matMax,price,clean,units,pets,policy,twin:/twin/i.test(name+beds)})};
+ const L=(arr,p)=>arr.map(x=>Array.isArray(x)?x:[x,p]);
+ add('hub','2-pax dual-key','38 m²','1 queen bed',2,1,40,true,'moderate',1,L([['Dualkey Sodalite',110],['Dualkey Heliodor',110],['Dualkey Golden Hour',125],'Dualkey The Taupe Tranquility','Dualkey Blue Sapphire','Dualkey Cotton Blue','Dualkey Candy Crush','Dualkey Gleam Odyssey','Dualkey Cozy Manhattan','Dualkey The Moonbeam Studio','Dualkey Minimal Rosé Stay'],110));
+ add('hub','2-pax dual-key studio','48 m²','1 queen bed',2,1,45,true,'moderate',1,L([['Studio Midnight Blue',120],'Studio Contemporary Comfort Space','Studio Meteorite','Studio Amber Scotch','Studio Morganite','Studio Forest Gump','Studio Luna Space','Studio Danburite','Studio The Starlight Loft','Studio Senja','Studio Blush & Gold'],120));
+ add('hub','2-pax suite','62 m²','1 queen bed',2,1,60,true,'moderate',1,L([['Cozy Home Suite',155],'Blue Opal Suite','Choco Latte Dreams','Fallen Rock Suite','Cozy Graphite Suite','Comfy Dandelion Suite','Lumina Cove Suite','Hip Artistic Home Suite','Comfy Snow Flake Suite','Cozy Silverstone Suite','Comfy Botswana Onyx Suite','Grayscale Getaway Suite','Comfy Deluxe Suite','Crimson Suite','Sand Castle Suite'],155));
+ add('hub','2–4-pax suite','62 m²','2 bedrooms',4,2,60,true,'moderate',1,L(['Royal Rocher Deluxe Suite'],180));
+ add('hub','2–4-pax suite','90 m²','2 bedrooms',4,2,80,true,'moderate',1,L(['Manor Charm','Vortex Suite','Deep Blue Sea Suite','Obsidian Suite','Duplex Ocean Suite','Duplex Cozy Suite','Harmony Home Suite'],220));
+ add('hub','2–6-pax suite','120 m²','3 bedrooms',6,2,100,true,'moderate',1,L(['Comfy Homie Suite'],300));
+ add('una','2-pax studio','301 sq ft','1 queen bed',2,1,40,true,'moderate',1,L(['Blue Starlight Studio'],150));
+ add('una','2–4-pax suite','829 sq ft','2 bedrooms',4,2,60,true,'moderate',1,L([['The Havana Suite',240],'Grigio Haven','Ivory Serenity Suite','The Sharon Suite','Lemon Pistachio Suite','The Maple Home Suite','The Wabi-Sabi Suite','Cozy Deluxe Suite','Greenie Matcha Suite','Blue Spruce Jr Suite','Coco de Brussels Suite','Wood & Zen Suite'],240));
+ add('una','2–4-pax suite','1,055 sq ft','2 bedrooms',4,2,80,true,'moderate',1,L(['Modern Monochrome Suite','Gray Dreamland Suite','Black Crystal Suite','Blue Moonlight Suite','Quint Lunar Suite','Jessica In Enchanted Forest','Turquoise Tide Suite','Heaven Haven','Minimal Luxe Suite','Vintage Vibes Suite'],280));
+ add('una','2–6-pax suite','1,066 sq ft','3 bedrooms',6,2,100,true,'moderate',1,L(['Blue Aurora Suite','Blue Tears Suite','Vivid Vistas Suite','The 16th Azure'],320));
+ add('ukiyo','Hotel room','9 m²','2 single beds',2,0,0,false,'flexible',4,L(['Twin Suite'],110));
+ add('ukiyo','Hotel room','9 m²','1 bed',2,0,0,false,'flexible',4,L(['Junior Suite'],110));
+ add('ukiyo','Hotel room','19 m²','1 queen bed',2,1,0,false,'flexible',4,L(['Deluxe Suite'],140));
+ add('ukiyo','Hotel room','29 m²','Queen bed with bathtub',2,1,0,false,'flexible',4,L(['Executive Suite'],180));
+ add('ukiyo','Hotel room','29 m²','Queen bed, separate living area',2,1,0,false,'flexible',4,L(['Cornerline Suite'],190));
+ add('h103','Hotel suite','500 sq ft','1 king bed · living & dining area',2,1,0,false,'flexible',10,L(['Premier King'],210));
+ add('h103','Hotel suite','500 sq ft','2 single beds · living & dining area',2,1,0,false,'flexible',4,L(['Deluxe Twin'],210));
+ add('baron','2–4-pax suite','62 m²','2 bedrooms',4,2,60,true,'moderate',1,L(['The Oakline Suite'],200));
+ add('dinara','Nature stay','—','Ask for details',2,1,80,false,'firm',1,L(['Bunker A','Bunker B'],250));
+ add('dinara','Nature stay','—','Ask for details',4,1,80,false,'firm',1,L(['Glasshouse','Traditional House'],350));
+ const AM={hub:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],una:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],baron:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Essentials'],ukiyo:['Wi-Fi','Air-conditioning','TV','Hair dryer','Essentials'],h103:['Wi-Fi','Air-conditioning','Kitchenette: microwave & sink (no cooking)','Minibar','TV'],dinara:['Essentials']};
+ for(const r of DEF.rooms){const hotel=/hotel/i.test(r.type),st=/studio|dual-key/i.test(r.type+r.name);
+  r.bedrooms=r.b==='dinara'?'':hotel?'Hotel room':st?'Studio':String(r.max<=2?1:r.max<=4?2:3);
+  r.baths=r.b==='dinara'?'':String(hotel||st||r.max<=2?1:2);
+  r.amen=AM[r.b].slice();r.about=`${r.type[0].toUpperCase()+r.type.slice(1)} with ${r.beds.toLowerCase()}, sleeps ${r.max}.`;
+  r.great=r.max>=4?['Families','Friends travelling together','Long stays']:['Couples','Business travellers','Solo travellers']}
+}
+const KEY='mtd-booking-v5';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const room=id=>S.cfg.rooms.find(r=>r.id===id);
+const bld=id=>S.cfg.buildings.find(x=>x.id===id);
+const items=b=>Object.entries(b.cart||{}).filter(([,q])=>q>0).map(([id,qty])=>({r:room(id),qty})).filter(x=>x.r);
+const nRooms=b=>items(b).reduce((a,x)=>a+x.qty,0);
+const cap=b=>items(b).reduce((a,x)=>a+x.r.max*x.qty,0);
+const matCap=b=>items(b).reduce((a,x)=>a+x.r.matMax*x.qty,0);
+const petsOk=b=>items(b).length>0&&!!bld(b.building)?.pets&&items(b).every(x=>x.r.pets);
+const PT={condo:'Condo / serviced apartment',hotel:'Hotel',resort:'Resort / nature stay'};
+const RT={studio:'Studio',b1:'1 bedroom',b2:'2 bedrooms',b3:'3+ bedrooms',hotel:'Hotel room',nature:'Nature stay'};
+const rKind=r=>r.bedrooms==='Studio'?'studio':r.bedrooms==='Hotel room'?'hotel':r.b==='dinara'||!r.bedrooms?'nature':+r.bedrooms>=3?'b3':'b'+r.bedrooms;
+const bMatch=x=>(!Q.region||x.region===Q.region)&&(!Q.ptype||x.ptype===Q.ptype)&&(!Q.rtype||S.cfg.rooms.some(r=>r.b===x.id&&rKind(r)===Q.rtype));
+const rPets=r=>!!bld(r.b)?.pets&&r.pets;
+const mask=v=>v?'•••• '+String(v).slice(-4):'';
+const IDT={mykad:'MyKad (Malaysian IC)',mypr:'MyPR (Malaysian PR)',passport:'Passport'};
+const idLine=g=>g.idType?`${IDT[g.idType]}${g.idType==='passport'?' · '+g.country:''} · ${mask(g.idNo)}`:'';
+const policyOf=b=>{const o=['flexible','moderate','firm','strict'];return items(b).map(x=>x.r.policy).sort((p,q)=>o.indexOf(q)-o.indexOf(p))[0]||'moderate'};
+const roomsTxt=b=>items(b).map(x=>`${x.r.name}${x.qty>1?' × '+x.qty:''}`).join(', ');
+
+function newQ(){const ci=addD(today,7),co=addD(today,10);return{step:1,ci,co,adults:2,children:0,building:'hub',cart:{},onlyFree:false,region:'',ptype:'',rtype:'',pets:0,mat:0,early:-1,late:-1,
+ svc:{arr:{on:false,veh:0,date:ci,time:'14:00',flight:'',pax:2},dep:{on:false,veh:0,date:co,time:'10:00',flight:'',pax:2}},
+ trans:[],deco:{},foreign:false,detail:null,guest:{name:'',email:'',phone:'',idType:'',idNo:'',country:''},req:'',agree:false,err:''}}
+
+function quote(b){
+ const c=S.cfg,n=nights(b.ci,b.co),L=[],its=items(b),nr=its.reduce((a,x)=>a+x.qty,0),bd=bld(b.building);
+ for(const {r,qty} of its)L.push({k:'room',label:`${r.name}${qty>1?` × ${qty} rooms`:''} · ${n} night${n>1?'s':''} × ${rm(r.price)}`,amt:r.price*n*qty});
+ const cl=its.reduce((a,x)=>a+x.r.clean*x.qty,0);if(cl)L.push({k:'clean',label:`Cleaning fee${nr>1?` · ${nr} rooms`:''}`,amt:cl});
+ if(b.pets)L.push({k:'pet',label:`Pet fee · ${b.pets} pet${b.pets>1?'s':''} × ${rm(c.fees.pet)}`,amt:b.pets*c.fees.pet});
+ if(b.mat)L.push({k:'mat',label:`Extra mattress · ${b.mat} × ${n} night${n>1?'s':''} × ${rm(c.fees.mat)}`,amt:b.mat*n*c.fees.mat});
+ if(b.early>=0){const e=c.early[b.early];L.push({k:'early',label:`Early check-in · ${e.label}`,amt:e.price})}
+ if(b.late>=0){const e=c.late[b.late];L.push({k:'late',label:`Late checkout · ${e.label}`,amt:e.price})}
+ for(const s of ['arr','dep']){const t=b.svc[s];if(!t.on)continue;const v=c.vehicles[t.veh];
+  L.push({k:'svc',sid:s,vendor:'transfer',label:`${s==='arr'?'Airport pickup':'Airport drop-off'} · ${v.name}`,amt:v.transfer,when:`${t.date}T${t.time||'12:00'}`,
+  detail:`${s==='arr'?'Airport pickup (KLIA/KLIA2 → property)':'Airport drop-off (property → KLIA/KLIA2)'} · ${v.name} · ${nice(t.date)} ${t.time} · flight ${t.flight||'TBC'} · ${t.pax} pax`})}
+ b.trans.forEach((t,i)=>{const v=c.vehicles[t.veh],h=Math.max(Number(t.hours)||0,c.fees.minHours);
+  L.push({k:'svc',sid:'t'+i,vendor:'transfer',label:`Transport · ${v.name} · ${h}h`,amt:v.hourly*h,when:`${t.date}T${t.time||'10:00'}`,
+  detail:`Chauffeured transport · ${v.name} · ${h} hours · ${nice(t.date)} ${t.time} · from ${t.from||'property'} to ${t.to||'TBC'}`})});
+ for(const d of c.deco){const x=b.deco[d.id];if(!x||!x.on)continue;
+  L.push({k:'svc',sid:'d:'+d.id,vendor:'deco',label:`Room decoration · ${d.name}`,amt:d.price,when:`${x.date}T${x.time||'15:00'}`,
+  detail:`Room decoration: ${d.name} (${d.desc}) · ready by ${nice(x.date)} ${x.time} · notes: ${x.note||'none'}`})}
+ const tax=L.reduce((a,l)=>a+l.amt,0);
+ if(c.fees.sst)L.push({k:'sst',label:`Service tax ${c.fees.sst}%`,amt:tax*c.fees.sst/100});
+ govFees(L,b,n,nr,bd);
+ return{L,n,total:L.reduce((a,l)=>a+l.amt,0)};
+}
+function govFees(L,b,n,nr,bd){
+ const c=S.cfg,rn=`${nr} room${nr>1?'s':''} × ${n} night${n>1?'s':''}`;
+ if(b.foreign&&c.fees.tt)L.push({k:'tt',label:`Tourism tax · ${rn} × ${rm(c.fees.tt)}`,amt:c.fees.tt*n*nr});
+ if(bd&&bd.fee)L.push({k:'tt',label:`${bd.feeLabel||'Local authority fee'} · ${rn} × ${rm(bd.fee)}`,amt:bd.fee*n*nr});
+}
+function extQuote(b,newCo){
+ const c=S.cfg,n=nights(b.co,newCo),L=[],its=items(b),nr=its.reduce((a,x)=>a+x.qty,0);
+ for(const {r,qty} of its)L.push({k:'room',label:`${r.name}${qty>1?` × ${qty}`:''} · extra ${n} night${n>1?'s':''} × ${rm(r.price)}`,amt:r.price*n*qty});
+ if(b.mat)L.push({k:'mat',label:`Extra mattress · ${b.mat} × ${n} night${n>1?'s':''}`,amt:b.mat*n*c.fees.mat});
+ const tax=L.reduce((a,l)=>a+l.amt,0);
+ if(c.fees.sst)L.push({k:'sst',label:`Service tax ${c.fees.sst}%`,amt:tax*c.fees.sst/100});
+ govFees(L,b,n,nr,bld(b.building));
+ return{L,n,total:L.reduce((a,l)=>a+l.amt,0),from:b.co,to:newCo};
+}
+function avail(id,ci,co,excl){
+ const r=room(id);if(!r)return 0;let min=r.units;
+ for(let d=ci;d<co;d=addD(d,1)){const used=(CLOUD?OCC:S.bookings.filter(b=>b.status!=='cancelled'&&b.ref!==excl)).filter(b=>b.ci<=d&&d<b.co).reduce((a,b)=>a+(b.cart[id]||0),0);min=Math.min(min,r.units-used)}
+ return Math.max(0,min);
+}
+const cartOk=(b,ci,co,excl)=>items(b).every(({r,qty})=>avail(r.id,ci,co,excl)>=qty);
+const allLines=b=>[...b.quote.L,...b.ext.flatMap(x=>x.L)];
+const paid=b=>b.payments.reduce((a,p)=>a+p.amt,0);
+function refundCalc(b,now=new Date()){
+ const ci=pd(b.ci);ci.setHours(15);const h=(ci-now)/36e5,booked=(now-new Date(b.created))/36e5,n=nights(b.ci,b.co);
+ if(h<0)return{can:false};
+ let f;
+ if(b.policy==='flexible')f=h>=24?1:(n-1)/n;
+ else if(b.policy==='moderate')f=h>=120?1:.5*(n-1)/n;
+ else if(b.policy==='firm')f=h>=720?1:h>=168?.5:0;
+ else f=(booked<=48&&h>=336)?1:h>=168?.5:0;
+ const rows=[];let tax=0,taxR=0,sst=0;
+ for(const l of allLines(b)){
+  let r=0;
+  if(['room','mat','pet','early','late'].includes(l.k))r=l.amt*f;
+  else if(l.k==='clean'||l.k==='tt')r=l.amt;
+  else if(l.k==='svc')r=(pdt(l.when)-now)/36e5>=S.cfg.fees.lead?l.amt:0;
+  else if(l.k==='sst'){sst+=l.amt;continue}
+  if(l.k!=='tt'){tax+=l.amt;taxR+=r}
+  rows.push({label:l.label,amt:l.amt,r});
+ }
+ if(sst)rows.push({label:'Service tax',amt:sst,r:tax?sst*taxR/tax:0});
+ const total=Math.min(rows.reduce((a,x)=>a+x.r,0),paid(b));
+ return{can:true,f,h,rows,total};
+}
+
+function sendEmails(b,kind,info){
+ const c=S.cfg,at=new Date().toISOString(),out=[];
+ const head=`Booking ${b.ref}\nGuest: ${b.guest.name} · ${b.guest.phone} · ${b.guest.email}\nBuilding: ${bld(b.building).name}\nRooms: ${roomsTxt(b)}\nStay: ${nice(b.ci)} → ${nice(b.co)} (${nights(b.ci,b.co)} nights)\nGuests: ${b.adults} adult(s), ${b.children} child(ren)${b.pets?` · ${b.pets} pet(s)`:''}${b.mat?` · ${b.mat} extra mattress(es)`:''}\nCheck-in: ${b.early>=0?c.early[b.early].label+' (early)':bld(b.building).checkin} · Checkout: ${b.late>=0?c.late[b.late].label+' (late)':bld(b.building).checkout}`;
+ const money=L=>L.map(l=>`  ${l.label}: ${rm(l.amt)}`).join('\n');
+ const svc=allLines(b).filter(l=>l.k==='svc');
+ const svcTxt=svc.length?'\n\nServices:\n'+svc.map(l=>'  • '+l.detail).join('\n'):'';
+ let gs,gb,hs,hb;
+ if(kind==='new'){
+  gs=`Booking confirmed · ${b.ref}`;gb=`Hi ${b.guest.name},\n\nThank you for booking with Manatidur. Your stay is confirmed.\n\n${head}${svcTxt}\n\nCharges:\n${money(b.quote.L)}\n  Total paid: ${rm(b.quote.total)}\n\nCancellation policy (${POL[b.policy].name}): ${POL[b.policy].text}\n\nManage, extend or cancel your booking anytime with reference ${b.ref} and this email address.\n\nManatidur Reservations`;
+  hs=`[New booking] ${b.ref} · ${bld(b.building).name} · ${nRooms(b)} room(s) · ${b.ci} → ${b.co}`;hb=`${head}\nGuest ID: ${idLine(b.guest)}${svcTxt}\n\nSpecial requests: ${b.req||'none'}\n\nCharges:\n${money(b.quote.L)}\n  Total paid: ${rm(b.quote.total)}`;
+ }else if(kind==='extend'){
+  gs=`Stay extended · ${b.ref}`;gb=`Hi ${b.guest.name},\n\nYour stay has been extended. New checkout: ${nice(b.co)}.\n\n${money(info.L)}\n  Paid now: ${rm(info.total)}\n\nManatidur Reservations`;
+  hs=`[Extension] ${b.ref} · checkout ${info.from} → ${b.co}`;hb=`${head}\n\nExtended from ${nice(info.from)} to ${nice(b.co)}.\n${money(info.L)}\n  Paid: ${rm(info.total)}`;
+ }else{
+  gs=`Booking cancelled · ${b.ref}`;gb=`Hi ${b.guest.name},\n\nYour booking ${b.ref} has been cancelled.\nRefund: ${rm(info.total)} to your original payment method.\n\nManatidur Reservations`;
+  hs=`[Cancelled] ${b.ref} · refund ${rm(info.total)}`;hb=`${head}\n\nCancelled ${new Date().toLocaleString('en-GB')}.\nPolicy: ${POL[b.policy].name}\nRefund: ${rm(info.total)}`;
+ }
+ out.push({to:b.guest.email,who:'Guest',subject:gs,body:gb});
+ out.push({to:c.vendors.hotel,who:'Hotel',subject:hs,body:hb});
+ for(const v of ['transfer','deco']){
+  let items=svc.filter(l=>l.vendor===v);
+  if(kind==='extend')items=items.filter(l=>l.sid==='dep'&&info.depMoved);
+  if(!items.length)continue;const vd=c.vendors[v];
+  const verb=kind==='new'?'New job':kind==='extend'?'Date changed':'CANCELLED';
+  out.push({to:vd.email,who:vd.name,subject:`[${verb}] ${b.ref} · ${b.guest.name}`,
+   body:`Hi ${vd.name},\n\n${kind==='new'?'Please arrange the following for our guest:':kind==='extend'?'The guest extended their stay. Updated job:':'The following job is cancelled. Please do not proceed:'}\n\n${items.map(l=>'  • '+l.detail).join('\n')}\n\nGuest: ${b.guest.name} · ${b.guest.phone}\nProperty booking: ${b.ref}\n\nThank you,\nManatidur Operations`});
+ }
+ for(const m of out)S.outbox.unshift({...m,ref:b.ref,at});
+ return out;
+}
+
+function mkRef(){let r;do{r='MTD-'+String(Math.floor(10000+Math.random()*90000))}while(S.bookings.some(b=>b.ref===r));return r}
+function addSeed(){
+ const ci=addD(today,10),co=addD(today,13),q=newQ();
+ Object.assign(q,{ci,co,building:'hub',cart:{[S.cfg.rooms[0].id]:1,[S.cfg.rooms[1].id]:1},adults:4,pets:1,early:0,foreign:true,req:'High floor if possible',
+  guest:{name:'Sample Guest',email:'sample@example.com',phone:'+65 9123 4567',idType:'passport',idNo:'E1234567X',country:'Singapore'}});
+ q.svc.arr={on:true,veh:0,date:ci,time:'13:30',flight:'SQ106',pax:2};q.svc.dep.date=co;
+ q.deco={bday:{on:true,date:ci,time:'15:00',note:'Banner "Happy Birthday Mei", pink and gold'}};
+ const b=mkLocal(q,'MTD-24817');b.created=new Date(Date.now()-3*864e5).toISOString();
+}
+function buildB(q,ref){
+ const qt=quote(q),b={...clone(q),lang:LANG,ref:ref||mkRef(),status:'confirmed',created:new Date().toISOString(),building:q.building,policy:policyOf(q),quote:qt,ext:[],
+  payments:[{amt:qt.total,at:new Date().toISOString(),desc:'Booking payment (test)'}],refund:null};
+ delete b.step;delete b.err;delete b.agree;delete b.onlyFree;delete b.detail;delete b.busy;b.guest.email=b.guest.email.trim();
+ return b;
+}
+function mkLocal(q,ref){const b=buildB(q,ref);S.bookings.unshift(b);b.mails=sendEmails(b,'new');save();return b}
+async function mkBooking(q){
+ if(!CLOUD)return mkLocal(q);
+ const b=buildB(q);
+ for(let k=0;k<3;k++){try{await DB.insertBooking(b);break}catch(e){if(k===2)throw e;b.ref=mkRef()}}
+ OCC.push({cart:b.cart,ci:b.ci,co:b.co});b.mails=sendEmails(b,'new');DB.emails(b.mails,b.ref);if(AUTH.staff)ADMB.unshift(b);save();return b;
+}
+let PUB=null;const LOCALPH={};
+function migrate(c){for(const r of c.rooms){if(r.sizeM2===undefined){const m=String(r.size||'').replace(/,/g,'').match(/([\d.]+)\s*(m²|sq ft)/);r.sizeM2=m?(m[2]==='m²'?+m[1]:Math.round(+m[1]/10.7639*10)/10):null}if(!r.photos)r.photos=[];if(!r.great)r.great=[];if(!r.amen)r.amen=[]}for(const b of c.buildings)if(!b.photos)b.photos=[];return c}
+migrate(DEF);
+if(!S||!S.bookings){S={cfg:clone(DEF),draft:false,bookings:[],outbox:[]};addSeed()}
+if(!S.draft)S.cfg=clone(DEF);migrate(S.cfg);
+const SBU='https://ifqnajureoliwstzabhb.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlmcW5hanVyZW9saXdzdHphYmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTg0MzgsImV4cCI6MjExMzA3NDQzOH0.cu6ta7nU5zhugmWr6Uj8m3yiNc64siUzrYBwVwsNrT4';
+let CLOUD=false,OCC=[],AUTH={email:'',staff:false,owner:false,checked:false},ADMB=[],ADME=[],STAFFL=[];
+function setSess(j){S.sess={at:j.access_token,rt:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S.sess&&S.sess.email)||''};save()}
+async function token(){const ss=S.sess;if(!ss)return SBK;if(Date.now()/1000>ss.exp-60){try{const r=await fetch(SBU+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ss.rt})});if(!r.ok)throw 0;setSess(await r.json())}catch(e){S.sess=null;save();AUTH={email:'',staff:false,owner:false,checked:true};return SBK}}return S.sess.at}
+async function sb(path,o={}){
+ const tok=o.anon?SBK:await token();
+ const h={apikey:SBK,Authorization:'Bearer '+tok,...(o.body!==undefined&&!o.raw?{'Content-Type':'application/json'}:{}),...(o.headers||{})};
+ const r=await fetch(SBU+path,{method:o.method||'GET',headers:h,body:o.raw?o.body:(o.body!==undefined?JSON.stringify(o.body):undefined)});
+ const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status));
+ return j;
+}
+const row=b=>({ref:b.ref,building:b.building,ci:b.ci,co:b.co,status:b.status,guest_email:b.guest.email.trim().toLowerCase(),data:b});
+async function shrink(f){try{const bm=await createImageBitmap(f),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));return out||f}catch(e){return f}}
+const DB={
+ async init(){const rows=await sb('/rest/v1/settings?id=eq.1&select=data',{anon:true});CLOUD=true;if(rows&&rows[0]&&rows[0].data&&rows[0].data.rooms){PUB=migrate(rows[0].data);if(!S.draft)S.cfg=clone(PUB)}await DB.occ()},
+ async occ(){const r=await sb('/rest/v1/rpc/occupancy',{method:'POST',body:{},anon:true});OCC=(r||[]).map(x=>({cart:x.cart||{},ci:x.ci,co:x.co}))},
+ async saveSettings(){await sb('/rest/v1/settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:1,data:S.cfg,updated_at:new Date().toISOString(),updated_by:AUTH.email}})},
+ async insertBooking(b){await sb('/rest/v1/bookings',{method:'POST',headers:{Prefer:'return=minimal'},body:row(b),anon:!AUTH.staff})},
+ async emails(out,ref){try{await sb('/rest/v1/emails',{method:'POST',headers:{Prefer:'return=minimal'},body:out.map(m=>({ref,to_addr:m.to,who:m.who,subject:m.subject,body:m.body})),anon:!AUTH.staff})}catch(e){}},
+ async lookup(ref,email){return await sb('/rest/v1/rpc/get_booking',{method:'POST',body:{p_ref:ref,p_email:email},anon:true})},
+ async update(b){if(AUTH.staff){await sb('/rest/v1/bookings?ref=eq.'+encodeURIComponent(b.ref),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{data:b,status:b.status,co:b.co,updated_at:new Date().toISOString()}})}else{const ok=await sb('/rest/v1/rpc/guest_update_booking',{method:'POST',body:{p_ref:b.ref,p_email:b.guest.email,p_data:b},anon:true});if(!ok)throw new Error('Update refused')}},
+ async staffLoad(){const ok=await sb('/rest/v1/rpc/is_staff',{method:'POST',body:{}});AUTH.staff=!!ok;AUTH.checked=true;if(!ok)return;
+  const [bk,em,st]=await Promise.all([sb('/rest/v1/bookings?select=data&order=created_at.desc&limit=500'),sb('/rest/v1/emails?select=*&order=created_at.desc&limit=300'),sb('/rest/v1/staff?select=*&order=created_at')]);
+  ADMB=(bk||[]).map(x=>x.data);ADME=(em||[]).map(m=>({to:m.to_addr,who:m.who,subject:m.subject,body:m.body,ref:m.ref,at:m.created_at}));STAFFL=st||[];AUTH.owner=STAFFL.some(x=>x.email.toLowerCase()===AUTH.email.toLowerCase()&&x.role==='owner')},
+ async upload(file,roomId){const blob=await shrink(file),base=file.name.replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'_').slice(0,40)||'photo',path=`${roomId}/${Date.now().toString(36)}-${base}.jpg`;await sb('/storage/v1/object/photos/'+path,{method:'POST',raw:true,body:blob,headers:{'Content-Type':'image/jpeg','x-upsert':'true'}});return SBU+'/storage/v1/object/public/photos/'+path}
+};
+const BKS=()=>CLOUD?ADMB:S.bookings,OUTB=()=>CLOUD?ADME:S.outbox;
+const getB=()=>CLOUD?M.b:S.bookings.find(x=>x.ref===M.ref);
+function persist(b,out,okMsg){if(!CLOUD){save();M.msg=okMsg;return render()}
+ DB.update(b).then(()=>{DB.emails(out,b.ref);M.mails=[...out,...(M.mails||[])];M.msg=okMsg;DB.occ().then(render)},e=>{M.err='Sorry, the change could not be saved: '+e.message}).finally(render)}
+(async()=>{if(typeof fetch!=='function')return;try{await DB.init();if(S.sess){AUTH.email=S.sess.email;try{await DB.staffLoad()}catch(e){}}render()}catch(e){CLOUD=false;try{const r=await fetch('settings.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.rooms&&j.buildings){PUB=migrate(j);if(!S.draft){S.cfg=clone(PUB);render()}}}}catch(_){}}})();
+for(const x of S.cfg.buildings)if(x.region==='Selangor'||x.region==='Kuala Lumpur')x.region='Klang Valley';
+
+let Q=newQ(),M={ref:null,newCo:'',ext:null,ask:false,err:'',msg:''},A={tab:'bk',ask:false,b:'hub',q:'',r:null,del:null,bo:null,dis:false,msg:''},last=null;
+
+const CAT={
+ amen:[['Essentials',['Fibre Wi-Fi','Wi-Fi','Air-conditioning','Essentials','Towels','Toiletries','Hair dryer','Iron','Wardrobe','Workspace']],
+  ['Kitchen',['Kitchen','Kitchenette: microwave & sink (no cooking)','Fridge','Microwave','Induction cooker','Kettle','Rice cooker','Cooking basics','Dishes & cutlery','Dining table','Water dispenser']],
+  ['Laundry',['Washer','Dryer','Drying rack']],
+  ['Entertainment',['TV','Smart TV','Netflix','Sofa']],
+  ['Bathroom',['Water heater','Bathtub','Shampoo & body wash']],
+  ['Safety',['Smoke alarm','Fire extinguisher','First aid kit','Keyless entry']],
+  ['Room extras',['Balcony','City view','Minibar','Baby cot on request']]],
+ great:[['Great for',['Couples','Families','Business travellers','Solo travellers','Friends travelling together','Groups','Long stays','Pet owners']]],
+ facilities:[['Building facilities',['Pool','Pool (access card required)','Gym','Free parking on premises','Paid parking','Lift','24-hour security','Playground','BBQ area','Sky lounge','Convenience store','Fast check-in, no deposit']]],
+ rules:[['House rules',['No smoking','No parties or events','Quiet hours 10 PM – 8 AM','No shoes inside','No durian','No cooking','ID required at check-in']]]
+};
+const catAll=k=>CAT[k].flatMap(g=>g[1]);
+const phSrc=p=>LOCALPH[p]||(/^(https?:|\/|data:|blob:)/.test(p)?p:'photos/'+encodeURI(p));
+const sizeTxt=r=>r.sizeM2?`${Math.round(r.sizeM2)} m² · ${Math.round(r.sizeM2*10.7639).toLocaleString('en')} sq ft`:'—';
+const cover=r=>{const ph=(r.photos&&r.photos.length?r.photos:(bld(r.b)?.photos||[]));return ph.length?`<img class="cov" src="${esc(phSrc(ph[0]))}" alt="${esc(r.name)}" loading="lazy" data-fb="1" data-room="${esc(r.id)}">`:pic(r)};
+const galArr=(arr,alt,rid)=>`<div class="gal">${arr.map((p,k)=>`<div><img src="${esc(phSrc(p))}" alt="${esc(alt)} photo ${k+1}" loading="lazy" data-fb="1" ${rid?`data-room="${esc(rid)}"`:''}><span>${k+1} / ${arr.length}</span></div>`).join('')}</div>`;
+const gallery=r=>r.photos&&r.photos.length?galArr(r.photos,r.name,r.id):(bld(r.b)?.photos||[]).length?galArr(bld(r.b).photos,bld(r.b).name,r.id):pic(r);
+function pic(r){
+ const B=bld(r.b)||{hue:'#ddd',acc:'#555'};r={...r,hue:B.hue,acc:B.acc};
+ const bed=(x,w)=>`<rect x="${x}" y="72" width="${w}" height="56" rx="8" fill="${r.acc}"/><rect x="${x-6}" y="110" width="${w+12}" height="36" rx="6" fill="#fff"/><rect x="${x-6}" y="122" width="${w+12}" height="24" rx="4" fill="${r.acc}" opacity=".35"/><ellipse cx="${x+w*.3}" cy="108" rx="${w*.17}" ry="8" fill="#fff"/><ellipse cx="${x+w*.7}" cy="108" rx="${w*.17}" ry="8" fill="#fff"/>`;
+ return `<svg viewBox="0 0 320 170" role="img" aria-label="${esc(r.name)} illustration"><rect width="320" height="170" fill="${r.hue}"/><rect y="140" width="320" height="30" fill="${r.acc}" opacity=".18"/><rect x="214" y="26" width="80" height="64" rx="4" fill="#cfe6ee" stroke="#fff" stroke-width="5"/><line x1="254" y1="26" x2="254" y2="90" stroke="#fff" stroke-width="4"/><circle cx="276" cy="44" r="7" fill="#fff" opacity=".8"/>${r.twin?bed(28,78)+bed(118,78):bed(40,150)}<rect x="208" y="112" width="22" height="30" rx="3" fill="${r.acc}" opacity=".6"/><path d="M211 112 l8-16 l8 16z" fill="#f6d58e"/></svg>`;
+}
+const stepBar=()=>`${Q.step>1&&Q.step<4?`<button class="lnk" data-act="back">← Back to ${Q.step===2?'rooms':'extras'}</button>`:''}<div class="steps">${['Rooms','Extras','Details & pay','Confirmed'].map((s,i)=>i+1<Q.step&&Q.step<4?`<button class="sb" data-act="goStep" data-s="${i+1}">${i+1}. ${s} ✓</button>`:`<b class="${Q.step===i+1?'on':''}">${i+1}. ${s}</b>`).join('')}</div>`;
+const stp=(f,v)=>`<span class="stp"><button type="button" data-act="dec" data-f="${f}" aria-label="Less">−</button><b>${v}</b><button type="button" data-act="inc" data-f="${f}" aria-label="More">+</button></span>`;
+const sel=(path,list,v,lab)=>`<select data-q="${path}" data-n="1" aria-label="${lab}">${list.map((x,i)=>`<option value="${i}" ${i==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+
+function sumHTML(){
+ if(!nRooms(Q))return'';const q=quote(Q),bd=bld(Q.building),p=policyOf(Q),g=Q.adults+Q.children;
+ return `<div class="card sum"><h3>${esc(bd.name)}</h3><div class="mut sm">${nice(Q.ci)} → ${nice(Q.co)} · ${nRooms(Q)} room${nRooms(Q)>1?'s':''} · ${g} guest${g>1?'s':''}</div>
+ <div style="margin-top:10px">${q.L.map(l=>`<div class="l"><span>${esc(l.label)}</span><span>${rm(l.amt)}</span></div>`).join('')}</div>
+ <div class="l t"><span>Total</span><span>${rm(q.total)}</span></div>
+ <div class="mut sm" style="margin-top:8px">${POL[p].name} cancellation policy</div>
+ <div class="mut sm">${Q.guest.idType?(Q.foreign?'Tourism tax applies: foreign passport holder.':'No tourism tax: Malaysian IC / PR holder.'):`Foreign passport holders pay tourism tax of ${rm(S.cfg.fees.tt)} per room per night, added once you enter your ID.`}</div></div>`;
+}
+
+function detHTML(r){
+ if(!r)return'';const B=bld(r.b),q=Q.cart[r.id]||0,a=avail(r.id,Q.ci,Q.co),pets=rPets(r);
+ const fact=(k,v)=>`<div class="fact"><span>${k}</span><b>${esc(v||'—')}</b></div>`;
+ const list=(t,arr)=>arr&&arr.length?`<h4>${t}</h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ return `<div class="ov" data-act="detX"></div><div class="modal" role="dialog" aria-modal="true" aria-label="${esc(r.name)}">
+ <div class="mh"><div><h2 style="margin:0">${esc(r.name)}</h2><div class="mut sm">${esc(B.name)} · ${esc(B.city)}</div></div><button class="btn alt" data-act="detX" aria-label="Close">✕</button></div>
+ <div class="mb">${gallery(r)}
+ <div class="facts">${fact('Room type',r.type)}${fact('Size',sizeTxt(r))}${fact('Bedrooms',r.bedrooms)}${fact('Bathrooms',r.baths)}${fact('Beds',r.beds)}${fact('Sleeps',r.max+(r.matMax?` (+${r.matMax} with extra mattress)`:''))}${fact('Check-in',B.checkin)}${fact('Checkout',B.checkout)}</div>
+ ${r.great&&r.great.length?`<h4>Great for</h4><div class="chips">${r.great.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
+ <h4>About this home</h4><p>${esc(r.about)}</p>
+ ${list('In the room',r.amen)}${list('Building facilities',B.facilities)}${r.photos&&r.photos.length&&(B.photos||[]).length?`<div style="margin-top:10px">${galArr(B.photos,B.name,'')}</div>`:''}${B.parking?`<h4>Parking</h4><p>${esc(B.parking)}</p>`:''}
+ <h4>House rules</h4><ul>${(B.rules||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${pets?`Pets allowed · ${rm(S.cfg.fees.pet)} per pet per stay, max ${S.cfg.fees.petMax}`:'No pets'}</li></ul>
+ <h4>Location</h4><p>${esc(B.city)}${B.near?` · ${esc(B.near)}`:''}<br><span class="mut sm">${B.address?esc(B.address)+'. Unit number is shared after booking.':'Exact address is shared after booking.'}</span>${B.map?`<br><a href="${esc(B.map)}" target="_blank" rel="noopener">Open in Google Maps</a>`:''}</p>
+ <h4>Price & policy</h4><p>${rm(r.price)} per night${r.clean?` · cleaning fee ${rm(r.clean)} per stay`:''}${B.fee?` · ${esc(B.feeLabel)} ${rm(B.fee)} per room per night`:''}<br><span class="mut sm">${POL[r.policy].name} cancellation: ${POL[r.policy].text}</span></p></div>
+ <div class="mf"><div><b>${rm(r.price)}</b> / night<div class="sm ${a>0?'okc':'err'}">${a>0?(r.units>1?`${a} left`:'Available'):'Sold out for these dates'}</div></div>
+ ${q?`<span class="stp"><button type="button" data-act="rq" data-id="${r.id}" data-d="-1" aria-label="Remove one">−</button><b>${q}</b><button type="button" data-act="rq" data-id="${r.id}" data-d="1" aria-label="Add one" ${q>=a?'disabled':''}>+</button></span>`:`<button class="btn" data-act="rq" data-id="${r.id}" data-d="1" ${a>0?'':'disabled'}>Add this room</button>`}</div></div>`;
+}
+function vBook(){
+ if(Q.step===1){
+  const n=nights(Q.ci,Q.co),g=Q.adults+Q.children,c=S.cfg;
+  const bl=c.buildings.filter(x=>bMatch(x)||(x.id===Q.building&&nRooms(Q)));
+  if(bl.length&&!bl.some(x=>x.id===Q.building)){Q.building=bl[0].id;Q.cart={}}
+  const list=c.rooms.filter(r=>r.b===Q.building&&(!Q.rtype||rKind(r)===Q.rtype)).map(r=>({r,a:avail(r.id,Q.ci,Q.co)})).filter(x=>!Q.onlyFree||x.a>0||Q.cart[x.r.id]);
+  const bd=bld(Q.building);
+  const nr=nRooms(Q),cp=cap(Q),mc=matCap(Q),perN=items(Q).reduce((a,x)=>a+x.r.price*x.qty,0);
+  return `<section class="hero"><div class="wrap"><span class="tag">Test mode · sample prices</span><h1 style="margin-top:12px">Find your stay in Malaysia</h1><p>Pick your dates and building, add as many rooms as you need, then add transfers, decoration and other extras in one booking.</p>
+  <form class="search" id="srch"><label class="f">Check-in<input type="date" id="ci" min="${today}" value="${Q.ci}"></label><label class="f">Checkout<input type="date" id="co" min="${addD(Q.ci,1)}" value="${Q.co}"></label>
+  <label class="f">Adults<select id="ad">${Array.from({length:20},(_,i)=>i+1).map(i=>`<option ${i===Q.adults?'selected':''}>${i}</option>`).join('')}</select></label>
+  <label class="f">Children<select id="ch">${Array.from({length:11},(_,i)=>i).map(i=>`<option ${i===Q.children?'selected':''}>${i}</option>`).join('')}</select></label>
+  ${(()=>{const regs=[...new Set(c.buildings.map(x=>x.region))];const opt=(id,lab,all,o,v)=>`<label class="f">${lab}<select id="${id}" data-sf="1"><option value="">${all}</option>${o.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+  return opt('rg','Region','All regions',regs.map(x=>[x,x]),Q.region)+opt('pt','Property type','All properties',Object.entries(PT),Q.ptype)+opt('rt','Room type','All room types',Object.entries(RT),Q.rtype)})()}
+  <button class="btn warn" type="submit">Search</button></form>${Q.err?`<p class="err">${esc(Q.err)}</p>`:''}</div></section>
+  <section class="wrap">${bl.length?'':'<p class="pol" style="margin-top:20px">No property matches these filters. Try another region, property or room type.</p>'}<div class="bchips">${bl.map(x=>{const k=c.rooms.filter(r=>r.b===x.id&&(!Q.rtype||rKind(r)===Q.rtype)).length;return `<button class="bchip ${x.id===Q.building?'on':''}" data-act="bld" data-id="${x.id}"><b>${esc(x.name)}</b><span>${esc(PT[x.ptype]||'')} · ${esc(x.city)} · ${k} room${k>1?'s':''}</span></button>`}).join('')}</div>
+  <div class="row" style="margin:22px 0 14px"><h2 style="margin:0">${esc(bd.name)} · ${n} night${n>1?'s':''}</h2><label class="opt" style="min-height:44px"><input type="checkbox" data-act2="free" ${Q.onlyFree?'checked':''}>Only show available</label></div>
+  ${bd.fee?`<p class="pol">${esc(bd.feeLabel)}: ${rm(bd.fee)} per room per night, charged separately.</p>`:''}
+  <div class="rooms">${list.map(({r,a})=>{const q=Q.cart[r.id]||0,est=r.price*n+r.clean;
+   return `<article class="room"><div data-act="det" data-id="${r.id}" style="cursor:pointer">${cover(r)}</div><div class="b"><h3 style="margin:0">${esc(r.name)}</h3><div class="mut sm">${esc(r.type)} · ${esc(sizeTxt(r))} · ${esc(r.beds)} · up to ${r.max} guests${r.matMax?` (+${r.matMax} with extra mattress)`:''}</div>
+   <div class="chips"><span class="chip ${rPets(r)?'':'no'}">${rPets(r)?'Pets allowed':'No pets'}</span><span class="chip">${r.bedrooms?esc(r.bedrooms==='Studio'||r.bedrooms==='Hotel room'?r.bedrooms:r.bedrooms+' bedroom'+(r.bedrooms>1?'s':'')):'Details to confirm'}</span><span class="chip">${POL[r.policy].name} cancellation</span></div><button class="lnk" data-act="det" data-id="${r.id}" style="justify-self:start;padding:0">View details →</button>
+   <div class="p"><div><div class="price">${rm(r.price)}<span class="mut sm" style="font-weight:400"> / night</span></div><div class="mut sm">${rm(est)} for ${n} night${n>1?'s':''}${r.clean?' + cleaning':''}, before tax</div>
+   <div class="sm ${a>0?'okc':'err'}">${a>0?(r.units>1?`${a} room${a>1?'s':''} left`:'Available'):'Sold out for these dates'}</div></div>
+   ${q?`<span class="stp"><button type="button" data-act="rq" data-id="${r.id}" data-d="-1" aria-label="Remove one">−</button><b>${q}</b><button type="button" data-act="rq" data-id="${r.id}" data-d="1" aria-label="Add one" ${q>=a?'disabled':''}>+</button></span>`:`<button class="btn" data-act="rq" data-id="${r.id}" data-d="1" ${a>0?'':'disabled'}>Add</button>`}</div></div></article>`}).join('')}</div></section>
+  ${nr?`<div class="cart"><div class="wrap row"><div><b>${nr} room${nr>1?'s':''} · ${rm(perN)} / night</b><div class="sm">${esc(roomsTxt(Q))}</div>${g>cp+mc?`<div class="sm err">${g} guests, these rooms sleep ${cp}${mc?` (${cp+mc} with extra mattresses)`:''}. Add another room.</div>`:''}</div><div class="row" style="gap:8px"><button class="btn alt" data-act="clr">Clear</button><button class="btn warn" data-act="toX" ${g>cp+mc?'disabled':''}>Continue</button></div></div></div>`:''}${Q.detail?detHTML(room(Q.detail)):''}`;
+ }
+ if(Q.step===2){
+  const c=S.cfg,g=Q.adults+Q.children,need=Math.max(0,g-cap(Q)),mx=matCap(Q),pok=petsOk(Q);
+  const tr=s=>{const t=Q.svc[s];return `<div class="sub"><label class="opt"><input type="checkbox" data-q="svc.${s}.on" data-r="1" ${t.on?'checked':''}><span><b>${s==='arr'?'Airport pickup':'Airport drop-off'}</b><br><span class="mut sm">${s==='arr'?'KLIA / KLIA2 → property':'Property → KLIA / KLIA2'} · from ${rm(Math.min(...c.vehicles.map(v=>v.transfer)))}</span></span></label>
+   ${t.on?`<div class="fields"><label class="f">Vehicle${sel(`svc.${s}.veh`,c.vehicles.map(v=>`${v.name} · ${rm(v.transfer)}`),t.veh,'Vehicle')}</label><label class="f">Date<input type="date" data-q="svc.${s}.date" value="${t.date}"></label><label class="f">${s==='arr'?'Landing time':'Pickup time'}<input type="time" data-q="svc.${s}.time" value="${t.time}"></label><label class="f">Flight no.<input data-q="svc.${s}.flight" value="${esc(t.flight)}" placeholder="e.g. MH123"></label><label class="f">Passengers<input type="number" min="1" data-q="svc.${s}.pax" data-n="1" value="${t.pax}"></label></div>`:''}</div>`};
+  return `<div class="wrap">${stepBar()}<h2>Add extras to your stay</h2><div class="lay"><div>
+  <div class="card"><h3>Guests, pets & bedding</h3>
+   <div class="row" style="margin-bottom:12px"><div><b>Pets</b><div class="mut sm">${pok?`${rm(c.fees.pet)} per pet per stay · max ${c.fees.petMax}`:(bld(Q.building).pets?'Pets are not allowed in one or more of your rooms':`${esc(bld(Q.building).name)} does not allow pets`)}</div></div>${pok?stp('pets',Q.pets):''}</div>
+   <div class="row"><div><b>Extra mattress</b><div class="mut sm">${rm(c.fees.mat)} per mattress per night · max ${mx} · each adds 1 guest${need?` · <span class="err">${need} needed for ${g} guests</span>`:''}</div></div>${mx?stp('mat',Q.mat):'<span class="mut sm">Not available</span>'}</div></div>
+  <div class="card"><h3>Check-in & checkout time</h3><div class="mut sm" style="margin-bottom:8px">Standard check-in ${esc(bld(Q.building).checkin)}, checkout ${esc(bld(Q.building).checkout)}. Early and late times are confirmed by the property; you are refunded if they cannot be arranged.</div>
+   <b class="sm">Check-in</b><div class="opts" style="margin:6px 0 14px"><label class="opt"><input type="radio" name="early" value="-1" data-q="early" data-n="1" ${Q.early<0?'checked':''}>${esc(bld(Q.building).checkin)} · free</label>${c.early.map((e,i)=>`<label class="opt"><input type="radio" name="early" value="${i}" data-q="early" data-n="1" ${Q.early===i?'checked':''}>${esc(e.label)} · ${rm(e.price)}</label>`).join('')}</div>
+   <b class="sm">Checkout</b><div class="opts" style="margin-top:6px"><label class="opt"><input type="radio" name="late" value="-1" data-q="late" data-n="1" ${Q.late<0?'checked':''}>${esc(bld(Q.building).checkout)} · free</label>${c.late.map((e,i)=>`<label class="opt"><input type="radio" name="late" value="${i}" data-q="late" data-n="1" ${Q.late===i?'checked':''}>${esc(e.label)} · ${rm(e.price)}</label>`).join('')}</div></div>
+  <div class="card"><h3>Airport transfer</h3><div class="mut sm">Operated by our transport partner, who receives your trip details by email.</div>${tr('arr')}${tr('dep')}</div>
+  <div class="card"><h3>Transport with driver</h3><div class="mut sm">Hourly car with driver for city trips · minimum ${c.fees.minHours} hours.</div>
+   ${Q.trans.map((t,i)=>`<div class="sub"><div class="row"><b>Trip ${i+1}</b><button class="btn alt" data-act="rmTrans" data-i="${i}">Remove</button></div><div class="fields">
+   <label class="f">Vehicle${sel(`trans.${i}.veh`,c.vehicles.map(v=>`${v.name} · ${rm(v.hourly)}/h`),t.veh,'Vehicle')}</label><label class="f">Hours<input type="number" min="${c.fees.minHours}" data-q="trans.${i}.hours" data-n="1" value="${t.hours}"></label>
+   <label class="f">Date<input type="date" data-q="trans.${i}.date" value="${t.date}"></label><label class="f">Start time<input type="time" data-q="trans.${i}.time" value="${t.time}"></label>
+   <label class="f">Pickup<input data-q="trans.${i}.from" value="${esc(t.from)}" placeholder="Property"></label><label class="f">Destination<input data-q="trans.${i}.to" value="${esc(t.to)}" placeholder="e.g. Genting, Melaka"></label></div></div>`).join('')}
+   <div style="margin-top:12px"><button class="btn alt" data-act="addTrans">+ Add a trip</button></div></div>
+  <div class="card"><h3>Room decoration</h3><div class="mut sm">Set up before you arrive by our decoration partner · book at least ${c.fees.lead} hours ahead.</div>
+   ${c.deco.map(d=>{const x=Q.deco[d.id]||{};return `<div class="sub"><label class="opt"><input type="checkbox" data-q="deco.${d.id}.on" data-r="1" ${x.on?'checked':''}><span><b>${esc(d.name)} · ${rm(d.price)}</b><br><span class="mut sm">${esc(d.desc)}</span></span></label>
+   ${x.on?`<div class="fields"><label class="f">Ready on<input type="date" min="${Q.ci}" max="${Q.co}" data-q="deco.${d.id}.date" value="${x.date}"></label><label class="f">Ready by<input type="time" data-q="deco.${d.id}.time" value="${x.time}"></label><label class="f" style="grid-column:1/-1">Name on banner, colours, surprise notes<input data-q="deco.${d.id}.note" value="${esc(x.note)}"></label></div>`:''}</div>`}).join('')}</div>
+  <div class="card"><h3>Other requests</h3><textarea data-q="req" placeholder="High floor, baby cot, arrival details…">${esc(Q.req)}</textarea><div class="mut sm">Free requests, not guaranteed.</div></div>
+  ${Q.err?`<p class="err">${esc(Q.err)}</p>`:''}<div class="row"><button class="btn alt" data-act="back">Back</button><button class="btn" data-act="next">Continue</button></div>
+  </div><aside id="sum">${sumHTML()}</aside></div></div>`;
+ }
+ if(Q.step===3){
+  const g=Q.guest,ctry=['Singapore','China','Hong Kong','Taiwan','Indonesia','Thailand','Vietnam','Philippines','Brunei','Japan','South Korea','India','Australia','United Kingdom','United States','Other'];
+  return `<div class="wrap">${stepBar()}<h2>Your details</h2><div class="lay"><div>
+  <div class="card"><h3>Main guest</h3><div class="mut sm">Name must match the ID shown at check-in.</div><div class="fields"><label class="f">Full name (as in IC / passport)<input data-q="guest.name" value="${esc(g.name)}" autocomplete="name"></label><label class="f">Email<input type="email" data-q="guest.email" value="${esc(g.email)}" autocomplete="email"></label>
+  <label class="f">Phone / WhatsApp<input type="tel" data-q="guest.phone" value="${esc(g.phone)}" autocomplete="tel"></label></div></div>
+  <div class="card"><h3>Identification</h3><div class="mut sm">Required for registration. Foreign passport holders pay tourism tax of ${rm(S.cfg.fees.tt)} per room per night; Malaysian citizens and PR holders don't.</div>
+  <div class="opts" style="margin-top:10px">${Object.entries(IDT).map(([k,l])=>`<label class="opt"><input type="radio" name="idt" value="${k}" data-q="guest.idType" data-r="1" ${g.idType===k?'checked':''}>${l}</label>`).join('')}</div>
+  ${g.idType?`<div class="fields">${g.idType==='passport'?`<label class="f">Nationality (passport country)<select data-q="guest.country"><option value="">Choose…</option>${ctry.map(x=>`<option value="${x}" ${x===g.country?'selected':''}>${x}</option>`).join('')}</select></label>`:''}
+  <label class="f">${g.idType==='passport'?'Passport number':g.idType==='mypr'?'MyPR number':'IC number'}<input data-q="guest.idNo" value="${esc(g.idNo)}" placeholder="${g.idType==='passport'?'e.g. A12345678':'e.g. 900101-14-5678'}" autocomplete="off"></label></div>`:''}</div>
+  <div class="card"><h3>Cancellation policy · ${POL[policyOf(Q)].name}</h3><div class="pol">${POL[policyOf(Q)].text}${items(Q).some(x=>x.r.policy!==policyOf(Q))?'<br>Your booking mixes rooms with different policies, so the strictest one applies.':''}<br><br>${POLX}</div>
+  <label class="opt" style="margin-top:12px"><input type="checkbox" data-q="agree" data-r="1" ${Q.agree?'checked':''}>I agree to the cancellation policy and house rules</label></div>
+  <div class="card"><h3>Payment</h3><div class="mut sm">Test mode: no card is charged. The live version will open the payment gateway here.</div></div>
+  ${Q.err?`<p class="err">${esc(Q.err)}</p>`:''}<div class="row"><button class="btn alt" data-act="back">Back</button><button class="btn warn" data-act="pay" ${Q.busy?'disabled':''}>${Q.busy?'Saving…':`Pay ${rm(quote(Q).total)} (test)`}</button></div>
+  </div><aside id="sum">${sumHTML()}</aside></div></div>`;
+ }
+ const b=last;
+ return `<div class="wrap">${stepBar()}<div class="card" style="margin-top:20px"><span class="badge confirmed">Confirmed</span><h1 style="margin:12px 0 6px">You're booked.</h1>
+  <div class="big">${b.ref}</div><p class="mut">${esc(bld(b.building).name)} · ${esc(roomsTxt(b))} · ${nice(b.ci)} → ${nice(b.co)} · paid ${rm(b.quote.total)} (test)</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="open" data-ref="${b.ref}">Manage this booking</button><button class="btn alt" data-act="again">New booking</button></div></div>
+  <h2>Emails sent (${b.mails.length})</h2><p class="mut sm">Preview only. In the live version these go out automatically.</p>${mailList(b.mails)}<div style="height:40px"></div></div>`;
+}
+const mailList=ms=>ms.map(m=>`<details><summary>${esc(m.who)} · ${esc(m.to)} — ${esc(m.subject)}</summary><pre class="mail">${esc(m.body)}</pre></details>`).join('');
+
+function vManage(){
+ const b=getB();
+ if(!b)return `<div class="wrap" style="max-width:560px"><h2>Find your booking</h2><div class="card"><form id="look" class="fields" style="margin:0"><label class="f">Booking reference<input id="lr" placeholder="MTD-12345" value="${CLOUD?'':'MTD-24817'}"></label><label class="f">Email<input id="le" type="email" value="${CLOUD?'':'sample@example.com'}"></label><button class="btn" type="submit" style="grid-column:1/-1">Find booking</button></form>
+  ${M.err?`<p class="err">${esc(M.err)}</p>`:''}${CLOUD?'':'<p class="mut sm">Sample booking filled in for testing.</p>'}</div></div>`;
+ const rf=b.status==='confirmed'?refundCalc(b):null,L=allLines(b);
+ return `<div class="wrap"><div class="row" style="margin-top:24px"><div><span class="badge ${b.status}">${b.status==='confirmed'?'Confirmed':'Cancelled'}</span><h1 style="margin-top:10px">${b.ref}</h1></div><button class="btn alt" data-act="lookout">Find another booking</button></div>
+ <div class="lay" style="margin-top:16px"><div>
+ <div class="card"><h3>${esc(bld(b.building).name)}</h3><div>${esc(roomsTxt(b))}</div><div>${nice(b.ci)} → ${nice(b.co)} · ${nights(b.ci,b.co)} nights · ${nRooms(b)} room${nRooms(b)>1?"s":""}</div><div class="mut sm">${esc(b.guest.name)} · ${esc(b.guest.email)} · ${esc(b.guest.phone)}</div><div class="mut sm">${esc(idLine(b.guest))}</div>
+ <div class="mut sm">Check-in ${b.early>=0?S.cfg.early[b.early].label:esc(bld(b.building).checkin)} · checkout ${b.late>=0?S.cfg.late[b.late].label:esc(bld(b.building).checkout)}</div>${b.req?`<div class="mut sm">Request: ${esc(b.req)}</div>`:''}</div>
+ ${b.status!=='confirmed'?`<div class="card"><h3>Cancelled</h3><p>Refunded ${rm(b.refund.total)} on ${new Date(b.refund.at).toLocaleString('en-GB')}.</p></div>`:`
+ <div class="card"><h3>Extend your stay</h3><div class="fields" style="margin:0"><label class="f">New checkout date<input type="date" id="nco" min="${addD(b.co,1)}" value="${M.newCo||addD(b.co,1)}"></label><button class="btn alt" data-act="extChk" style="align-self:end">Check price</button></div>
+ ${M.ext?(M.ext.ok?`<div class="sub">${M.ext.q.L.map(l=>`<div class="row sm"><span>${esc(l.label)}</span><span>${rm(l.amt)}</span></div>`).join('')}<div class="row" style="font-weight:700;margin:8px 0"><span>To pay</span><span>${rm(M.ext.q.total)}</span></div><button class="btn" data-act="extPay">Pay ${rm(M.ext.q.total)} and extend (test)</button>${b.svc.dep.on&&b.svc.dep.date===b.co?'<div class="mut sm" style="margin-top:6px">Your airport drop-off moves to the new checkout date and the transport partner is notified.</div>':''}</div>`:`<p class="err">${esc(M.ext.msg)}</p>`):''}</div>
+ <div class="card"><h3>Cancel booking</h3><div class="pol">${POL[b.policy].name}: ${POL[b.policy].text}</div>
+ ${rf.can?`<table style="margin-top:10px" class="stack"><thead><tr><th>Item</th><th>Paid</th><th>Refund</th></tr></thead><tbody>${rf.rows.map(x=>`<tr><td>${esc(x.label)}</td><td>${rm(x.amt)}</td><td>${rm(x.r)}</td></tr>`).join('')}</tbody></table>
+ <div class="row" style="font-weight:700;margin:10px 0"><span>Refund if you cancel now</span><span>${rm(rf.total)}</span></div>
+ ${M.ask?`<p>Cancel ${b.ref} and refund ${rm(rf.total)}? This cannot be undone.</p><div class="row" style="justify-content:flex-start"><button class="btn warn" data-act="cxDo">Yes, cancel booking</button><button class="btn alt" data-act="cxNo">Keep booking</button></div>`:`<button class="btn alt" data-act="cxAsk">Cancel booking</button>`}`
+ :'<p class="err">Check-in time has passed, so this booking can no longer be cancelled online. Please contact us.</p>'}</div>`}
+ ${M.msg?`<p class="okc">${esc(M.msg)}</p>`:''}
+ <h2>Emails for this booking</h2>${mailList((CLOUD?(AUTH.staff?ADME:(M.mails||[])):S.outbox).filter(m=>m.ref===b.ref||!m.ref))}${M.err?`<p class="err">${esc(M.err)}</p>`:''}
+ </div><aside><div class="card sum"><h3>Payments</h3>${L.map(l=>`<div class="l"><span>${esc(l.label)}</span><span>${rm(l.amt)}</span></div>`).join('')}
+ <div class="l t"><span>Paid</span><span>${rm(paid(b))}</span></div>${b.refund?`<div class="l" style="color:var(--acc)"><span>Refunded</span><span>−${rm(b.refund.total)}</span></div>`:''}</div></aside></div></div>`;
+}
+
+function phUI(arr,tg,title,sub){
+ return `<h3 class="ah">${title}</h3><p class="hint" style="margin:0 0 8px">${sub} ${CLOUD?'Photos upload straight to the website and are resized automatically; press Save &amp; publish afterwards.':'Test version: also upload the same files to the <b>photos</b> folder in cPanel.'}</p>
+ ${A.up&&A.upT===tg?`<p class="okc">Uploading ${A.up} photo${A.up>1?'s':''}…</p>`:''}
+ <div class="phs">${arr.map((p,k)=>`<figure><img src="${esc(phSrc(p))}" alt="" data-fb="1"><figcaption>${k?'':'<b>Cover · </b>'}${esc(decodeURIComponent(String(p).split('/').pop()))}</figcaption><div class="row" style="gap:4px">${k?`<button class="btn alt sm2" data-act="phUp" data-tg="${tg}" data-k="${k}" aria-label="Move earlier">←</button>`:''}<button class="btn alt sm2" data-act="phDel" data-tg="${tg}" data-k="${k}">Remove</button></div></figure>`).join('')}
+ <label class="drop" data-phd="${tg}"><input type="file" accept="image/*" multiple data-phf="${tg}" hidden><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0l-4 4m4-4l4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Add photos</b><span>Tap to choose, or drag photos here</span></label></div>`;
+}
+function phArr(tg){if(tg==='r')return room(A.r).photos;const b=S.cfg.buildings[+tg.slice(2)];if(!b.photos)b.photos=[];return b.photos}
+function phFiles(tg,files){const arr=phArr(tg),fs=[...files].filter(f=>/^image\//.test(f.type));if(!fs.length)return;
+ if(!CLOUD){for(const f of fs){LOCALPH[f.name]=URL.createObjectURL(f);if(!arr.includes(f.name))arr.push(f.name)}mark();return render()}
+ const key=tg==='r'?A.r:'b-'+S.cfg.buildings[+tg.slice(2)].id;A.up=fs.length;A.upT=tg;A.msg='';render();
+ (async()=>{for(const f of fs){try{arr.push(await DB.upload(f,key));mark()}catch(err){A.msg='A photo could not be uploaded: '+err.message}A.up--;render()}})()}
+function loginHTML(){
+ const signed=!!S.sess;
+ return `<div class="wrap" style="max-width:460px"><h1 style="margin-top:28px">Admin</h1><div class="card" style="margin-top:16px">${signed&&AUTH.checked?`<h3>Not on the staff list yet</h3><p>You're signed in as <b>${esc(AUTH.email)}</b>, but this email hasn't been added as staff. Ask the owner to add it in Admin → Staff.</p><button class="btn alt" data-act="logout">Sign out</button>`:`
+ <h3>${A.su?'Create a staff account':'Staff sign-in'}</h3><form id="login" class="fields" style="margin:0"><label class="f w">Email<input id="lem" type="email" autocomplete="username" required></label><label class="f w">Password<span class="pw"><input id="lpw" type="password" autocomplete="${A.su?'new-password':'current-password'}" minlength="8" required><button type="button" class="eye" data-act="pwT" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="slash" d="M4 20L20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span></label>
+ <button class="btn" type="submit" style="grid-column:1/-1">${A.busy?'Please wait…':A.su?'Create account':'Sign in'}</button></form>
+ ${A.lmsg?`<p class="${A.lok?'okc':'err'}">${esc(A.lmsg)}</p>`:''}<button class="lnk" data-act="suT">${A.su?'I already have an account':'New staff? Create an account'}</button>`}</div></div>`;
+}
+function vAdmin(){
+ const c=S.cfg,tabs=[['bk','Bookings'],['rooms','Rooms'],['bld','Buildings'],['fees','Prices & times'],['svc','Transport & decoration'],['mail','Email outbox'],...(CLOUD?(AUTH.owner?[['staff','Staff']]:[]):[['pub','Publish']])];
+ if(CLOUD&&!AUTH.staff)return loginHTML();
+ const nI=(p,v,st)=>`<input type="number" inputmode="decimal" step="${st||'any'}" data-c="${p}" value="${esc(v)}">`,tI=(p,v,ph)=>`<input data-ct="${p}" value="${esc(v)}" placeholder="${esc(ph||'')}">`,lI=(p,v)=>`<textarea data-cl="${p}" rows="2">${esc((v||[]).join(', '))}</textarea>`;
+ const F=(lab,inner,hint,wide)=>`<label class="f${wide?' w':''}">${lab}${inner}${hint?`<span class="hint">${hint}</span>`:''}</label>`;
+ const selN=(p,v,from,to,fmt)=>`<select data-c="${p}">${Array.from({length:to-from+1},(_,i)=>i+from).map(i=>`<option value="${i}" ${i==v?'selected':''}>${fmt?fmt(i):i}</option>`).join('')}</select>`;
+ const selS=(p,v,opts)=>`<select data-ct="${p}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ const CK=(p,v,k)=>{v=v||[];const all=catAll(k),other=v.filter(x=>!all.includes(x));return `<div class="ckg">${CAT[k].map(([g,items])=>`${CAT[k].length>1?`<p class="ckh">${g}</p>`:''}<div class="cks">${items.map(it=>`<label class="ck"><input type="checkbox" data-ck="${p}" value="${esc(it)}" ${v.includes(it)?'checked':''}>${esc(it)}</label>`).join('')}</div>`).join('')}<label class="f" style="margin-top:8px">Other (separate with commas)<input data-co="${p}" data-cat="${k}" value="${esc(other.join(', '))}" placeholder="Anything not in the list"></label></div>`};
+ let body='';
+ if(A.tab==='bk')body=`<div class="scroll"><table class="stack"><thead><tr><th>Ref</th><th>Guest</th><th>Room</th><th>Stay</th><th>Extras</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody>${BKS().map(b=>`<tr><td><b>${b.ref}</b></td><td>${esc(b.guest.name)}<div class="mut sm">${esc(idLine(b.guest))}</div></td><td>${esc(bld(b.building)?.name)}<div class="mut sm">${esc(roomsTxt(b))}</div></td><td>${b.ci} → ${b.co}</td><td>${allLines(b).filter(l=>l.k==='svc').length} service(s)</td><td>${rm(paid(b)-(b.refund?b.refund.total:0))}</td><td><span class="badge ${b.status}">${b.status}</span></td><td><button class="btn alt" data-act="open" data-ref="${b.ref}">Open</button></td></tr>`).join('')}</tbody></table></div>`;
+ else if(A.tab==='rooms'){
+  const list=c.rooms.map((r,i)=>({r,i})).filter(x=>x.r.b===A.b&&(!A.q||x.r.name.toLowerCase().includes(A.q.toLowerCase())));
+  if(!A.r||!c.rooms.some(r=>r.id===A.r&&r.b===A.b))A.r=list[0]?.r.id||null;
+  const i=c.rooms.findIndex(r=>r.id===A.r),r=c.rooms[i];
+  body=`<div class="adm"><div class="alist"><div class="row" style="gap:8px">${`<select data-ab="1" aria-label="Building">${c.buildings.map(x=>`<option value="${x.id}" ${x.id===A.b?'selected':''}>${esc(x.name)} (${c.rooms.filter(r=>r.b===x.id).length})</option>`).join('')}</select>`}<input data-aq="1" value="${esc(A.q||'')}" placeholder="Search room name" aria-label="Search room name"></div>
+  <div class="ali">${list.map(x=>`<button class="${x.r.id===A.r?'on':''}" data-act="pickR" data-id="${x.r.id}"><b>${esc(x.r.name)}</b><span>${esc(x.r.type)} · ${rm(x.r.price)} · ${x.r.photos.length} photo${x.r.photos.length===1?'':'s'}</span></button>`).join('')||'<p class="mut sm">No rooms.</p>'}</div>
+  <button class="btn alt" data-act="addR" style="width:100%;margin-top:10px">+ Add a room to ${esc(bld(A.b).name)}</button></div>
+  <div class="aed">${r?`<div class="card"><div class="row"><h2 style="margin:0;font-size:22px">${esc(r.name)}</h2><div class="row" style="gap:8px"><button class="btn alt" data-act="dupR">Duplicate</button>${A.del===r.id?`<button class="btn warn" data-act="delR">Yes, delete</button><button class="btn alt" data-act="delNo">Keep</button>`:`<button class="btn alt" data-act="delAsk">Delete</button>`}</div></div>
+  ${phUI(r.photos,'r','Room photos','First photo is the cover of this room.')}
+  <h3 class="ah">Basics</h3><div class="fields">${F('Room name',tI(`rooms.${i}.name`,r.name),'',1)}${F('Building',selS(`rooms.${i}.b`,r.b,c.buildings.map(x=>[x.id,x.name])))}${F('Room type label',tI(`rooms.${i}.type`,r.type,'e.g. 2-pax suite'))}</div>
+  <h3 class="ah">Size & layout</h3><div class="fields">${F('Size (m²)',`<input type="number" inputmode="decimal" step="any" data-sz="m2" data-i="${i}" value="${r.sizeM2?Math.round(r.sizeM2*10)/10:''}">`)}${F('Size (sq ft)',`<input type="number" inputmode="decimal" step="any" data-sz="ft" data-i="${i}" value="${r.sizeM2?Math.round(r.sizeM2*10.7639):''}">`,'Type either one, the other fills in.')}
+  ${F('Bedrooms',selS(`rooms.${i}.bedrooms`,r.bedrooms,[['Studio','Studio'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6'],['Hotel room','Hotel room'],['','Not set']]))}${F('Bathrooms',selS(`rooms.${i}.baths`,r.baths,[['1','1'],['1.5','1.5'],['2','2'],['3','3'],['4','4'],['5','5'],['','Not set']]))}${F('Beds',tI(`rooms.${i}.beds`,r.beds,'e.g. 1 queen bed + 1 single'),'',1)}</div>
+  <h3 class="ah">Guests</h3><div class="fields">${F('Max guests',selN(`rooms.${i}.max`,r.max,1,20,n=>n+(n>1?' guests':' guest')))}${F('Max extra mattresses',selN(`rooms.${i}.matMax`,r.matMax,0,6,n=>n?n+' (each +1 guest)':'None'))}${F('Units of this room',nI(`rooms.${i}.units`,r.units,1),'1 for an apartment; the number of rooms for a hotel room type.')}${F('Pets',`<span class="opt" style="min-height:44px"><input type="checkbox" data-cb="rooms.${i}.pets" ${r.pets?'checked':''}>Pets allowed${bld(r.b).pets?'':' <span class="err">(building does not allow pets)</span>'}</span>`)}</div>
+  <h3 class="ah">Price & policy</h3><div class="fields">${F('Price per night (RM)',nI(`rooms.${i}.price`,r.price))}${F('Cleaning fee per stay (RM)',nI(`rooms.${i}.clean`,r.clean))}${F('Cancellation policy',selS(`rooms.${i}.policy`,r.policy,Object.entries(POL).map(([k,p])=>[k,p.name])))}</div>
+  <h3 class="ah">Listing details</h3><div class="fields">${F('About this home',`<textarea data-ct="rooms.${i}.about" rows="3">${esc(r.about)}</textarea>`,'',1)}</div><h3 class="ah">In the room</h3>${CK(`rooms.${i}.amen`,r.amen,'amen')}<h3 class="ah">Great for</h3>${CK(`rooms.${i}.great`,r.great,'great')}
+  </div>`:'<p class="mut">Pick a room on the left.</p>'}</div></div>`;
+ }
+ else if(A.tab==='bld')body=c.buildings.map((x,i)=>`<details class="card" data-bo="${x.id}" ${A.bo===x.id?'open':''}><summary style="font-size:17px">${esc(x.name)} <span class="mut sm">· ${esc(x.city)} · ${c.rooms.filter(r=>r.b===x.id).length} rooms</span></summary><div class="fields">
+  ${F('Building name',tI(`buildings.${i}.name`,x.name),'',1)}${F('Area shown to guests',tI(`buildings.${i}.city`,x.city))}${F('Region (search filter)',tI(`buildings.${i}.region`,x.region))}${F('Property type',selS(`buildings.${i}.ptype`,x.ptype,Object.entries(PT)))}
+  ${F('Pets',`<span class="opt" style="min-height:44px"><input type="checkbox" data-cb="buildings.${i}.pets" ${x.pets?'checked':''}>Building allows pets</span>`)}${F('Standard check-in',tI(`buildings.${i}.checkin`,x.checkin))}${F('Standard checkout',tI(`buildings.${i}.checkout`,x.checkout))}
+  ${F('Local authority fee per room per night (RM)',nI(`buildings.${i}.fee`,x.fee),'e.g. Selangor sustainability fee; 0 if none.')}${F('Fee name',tI(`buildings.${i}.feeLabel`,x.feeLabel))}
+  ${F('Nearby',tI(`buildings.${i}.near`,x.near),'',1)}${F('Address (unit number is not shown)',tI(`buildings.${i}.address`,x.address),'',1)}${F('Google Maps link',tI(`buildings.${i}.map`,x.map,'https://maps.app.goo.gl/…'),'',1)}
+  ${F('Parking',tI(`buildings.${i}.parking`,x.parking),'',1)}</div>${phUI(x.photos||[],'b:'+i,'Building & facility photos','Pool, gym, lobby, view… Upload once here and every room in this building shows them.')}<h3 class="ah">Building facilities</h3>${CK(`buildings.${i}.facilities`,x.facilities,'facilities')}<h3 class="ah">House rules</h3>${CK(`buildings.${i}.rules`,x.rules,'rules')}</details>`).join('')+`<div class="card"><h3>Add a building</h3><div class="row" style="justify-content:flex-start"><input data-nb="1" placeholder="Building name, e.g. 121 Residences" style="max-width:360px"><button class="btn" data-act="addB">Add building</button></div></div>`;
+ else if(A.tab==='fees'){
+  const tl=(k,lab)=>`<div class="card"><h3>${lab}</h3><p class="hint">Each option is a time guests can pick and its price. Standard times are set per building.</p><table><thead><tr><th>Time</th><th>Price (RM)</th><th></th></tr></thead><tbody>${c[k].map((e,i)=>`<tr><td>${tI(`${k}.${i}.label`,e.label,'e.g. 1:00 PM')}</td><td>${nI(`${k}.${i}.price`,e.price)}</td><td><button class="btn alt sm2" data-act="tlDel" data-k="${k}" data-i="${i}">Remove</button></td></tr>`).join('')}</tbody></table><button class="btn alt" data-act="tlAdd" data-k="${k}" style="margin-top:10px">+ Add a time</button></div>`;
+  body=tl('early','Early check-in')+tl('late','Late checkout')+`<div class="card"><h3>Fees & tax</h3><div class="fields">${F('Pet fee per pet per stay (RM)',nI('fees.pet',c.fees.pet))}${F('Max pets per booking',selN('fees.petMax',c.fees.petMax,0,6))}${F('Extra mattress per night (RM)',nI('fees.mat',c.fees.mat))}${F('Service tax (%)',nI('fees.sst',c.fees.sst))}${F('Tourism tax per room per night (RM)',nI('fees.tt',c.fees.tt),'Foreign passport holders only.')}${F('Service refund cut-off (hours)',nI('fees.lead',c.fees.lead,1))}</div></div>`;
+ }
+ else if(A.tab==='svc')body=`<div class="card"><h3>Vehicles</h3><table class="stack"><thead><tr><th>Vehicle</th><th>Airport transfer (RM)</th><th>Per hour (RM)</th></tr></thead><tbody>${c.vehicles.map((v,i)=>`<tr><td>${tI(`vehicles.${i}.name`,v.name)}</td><td>${nI(`vehicles.${i}.transfer`,v.transfer)}</td><td>${nI(`vehicles.${i}.hourly`,v.hourly)}</td></tr>`).join('')}</tbody></table><div class="fields">${F('Minimum hours for car with driver',nI('fees.minHours',c.fees.minHours,1))}</div></div>
+ <div class="card"><h3>Decoration packages</h3><table class="stack"><thead><tr><th>Package</th><th>Price (RM)</th><th>What's included</th></tr></thead><tbody>${c.deco.map((d,i)=>`<tr><td>${tI(`deco.${i}.name`,d.name)}</td><td>${nI(`deco.${i}.price`,d.price)}</td><td>${tI(`deco.${i}.desc`,d.desc)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h3>Who gets emailed</h3><div class="fields">${F('Hotel reservations email',tI('vendors.hotel',c.vendors.hotel),'',1)}${F('Transport partner name',tI('vendors.transfer.name',c.vendors.transfer.name))}${F('Transport partner email',tI('vendors.transfer.email',c.vendors.transfer.email))}${F('Decoration partner name',tI('vendors.deco.name',c.vendors.deco.name))}${F('Decoration partner email',tI('vendors.deco.email',c.vendors.deco.email))}</div></div>`;
+ else if(A.tab==='pub')body=`<div class="card"><h3>Publish your changes</h3><p>Edits in Admin are a draft saved in this browser only. To show them to every guest:</p><ol><li>Press <b>Download settings.json</b>.</li><li>In cPanel File Manager, open the <b>booking.manatidur.com</b> folder and upload it (replace the old one).</li><li>Reload the site. Everyone now sees the new rooms, prices and photos.</li></ol>
+ <div class="row" style="justify-content:flex-start;gap:8px"><button class="btn" data-act="dlSet">Download settings.json</button><button class="btn alt" data-act="cpSet">Copy settings</button>${S.draft?(A.dis?`<button class="btn warn" data-act="disDo">Yes, discard my changes</button><button class="btn alt" data-act="disNo">Keep</button>`:`<button class="btn alt" data-act="disAsk">Discard draft</button>`):''}</div>${A.msg?`<p class="okc">${esc(A.msg)}</p>`:''}
+ <p class="hint">${PUB?'This site is using a published settings.json.':'No settings.json found on the site yet, so it uses the built-in sample settings.'}</p></div>`;
+ else if(A.tab==='staff')body=`<div class="card"><h3>Staff who can open Admin</h3><p class="hint">Each person creates an account on the Admin sign-in page with their own email and password. Add their email here so they can get in.</p><table class="stack"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>${STAFFL.map(x=>`<tr><td>${esc(x.email)}</td><td>${x.role==='owner'?'Owner':'Staff'}</td><td>${x.email.toLowerCase()===AUTH.email.toLowerCase()?'<span class="hint">You</span>':`<button class="btn alt sm2" data-act="staffDel" data-e="${esc(x.email)}">Remove</button>`}</td></tr>`).join('')}</tbody></table>
+ <div class="row" style="justify-content:flex-start;gap:8px;margin-top:12px"><input id="sfe" type="email" placeholder="colleague@manatidur.com" style="max-width:300px"><select id="sfr" style="width:auto"><option value="staff">Staff</option><option value="owner">Owner</option></select><button class="btn" data-act="staffAdd">Add</button></div>${A.msg?`<p class="okc">${esc(A.msg)}</p>`:''}</div>`;
+ else body=`<p class="mut sm">${OUTB().length} emails · newest first</p>${mailList(OUTB())}`;
+ return `<div class="wrap"><div class="row" style="margin-top:28px"><h1>Admin</h1>${CLOUD?`<div class="row" style="gap:8px"><span class="hint">${esc(AUTH.email)}</span><button class="btn alt sm2" data-act="admRef">Refresh</button><button class="btn alt sm2" data-act="logout">Sign out</button></div>`:''}</div>${S.draft?(CLOUD?`<div class="savebar"><span><b>Unsaved changes.</b> Guests see them once you save.</span><span class="row" style="gap:8px">${A.dis?`<button class="btn alt sm2" data-act="disDo">Yes, discard</button><button class="btn alt sm2" data-act="disNo">Keep</button>`:`<button class="btn alt sm2" data-act="disAsk">Discard</button>`}<button class="btn" data-act="saveSet" ${A.saving?'disabled':''}>${A.saving?'Saving…':'Save & publish'}</button></span></div>`:`<p class="pol" style="margin-top:12px">You have changes that guests can't see yet. <button class="lnk" style="margin:0;min-height:0" data-act="tab" data-t="pub">Publish them →</button></p>`):(CLOUD&&A.msg&&A.tab!=='staff'?`<p class="okc">${esc(A.msg)}</p>`:'')}<div class="tabs">${tabs.map(([k,l])=>`<button data-act="tab" data-t="${k}" class="${A.tab===k?'on':''}">${l}</button>`).join('')}</div>${body}
+ ${CLOUD?'':`<div class="card" style="margin-top:24px"><h3>Reset test bookings</h3>${A.ask?`<p>Delete all test bookings and emails in this browser?</p><div class="row" style="justify-content:flex-start"><button class="btn warn" data-act="resetDo">Yes, reset</button><button class="btn alt" data-act="resetNo">Cancel</button></div>`:`<button class="btn alt" data-act="reset">Reset test bookings</button>`}</div>`}<div style="height:80px"></div></div>`;
+}
+const view=()=>{const h=location.hash.slice(1);return['manage','admin'].includes(h)?h:'book'};
+const SH=['book','extras','details','done'];
+function syncStep(){let st=SH.indexOf(location.hash.slice(1))+1||1;if(st===4&&!last)st=1;if((st===2||st===3)&&!nRooms(Q))st=1;if(st===3&&validate2())st=2;Q.step=st}
+const go=st=>{Q.err='';if(location.hash==='#'+SH[st-1])render(1);else location.hash=SH[st-1]};
+function render(top){
+ const v=view();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(v==='book')syncStep();
+ $('#app').innerHTML=v==='book'?vBook():v==='manage'?vManage():vAdmin();
+ for(const [sel,h] of ORIG)$(sel).innerHTML=h;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(v!=='admin')trDom($('#app'));trDom($('#nav'));trDom($('footer'));
+ if(top)window.scrollTo(0,0);
+}
+const getPath=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setPath=(o,p,v)=>{const k=p.split('.');for(let i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]]}o[k.at(-1)]=v};
+
+function validate2(){
+ const g=Q.adults+Q.children,cp=cap(Q);
+ if(g>cp+Q.mat)return`${g} guests need ${g-cp} extra mattress(es) for these rooms.`;
+ for(const s of ['arr','dep']){const t=Q.svc[s];if(t.on&&(!t.date||!t.time))return'Please add the date and time for your airport transfer.';if(s==='arr'&&t.on&&!t.flight)return'Please add your arrival flight number.'}
+ for(const t of Q.trans)if(!t.date||!t.time||!t.to)return'Please complete the date, time and destination for each transport trip.';
+ const lead=S.cfg.fees.lead;
+ for(const d of S.cfg.deco){const x=Q.deco[d.id];if(x&&x.on){if(!x.date||!x.time)return`Please set when the ${d.name} decoration should be ready.`;if((pdt(x.date+'T'+x.time)-new Date())/36e5<lead)return`Decoration must be booked at least ${lead} hours ahead.`}}
+ return'';
+}
+const ACT={
+ bld:t=>{if(Q.building!==t.dataset.id){Q.building=t.dataset.id;Q.cart={}}render()},
+ rq:t=>{const id=t.dataset.id,a=avail(id,Q.ci,Q.co);Q.cart[id]=Math.max(0,Math.min(a,(Q.cart[id]||0)+Number(t.dataset.d)));if(!Q.cart[id])delete Q.cart[id];render()},
+ toX:()=>{const g=Q.adults+Q.children,cp=cap(Q);Q.mat=Math.min(matCap(Q),Math.max(Q.mat,g-cp,0));if(!petsOk(Q))Q.pets=0;Q.detail=null;go(2)},
+ clr:()=>{Q.cart={};render()},
+ det:t=>{Q.detail=t.dataset.id;render()},
+ detX:()=>{Q.detail=null;render()},
+ goStep:t=>go(+t.dataset.s),
+ inc:t=>{const f=t.dataset.f,mx=f==='pets'?S.cfg.fees.petMax:matCap(Q);Q[f]=Math.min(mx,Q[f]+1);render()},
+ dec:t=>{const f=t.dataset.f;Q[f]=Math.max(0,Q[f]-1);render()},
+ addTrans:()=>{Q.trans.push({veh:0,hours:S.cfg.fees.minHours,date:Q.ci,time:'10:00',from:'',to:''});render()},
+ rmTrans:t=>{Q.trans.splice(+t.dataset.i,1);render()},
+ back:()=>go(Q.step-1),
+ next:()=>{Q.err=validate2();if(Q.err)return render();go(3)},
+ pay:()=>{const g=Q.guest,idn=(g.idNo||'').replace(/[\s-]/g,'');if(!g.name.trim()||!/^\S+@\S+\.\S+$/.test(g.email)||!g.phone.trim())Q.err='Please fill in your name, a valid email and phone number.';else if(!g.idType)Q.err='Please choose your ID type.';else if(g.idType==='passport'&&!g.country)Q.err='Please choose the country of your passport.';else if(g.idType==='mykad'&&!/^\d{12}$/.test(idn))Q.err='IC number must be 12 digits, e.g. 900101-14-5678.';else if(g.idType!=='mykad'&&!/^[A-Za-z0-9]{6,15}$/.test(idn))Q.err='Please enter a valid ID number.';else if(!Q.agree)Q.err='Please agree to the cancellation policy.';else if(!cartOk(Q,Q.ci,Q.co))Q.err='Sorry, one of your rooms was just booked. Please go back and choose another.';else Q.err='';
+  if(Q.err)return render();Q.busy=true;render();mkBooking(Q).then(b=>{last=b;const bd=Q.building;Q=newQ();Q.building=bd;go(4)},()=>{Q.busy=false;Q.err='Sorry, we could not save your booking. Please try again.';render()})},
+ again:()=>go(1),
+ open:t=>{M={ref:t.dataset.ref,b:CLOUD?(ADMB.find(x=>x.ref===t.dataset.ref)||(last&&last.ref===t.dataset.ref?last:null)):null,newCo:'',ext:null,ask:false,err:'',msg:'',mails:CLOUD&&last&&last.ref===t.dataset.ref?last.mails:[]};if(location.hash==='#manage')render(1);else location.hash='manage'},
+ lookout:()=>{M.ref=null;M.msg='';render(1)},
+ extChk:()=>{const b=getB(),nc=$('#nco').value;M.newCo=nc;M.msg='';
+  if(!nc||nc<=b.co)M.ext={ok:false,msg:'Choose a date after your current checkout.'};
+  else if(!cartOk(b,b.co,nc,b.ref))M.ext={ok:false,msg:'Sorry, not all of your rooms are free for those extra nights.'};
+  else M.ext={ok:true,q:extQuote(b,nc)};render()},
+ extPay:()=>{const b=getB(),q=M.ext.q;M.err='';
+  if(!cartOk(b,b.co,q.to,b.ref)){M.ext={ok:false,msg:'Sorry, those nights were just booked.'};return render()}
+  const depMoved=b.svc.dep.on&&b.svc.dep.date===b.co;
+  if(depMoved){b.svc.dep.date=q.to;const l=b.quote.L.find(x=>x.sid==='dep');if(l){l.when=`${q.to}T${b.svc.dep.time}`;l.detail=l.detail.replace(nice(q.from),nice(q.to))}}
+  b.ext.push({from:q.from,to:q.to,L:q.L,total:q.total});b.co=q.to;b.payments.push({amt:q.total,at:new Date().toISOString(),desc:'Extension (test)'});
+  const out=sendEmails(b,'extend',{...q,depMoved});M.ext=null;M.newCo='';persist(b,out,`Extended to ${nice(b.co)}. Confirmation emails sent.`)},
+ cxAsk:()=>{M.ask=true;render()},cxNo:()=>{M.ask=false;render()},
+ cxDo:()=>{const b=getB(),rf=refundCalc(b);M.err='';if(!rf.can)return render();
+  b.status='cancelled';b.refund={total:rf.total,at:new Date().toISOString()};const out=sendEmails(b,'cancel',rf);M.ask=false;persist(b,out,`Cancelled. ${rm(rf.total)} refund issued (test).`)},
+ tab:t=>{A.tab=t.dataset.t;render()},reset:()=>{A.ask=true;render()},resetNo:()=>{A.ask=false;render()},
+ resetDo:()=>{S.bookings=[];S.outbox=[];addSeed();A.ask=false;Q=newQ();M.ref=null;render(1)},
+ pwT:t=>{const i=$('#lpw');if(!i)return;const show=i.type==='password';i.type=show?'text':'password';t.setAttribute('aria-pressed',show);t.setAttribute('aria-label',show?'Hide password':'Show password');t.classList.toggle('on',show);i.focus()},
+ suT:()=>{A.su=!A.su;A.lmsg='';render()},
+ login:async()=>{const em=($('#lem')?.value||'').trim(),pw=$('#lpw')?.value||'';if(!em||pw.length<8){A.lmsg='Enter your email and a password of at least 8 characters.';A.lok=false;return render()}A.busy=true;A.lmsg='';render();
+  try{const r=await fetch(SBU+(A.su?'/auth/v1/signup':'/auth/v1/token?grant_type=password'),{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})}),j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Sign-in failed');
+   if(A.su&&!j.access_token){A.su=false;A.lok=true;A.lmsg=`Account created for ${em}. Ask the owner to approve it, then sign in here. You can ignore any confirmation email.`}
+   else{setSess(j.access_token?j:j.session);AUTH.email=S.sess.email||em;S.sess.email=AUTH.email;save();await DB.staffLoad();A.lmsg=''}}
+  catch(e){A.lok=false;A.lmsg=/confirm/i.test(e.message)?'This account is waiting for approval. Ask the owner to approve it.':e.message}
+  A.busy=false;render()},
+ logout:()=>{S.sess=null;AUTH={email:'',staff:false,owner:false,checked:false};ADMB=[];ADME=[];STAFFL=[];save();render()},
+ admRef:()=>{A.msg='';Promise.all([DB.staffLoad(),DB.occ()]).then(render,e=>{A.msg='Refresh failed: '+e.message;render()})},
+ saveSet:()=>{A.saving=true;A.msg='';render();DB.saveSettings().then(()=>{S.draft=false;PUB=clone(S.cfg);A.msg='Saved. Guests now see your changes.';save()},e=>{A.msg='Save failed: '+e.message}).finally(()=>{A.saving=false;render()})},
+ staffAdd:()=>{const em=($('#sfe')?.value||'').trim().toLowerCase(),role=$('#sfr')?.value||'staff';if(!/^\S+@\S+\.\S+$/.test(em)){A.msg='Enter a valid email.';return render()}
+  sb('/rest/v1/staff',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{email:em,role}}).then(()=>DB.staffLoad()).then(()=>{A.msg=`${em} added as ${role}.`;render()},e=>{A.msg='Could not add: '+e.message;render()})},
+ staffDel:t=>{sb('/rest/v1/staff?email=eq.'+encodeURIComponent(t.dataset.e),{method:'DELETE',headers:{Prefer:'return=minimal'}}).then(()=>DB.staffLoad()).then(()=>{A.msg='Removed.';render()},e=>{A.msg='Could not remove: '+e.message;render()})},
+ pickR:t=>{A.r=t.dataset.id;A.del=null;render()},
+ addR:()=>{const b=A.b,n=S.cfg.rooms.filter(r=>r.b===b).length+1,id=b+'-new-'+Date.now().toString(36);S.cfg.rooms.push({id,b,name:'New room '+n,type:'2-pax suite',size:'',sizeM2:null,beds:'1 queen bed',max:2,matMax:1,price:150,clean:40,units:1,pets:false,policy:'moderate',twin:false,bedrooms:'1',baths:'1',amen:[],about:'',great:[],photos:[]});A.r=id;mark();render()},
+ dupR:()=>{const r=room(A.r);if(!r)return;const c2=clone(r);c2.id=r.b+'-'+Date.now().toString(36);c2.name=r.name+' (copy)';S.cfg.rooms.splice(S.cfg.rooms.indexOf(r)+1,0,c2);A.r=c2.id;mark();render()},
+ delAsk:()=>{A.del=A.r;render()},delNo:()=>{A.del=null;render()},
+ delR:()=>{const i=S.cfg.rooms.findIndex(r=>r.id===A.r);if(i>=0)S.cfg.rooms.splice(i,1);A.r=null;A.del=null;mark();render()},
+ phDel:t=>{phArr(t.dataset.tg).splice(+t.dataset.k,1);mark();render()},
+ phUp:t=>{const a=phArr(t.dataset.tg),k=+t.dataset.k;[a[k-1],a[k]]=[a[k],a[k-1]];mark();render()},
+ tlAdd:t=>{S.cfg[t.dataset.k].push({label:'',price:0});mark();render()},
+ tlDel:t=>{S.cfg[t.dataset.k].splice(+t.dataset.i,1);mark();render()},
+ addB:()=>{const v=($('[data-nb]')?.value||'').trim();if(!v)return;const id=v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now().toString(36).slice(-3);S.cfg.buildings.push({id,region:'Klang Valley',ptype:'condo',name:v,city:'',hue:'#efe4d8',acc:'#b4530a',fee:0,feeLabel:'',pets:false,near:'',address:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events']});A.bo=id;mark();render()},
+ dlSet:()=>{const blob=new Blob([JSON.stringify(S.cfg,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='settings.json';document.body.appendChild(a);a.click();a.remove();A.msg='settings.json downloaded. Upload it to the booking.manatidur.com folder in cPanel.';render()},
+ cpSet:()=>{navigator.clipboard.writeText(JSON.stringify(S.cfg)).then(()=>{A.msg='Settings copied.';render()},()=>{A.msg='Copy was blocked by the browser. Use Download instead.';render()})},
+ disAsk:()=>{A.dis=true;render()},disNo:()=>{A.dis=false;render()},
+ disDo:()=>{S.cfg=clone(PUB||DEF);S.draft=false;A.dis=false;A.msg='Draft discarded.';save();render()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;e.preventDefault();ACT[t.dataset.act]?.(t)});
+function applySearch(){const ci=$('#ci').value,co=$('#co').value;Q.adults=+$('#ad').value;Q.children=+$('#ch').value;Q.region=$('#rg').value;Q.ptype=$('#pt').value;Q.rtype=$('#rt').value;
+ if(!ci||!co||co<=ci)Q.err='Checkout must be after check-in.';else if(ci<today)Q.err='Check-in cannot be in the past.';else{Q.err='';Q.ci=ci;Q.co=co;
+  for(const s of ['arr','dep'])if(!Q.svc[s].on)Q.svc[s].date=s==='arr'?ci:co;
+  for(const id in Q.cart){Q.cart[id]=Math.min(Q.cart[id],avail(id,ci,co));if(!Q.cart[id])delete Q.cart[id]}}}
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='srch'){applySearch();render()}
+ if(e.target.id==='login')ACT.login();
+ if(e.target.id==='look'&&CLOUD){const r=$('#lr').value.trim().toUpperCase(),em=$('#le').value.trim().toLowerCase();M.err='';DB.lookup(r,em).then(d=>{if(d){M={ref:d.ref,b:d,newCo:'',ext:null,ask:false,err:'',msg:'',mails:[]}}else M.err='No booking found with that reference and email.';render()},()=>{M.err='Could not reach the booking system. Please try again.';render()});return}
+ if(e.target.id==='look'){const r=$('#lr').value.trim().toUpperCase(),em=$('#le').value.trim().toLowerCase(),b=S.bookings.find(x=>x.ref===r&&x.guest.email.toLowerCase()===em);
+  if(b){M={ref:b.ref,newCo:'',ext:null,ask:false,err:'',msg:''}}else M.err='No booking found with that reference and email.';render()}
+});
+function onField(e){
+ const t=e.target;
+ if(t.dataset.q){let v=t.type==='checkbox'?t.checked:t.value;if(t.dataset.n)v=Number(v);
+  if(t.dataset.q.startsWith('deco.')){const id=t.dataset.q.split('.')[1];if(!Q.deco[id])Q.deco[id]={on:false,date:Q.ci,time:'15:00',note:''}}
+  setPath(Q,t.dataset.q,v);if(t.dataset.q==='guest.idType')Q.foreign=v==='passport';
+  if(t.dataset.r&&e.type==='change')render();else{const s=$('#sum');if(s)s.innerHTML=sumHTML()}}
+ else if(t.dataset.sf&&e.type==='change'){applySearch();render()}
+ else if(t.dataset.ab&&e.type==='change'){A.b=t.value;render()}
+ else if(t.dataset.act2==='free'&&e.type==='change'){Q.onlyFree=t.checked;render()}
+ else if(t.dataset.aq&&e.type==='input'){A.q=t.value;const p=t.selectionStart;render();const n=$('[data-aq]');if(n){n.focus();n.setSelectionRange(p,p)}}
+ else if(t.dataset.sz){const i=+t.dataset.i,v=parseFloat(t.value),r=S.cfg.rooms[i];r.sizeM2=isNaN(v)?null:(t.dataset.sz==='m2'?v:Math.round(v/10.7639*10)/10);const o=$(`[data-sz="${t.dataset.sz==='m2'?'ft':'m2'}"]`);if(o)o.value=r.sizeM2?(t.dataset.sz==='m2'?Math.round(r.sizeM2*10.7639):Math.round(r.sizeM2*10)/10):'';mark()}
+ else if(t.dataset.phf&&e.type==='change'){phFiles(t.dataset.phf,t.files);t.value=''}
+ else if(t.dataset.c){if(t.value!=='')setPath(S.cfg,t.dataset.c,Number(t.value));mark();if(e.type==='change'&&t.tagName==='SELECT')render()}
+ else if(t.dataset.ck&&e.type==='change'){const arr=getPath(S.cfg,t.dataset.ck)||[];const v=t.value;if(t.checked&&!arr.includes(v))arr.push(v);if(!t.checked){const k=arr.indexOf(v);if(k>=0)arr.splice(k,1)}setPath(S.cfg,t.dataset.ck,arr);mark()}
+ else if(t.dataset.co){const all=catAll(t.dataset.cat),cur=(getPath(S.cfg,t.dataset.co)||[]).filter(x=>all.includes(x)),oth=t.value.split(',').map(x=>x.trim()).filter(Boolean);setPath(S.cfg,t.dataset.co,[...cur,...oth]);mark()}
+ else if(t.dataset.cl){setPath(S.cfg,t.dataset.cl,t.value.split(',').map(x=>x.trim()).filter(Boolean));mark()}
+ else if(t.dataset.ct){setPath(S.cfg,t.dataset.ct,t.value);mark();if(e.type==='change'&&t.tagName==='SELECT'){if(/^rooms\.\d+\.b$/.test(t.dataset.ct))A.b=t.value;render()}}
+ else if(t.dataset.cb&&e.type==='change'){setPath(S.cfg,t.dataset.cb,t.checked);mark();render()}
+}
+document.addEventListener('input',onField);document.addEventListener('change',onField);
+function mark(){S.draft=true;save()}
+document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z){e.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z)z.classList.remove('over')});
+document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z){e.preventDefault();phFiles(z.dataset.phd,e.dataTransfer.files)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.bo&&d.open)A.bo=d.dataset.bo},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.phl){const v=t.value.trim(),r=room(A.r);if(v&&r){r.photos.push(v);mark();render()}}});
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.fb&&!t.dataset.failed){t.dataset.failed='1';const r=t.dataset.room&&room(t.dataset.room);if(r){const d=document.createElement('div');d.innerHTML=pic(r);t.replaceWith(d.firstChild)}else t.classList.add('broken')}},true);
+window.addEventListener('hashchange',()=>render(1));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.detail){Q.detail=null;render()}});
+const ORIG=[['#nav',$('#nav').innerHTML],['footer',$('footer').innerHTML]];
+{let pick=null;try{pick=localStorage.getItem('mtd-lang')}catch(e){}
+ if(!pick||!LANGS[pick]){for(const l of (navigator.languages||[navigator.language||'en'])){const p=String(l).toLowerCase().slice(0,2);if(LANGS[p]){pick=p;break}}}
+ LANG=LANGS[pick]?pick:'en';document.documentElement.lang=LANG;
+ const ls=$('#lang');const FLAG={en:'🇬🇧',zh:'🇨🇳',ms:'🇲🇾',ja:'🇯🇵',ko:'🇰🇷',th:'🇹🇭',vi:'🇻🇳'};
+ ls.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===LANG?'selected':''}>${FLAG[k]} ${v}</option>`).join('');
+ ls.addEventListener('change',()=>{LANG=ls.value;document.documentElement.lang=LANG;try{localStorage.setItem('mtd-lang',LANG)}catch(e){}render()});}
+save();render();
+}
+</script>
+</body>
+</html>
