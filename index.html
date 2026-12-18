@@ -1040,7 +1040,7 @@ const ACT={
   catch(e){A.lok=false;A.lmsg=/confirm/i.test(e.message)?'This account is waiting for approval. Ask the owner to approve it.':e.message}
   A.busy=false;render()},
  logout:()=>{S.sess=null;AUTH={email:'',staff:false,owner:false,checked:false};ADMB=[];ADME=[];STAFFL=[];save();render()},
- admRef:()=>{A.msg='';Promise.all([DB.staffLoad(),DB.occ()]).then(render,e=>{A.msg='Refresh failed: '+e.message;render()})},
+ admRef:()=>{A.msg='';S.draft=false;Promise.all([DB.staffLoad(),DB.init()]).then(render,e=>{A.msg='Refresh failed: '+e.message;render()})},
  saveSet:()=>{A.saving=true;A.msg='';render();DB.saveSettings().then(()=>{S.draft=false;PUBAT=new Date().toISOString();PUB=clone(S.cfg);A.msg='Saved. Guests now see your changes.';save()},e=>{A.msg='Save failed: '+e.message}).finally(()=>{A.saving=false;render()})},
  staffAdd:()=>{const em=($('#sfe')?.value||'').trim().toLowerCase(),role=$('#sfr')?.value||'staff';if(!/^\S+@\S+\.\S+$/.test(em)){A.msg='Enter a valid email.';return render()}
   sb('/rest/v1/staff',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{email:em,role}}).then(()=>DB.staffLoad()).then(()=>{A.msg=`${em} added as ${role}.`;render()},e=>{A.msg='Could not add: '+e.message;render()})},
