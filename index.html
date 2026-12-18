@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>{const h=new Date().getHours();document.documentElement.dataset.theme=(h>=7&&h<19)?"light":"dark"}</script>
 <title>Book your stay · Manatidur</title>
 <meta name="claude:search" content="A hotel and serviced-apartment booking engine prototype in test mode. Guests pick dates and a room type, add pets, extra mattresses, early check-in, late checkout, airport transfers, hourly transport and room decoration packages, then pay. Guests can extend or cancel a booking under an Airbnb-style cancellation policy, and an admin view lists bookings, editable prices and the email outbox for guests, the hotel and outsourced vendors.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1102,6 +1103,8 @@ const ORIG=[['#nav',$('#nav').innerHTML],['footer',$('footer').innerHTML]];
  const ls=$('#lang');const FLAG={en:'🇬🇧',zh:'🇨🇳',ms:'🇲🇾',ja:'🇯🇵',ko:'🇰🇷',th:'🇹🇭',vi:'🇻🇳'};
  ls.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===LANG?'selected':''}>${FLAG[k]} ${v}</option>`).join('');
  ls.addEventListener('change',()=>{LANG=ls.value;document.documentElement.lang=LANG;try{localStorage.setItem('mtd-lang',LANG)}catch(e){}render()});}
+function themeByTime(){const h=new Date().getHours();document.documentElement.dataset.theme=(h>=7&&h<19)?'light':'dark'}
+themeByTime();setInterval(themeByTime,5*60*1000);
 save();render();
 }
 </script>
