@@ -715,6 +715,7 @@ migrate(DEF);
 if(!S||!S.bookings){S={cfg:clone(DEF),draft:false,bookings:[],outbox:[]};addSeed()}
 if(!S.draft)S.cfg=clone(DEF);migrate(S.cfg);
 const SBU='https://ifqnajureoliwstzabhb.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlmcW5hanVyZW9saXdzdHphYmhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTg0MzgsImV4cCI6MjExMzA3NDQzOH0.cu6ta7nU5zhugmWr6Uj8m3yiNc64siUzrYBwVwsNrT4';
+let PUBAT='',DROPPED=false;
 let UNITS=(S&&S.units)||{},UNITS0={};
 let CLOUD=false,OCC=[],AUTH={email:'',staff:false,owner:false,checked:false},ADMB=[],ADME=[],STAFFL=[];
 function setSess(j){S.sess={at:j.access_token,rt:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S.sess&&S.sess.email)||''};save()}
@@ -730,7 +731,7 @@ async function sb(path,o={}){
 const row=b=>({ref:b.ref,building:b.building,ci:b.ci,co:b.co,status:b.status,guest_email:b.guest.email.trim().toLowerCase(),data:b});
 async function shrink(f){try{const bm=await createImageBitmap(f),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.84));return out||f}catch(e){return f}}
 const DB={
- async init(){const rows=await sb('/rest/v1/settings?id=eq.1&select=data',{anon:true});CLOUD=true;if(rows&&rows[0]&&rows[0].data&&rows[0].data.rooms){PUB=migrate(rows[0].data);if(!S.draft)S.cfg=clone(PUB)}await DB.occ()},
+ async init(){const rows=await sb('/rest/v1/settings?id=eq.1&select=data,updated_at',{anon:true});CLOUD=true;if(rows&&rows[0]&&rows[0].data&&rows[0].data.rooms){PUB=migrate(rows[0].data);PUBAT=rows[0].updated_at||'';if(S.draft&&!(Date.parse(PUBAT)<=(S.draftBase||0)+2000)){S.draft=false;DROPPED=true;try{A.msg='The website was updated from another device, so this device now shows the latest version. Unsaved edits made here earlier were not kept.'}catch(e){}}if(!S.draft)S.cfg=clone(PUB);save()}await DB.occ()},
  async occ(){const r=await sb('/rest/v1/rpc/occupancy',{method:'POST',body:{},anon:true});OCC=(r||[]).map(x=>({cart:x.cart||{},ci:x.ci,co:x.co}))},
  async saveSettings(){await sb('/rest/v1/settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:1,data:S.cfg,updated_at:new Date().toISOString(),updated_by:AUTH.email}});const ch=Object.keys(UNITS).filter(k=>UNITS[k]!==UNITS0[k]).map(k=>({room_id:k,unit:UNITS[k]||'',updated_at:new Date().toISOString()}));if(ch.length){await sb('/rest/v1/room_units',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:ch});UNITS0={...UNITS}}},
  async insertBooking(b){await sb('/rest/v1/bookings',{method:'POST',headers:{Prefer:'return=minimal'},body:row(b),anon:!AUTH.staff})},
@@ -1040,7 +1041,7 @@ const ACT={
   A.busy=false;render()},
  logout:()=>{S.sess=null;AUTH={email:'',staff:false,owner:false,checked:false};ADMB=[];ADME=[];STAFFL=[];save();render()},
  admRef:()=>{A.msg='';Promise.all([DB.staffLoad(),DB.occ()]).then(render,e=>{A.msg='Refresh failed: '+e.message;render()})},
- saveSet:()=>{A.saving=true;A.msg='';render();DB.saveSettings().then(()=>{S.draft=false;PUB=clone(S.cfg);A.msg='Saved. Guests now see your changes.';save()},e=>{A.msg='Save failed: '+e.message}).finally(()=>{A.saving=false;render()})},
+ saveSet:()=>{A.saving=true;A.msg='';render();DB.saveSettings().then(()=>{S.draft=false;PUBAT=new Date().toISOString();PUB=clone(S.cfg);A.msg='Saved. Guests now see your changes.';save()},e=>{A.msg='Save failed: '+e.message}).finally(()=>{A.saving=false;render()})},
  staffAdd:()=>{const em=($('#sfe')?.value||'').trim().toLowerCase(),role=$('#sfr')?.value||'staff';if(!/^\S+@\S+\.\S+$/.test(em)){A.msg='Enter a valid email.';return render()}
   sb('/rest/v1/staff',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{email:em,role}}).then(()=>DB.staffLoad()).then(()=>{A.msg=`${em} added as ${role}.`;render()},e=>{A.msg='Could not add: '+e.message;render()})},
  staffDel:t=>{sb('/rest/v1/staff?email=eq.'+encodeURIComponent(t.dataset.e),{method:'DELETE',headers:{Prefer:'return=minimal'}}).then(()=>DB.staffLoad()).then(()=>{A.msg='Removed.';render()},e=>{A.msg='Could not remove: '+e.message;render()})},
@@ -1092,7 +1093,7 @@ function onField(e){
  else if(t.dataset.cb&&e.type==='change'){setPath(S.cfg,t.dataset.cb,t.checked);mark();render()}
 }
 document.addEventListener('input',onField);document.addEventListener('change',onField);
-function mark(){S.draft=true;save()}
+function mark(){if(!S.draft)S.draftBase=Date.parse(PUBAT)||0;S.draft=true;save()}
 document.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z){e.preventDefault();z.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z)z.classList.remove('over')});
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-phd]');if(z){e.preventDefault();phFiles(z.dataset.phd,e.dataTransfer.files)}});
