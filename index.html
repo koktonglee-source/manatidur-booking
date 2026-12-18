@@ -124,7 +124,7 @@ label.f{font-size:12px;font-weight:700;color:var(--mut)}
 .mos .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:22px;font-weight:700}.mos .more.mob{display:none}
 .mos .mall{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.95);color:#111;font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 @media(max-width:600px){.mos,.mos.n3,.mos.n4,.mos.n5{grid-template-columns:1fr 1fr;grid-template-rows:220px 110px}.mos .mt:first-child{grid-column:1/3;grid-row:auto}.mos .mt:nth-child(n+4){display:none}.mos.n4 .mt:nth-child(4){grid-column:auto}.mos .more.mob{display:grid}.mos .mall{display:none}}
-#lb{position:fixed;inset:0;z-index:1000}@media(max-width:600px){.bchips{grid-template-columns:1fr 1fr;gap:8px}.bchip{padding:8px 10px;min-height:0}.bchip span:last-child{font-size:12px}}.lbw{position:absolute;inset:0;background:#0b0b0b;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.nav2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.nav2 .btn{display:inline-flex;align-items:center;gap:8px}.mb .nav2 svg,.nav2 svg{width:18px;height:18px;flex:none;border-radius:0}#lb{position:fixed;inset:0;z-index:1000}@media(max-width:600px){.bchips{grid-template-columns:1fr 1fr;gap:8px}.bchip{padding:8px 10px;min-height:0}.bchip span:last-child{font-size:12px}}.lbw{position:absolute;inset:0;background:#0b0b0b;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
 .lbt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px}.lbx{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:20px}.lbx:hover{background:rgba(255,255,255,.12)}
 .lbw>img{grid-row:2;justify-self:center;align-self:center;max-width:min(92vw,1400px);max-height:calc(100vh - 170px);object-fit:contain;border-radius:6px;user-select:none}
 .lbp,.lbn{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.16);font-size:32px;line-height:1;z-index:2}.lbp{left:14px}.lbn{right:14px}.lbp:hover,.lbn:hover{background:rgba(255,255,255,.3)}
@@ -826,7 +826,18 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 ruler:'<path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',
 bed:'<path d="M3 18V6M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
 paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5.5 3.5-5.5 6 0 1.5 1.5 2 3 1.5s3.5-.5 5 0 3 0 3-1.5c0-2.5-2.5-6-5.5-6z"/>',
+nosmoke:'<path d="M3 15h11v3H3zM17 15h1.5v3H17M20 15h1v3h-1M17 6c0 2 2 2 2 4M20 5c0 2 1.5 2 1.5 4M3 3l18 18"/>',
+party:'<path d="M5 21 9 9l6 6zM9 9l1.5-2M15 15l2-1.5M14 4l1 2M19 9l2-1M18 3l-1 3 3-1"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+shoe:'<path d="M3 16V8l4 1c1 2 3 3 6 3h3l5 2v2zM3 16v3h18v-3M3 3l18 18"/>',
+idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h5M14 13.5h4"/>',
+nopet:'<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5.5 3.5-5.5 6 0 1.5 1.5 2 3 1.5s3.5-.5 5 0 3 0 3-1.5c0-2.5-2.5-6-5.5-6zM3 3l18 18"/>',
+nofood:'<path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 2-2.5 5-2 9h2v11M3 3l18 18"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 dot:'<circle cx="12" cy="12" r="3"/>'};
+const RULER=[[/smok/i,'nosmoke'],[/part|event/i,'party'],[/quiet/i,'moon'],[/shoe/i,'shoe'],[/\bid\b|identity|passport/i,'idcard'],[/no pets/i,'nopet'],[/pet/i,'paw'],[/durian/i,'nofood'],[/cook/i,'nofood'],[/check-?in|check-?out|time/i,'clock']];
+const ruleIc=t=>{for(const [re,k] of RULER)if(re.test(t))return k;return /^no\b/i.test(t)?'ban':'dot'};
 const ICR=[[/wi-?fi|internet/i,'wifi'],[/air-?con/i,'snow'],[/kitchenette|microwave/i,'micro'],[/hair dryer/i,'wind'],[/kitchen|cook|induction/i,'pot'],[/washer|washing/i,'washer'],[/dryer|drying/i,'wind'],[/smart tv|^tv\b/i,'tv'],[/netflix|stream/i,'play'],[/iron/i,'iron'],[/towel/i,'towel'],[/toiletr|shampoo|body wash/i,'drop'],[/bathtub|bath\b/i,'bath'],[/heater/i,'drop'],[/fridge|minibar/i,'fridge'],[/kettle|water dispenser/i,'cup'],[/dishes|cutlery|cooking basics/i,'fork'],[/dining|table|workspace/i,'table'],[/sofa/i,'sofa'],[/smoke|fire ext/i,'flame'],[/first aid/i,'plus'],[/keyless|key/i,'key'],[/balcony/i,'sun'],[/view/i,'city'],[/baby|cot/i,'baby'],[/pool|swim/i,'pool'],[/gym|fitness/i,'gym'],[/parking|car park/i,'car'],[/lift|elevator/i,'lift'],[/security|guard/i,'shield'],[/playground|garden|park/i,'tree'],[/bbq|barbecue/i,'flame'],[/lounge|sky/i,'star'],[/store|shop|mart/i,'bag'],[/fast check|check-in/i,'bolt'],[/wardrobe|essential/i,'box'],[/pet/i,'paw']];
 const ic=(k,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICP[k]||ICP.dot}</svg>`;
 const icFor=t=>{for(const [re,k] of ICR)if(re.test(t))return k;return 'dot'};
@@ -880,7 +891,7 @@ function detHTML(r){
  ${r.great&&r.great.length?`<h4>Great for</h4><div class="chips">${r.great.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
  <h4>About this home</h4><p>${esc(r.about)}</p>
  ${icList('In the room',r.amen)}${icList('Building facilities',B.facilities)}${r.photos&&r.photos.length&&(B.photos||[]).length?`<div style="margin-top:10px">${galArr(B.photos,B.name,'')}</div>`:''}${B.parking?`<h4>Parking</h4><p>${esc(B.parking)}</p>`:''}
- <h4>House rules</h4><ul>${(B.rules||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${pets?`Pets allowed · ${rm(S.cfg.fees.pet)} per pet per stay, max ${S.cfg.fees.petMax}`:'No pets'}</li></ul>
+ <h4>House rules</h4><ul class="icl">${[...new Set(B.rules||[])].map(x=>`<li>${ic(ruleIc(x))}<span>${esc(x)}</span></li>`).join('')}<li>${ic(pets?'paw':'nopet')}<span>${pets?`Pets allowed · ${rm(S.cfg.fees.pet)} per pet per stay, max ${S.cfg.fees.petMax}`:'No pets'}</span></li></ul>
  <h4>Location</h4><p>${B.address?`<b>${esc(B.address)}</b><br>`:''}<span class="mut sm">${esc(B.city)}${B.near?` · ${esc(B.near)}`:''}</span>${B.address&&B.ptype!=='hotel'?'<br><span class="mut sm">Unit number is shared after booking.</span>':''}</p>${navBtns(B)}
  <h4>Price & policy</h4><p>${rm(r.price)} per night${r.clean?` · cleaning fee ${rm(r.clean)} per stay`:''}${B.fee?` · ${esc(B.feeLabel)} ${rm(B.fee)} per room per night`:''}<br><span class="mut sm">${POL[r.policy].name} cancellation: ${POL[r.policy].text}</span></p></div>
  <div class="mf"><div><b>${rm(r.price)}</b> / night<div class="sm ${a>0?'okc':'err'}">${a>0?(r.units>1?`${a} left`:'Available'):'Sold out for these dates'}</div></div>
