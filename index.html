@@ -62,7 +62,7 @@ td input,td select{min-width:70px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 8px}.tabs button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:500 15px inherit;cursor:pointer}.tabs button.on{background:var(--pri);color:var(--pin);border-color:var(--pri)}
 .badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}.badge.confirmed{background:var(--soft);color:var(--ok)}.badge.cancelled{background:var(--soft);color:var(--acc)}
 .big{font-size:30px;font-weight:700;color:var(--pri)}
-.bchips{display:flex;gap:10px;overflow-x:auto;padding:20px 0 4px;scroll-snap-type:x mandatory}.bchip{flex:none;scroll-snap-align:start;text-align:start;display:grid;gap:2px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Plus Jakarta Sans",sans-serif;cursor:pointer}.bchip span{font-size:13px;color:var(--mut)}.bchip.on{background:var(--pri);border-color:var(--pri);color:var(--pin)}.bchip.on span{color:inherit;opacity:.85}
+.bchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:20px 0 4px}.bchip{flex:none;scroll-snap-align:start;text-align:start;display:grid;gap:2px;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Plus Jakarta Sans",sans-serif;cursor:pointer}.bchip span{font-size:13px;color:var(--mut)}.bchip.on{background:var(--pri);border-color:var(--pri);color:var(--pin)}.bchip.on span{color:inherit;opacity:.85}
 .lnk{background:none;border:0;color:var(--pri);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px;padding:0;margin-top:16px}
 .steps .sb{padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--pri);color:var(--pri);font:500 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:32px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
@@ -113,7 +113,24 @@ label.f{font-size:12px;font-weight:700;color:var(--mut)}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><h1>Book your stay</h1><p>Loading…</p></div></section></main>
 
-<style>.unitno{display:inline-block;font:600 11px/1.6 ui-monospace,monospace;padding:0 6px;border-radius:6px;background:rgba(244,123,32,.14);color:#B4530A;margin-right:2px}footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}</style>
+<style>svg.ic,.room svg.ic,.mb svg.ic{width:18px;height:18px;display:inline-block;border-radius:0;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icl{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 20px}.icl li{display:flex;align-items:center;gap:12px;line-height:1.35}.mb .icl svg.ic{width:22px;height:22px}
+.eyb{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.rmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 2px;font-size:14px;color:var(--mut)}.rmeta>span{display:inline-flex;align-items:center;gap:6px}.room .rmeta svg.ic{width:16px;height:16px}
+.covw{position:relative}.pcount{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}.room .pcount svg.ic{width:14px;height:14px}
+.mos{position:relative;display:grid;gap:6px;border-radius:14px;overflow:hidden;grid-template-columns:2fr 1fr 1fr;grid-template-rows:150px 150px;margin-bottom:6px}
+.mos .mt{all:unset;cursor:zoom-in;position:relative;display:block;overflow:hidden;background:var(--soft)}.mos .mt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.mos .mt:hover img{transform:scale(1.04)}.mos .mt:focus-visible{outline:3px solid #F47B20;outline-offset:-3px}
+.mos .mt:first-child{grid-row:1/3}.mos.n1{grid-template-columns:1fr;grid-template-rows:300px}.mos.n2{grid-template-columns:1fr 1fr;grid-template-rows:300px}.mos.n2 .mt:first-child{grid-row:auto}.mos.n3{grid-template-columns:2fr 1fr}.mos.n4 .mt:nth-child(4){grid-column:2/4}
+.mos .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font-size:22px;font-weight:700}.mos .more.mob{display:none}
+.mos .mall{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.95);color:#111;font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:10px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+@media(max-width:600px){.mos,.mos.n3,.mos.n4,.mos.n5{grid-template-columns:1fr 1fr;grid-template-rows:220px 110px}.mos .mt:first-child{grid-column:1/3;grid-row:auto}.mos .mt:nth-child(n+4){display:none}.mos.n4 .mt:nth-child(4){grid-column:auto}.mos .more.mob{display:grid}.mos .mall{display:none}}
+#lb{position:fixed;inset:0;z-index:1000}@media(max-width:600px){.bchips{grid-template-columns:1fr 1fr;gap:8px}.bchip{padding:8px 10px;min-height:0}.bchip span:last-child{font-size:12px}}.lbw{position:absolute;inset:0;background:#0b0b0b;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.lbt{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px}.lbx{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:20px}.lbx:hover{background:rgba(255,255,255,.12)}
+.lbw>img{grid-row:2;justify-self:center;align-self:center;max-width:min(92vw,1400px);max-height:calc(100vh - 170px);object-fit:contain;border-radius:6px;user-select:none}
+.lbp,.lbn{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.16);font-size:32px;line-height:1;z-index:2}.lbp{left:14px}.lbn{right:14px}.lbp:hover,.lbn:hover{background:rgba(255,255,255,.3)}
+.lbs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 16px;justify-content:safe center;scrollbar-width:none}.lbs button{all:unset;cursor:pointer;flex:none;width:64px;height:46px;border-radius:6px;overflow:hidden;opacity:.5;outline:2px solid transparent}.lbs button.on{opacity:1;outline-color:#fff}.lbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.lbp,.lbn{width:40px;height:40px;font-size:26px;background:rgba(0,0,0,.45)}.lbp{left:6px}.lbn{right:6px}}
+.unitno{display:inline-block;font:600 11px/1.6 ui-monospace,monospace;padding:0 6px;border-radius:6px;background:rgba(244,123,32,.14);color:#B4530A;margin-right:2px}footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}</style>
 <footer><div class="wrap">Prototype in test mode · all prices are sample figures, editable in Admin · no real payments or emails are sent.</div></footer>
 
 <script>
@@ -436,6 +453,8 @@ const TX=[
 ['Language','语言','Bahasa','言語','언어','ภาษา','Ngôn ngữ']
 ];
 const PX=[
+[/^Show all (\d+) photos$/,'查看全部 $1 张照片','Lihat semua $1 foto','写真 $1 枚をすべて表示','사진 $1장 모두 보기','ดูรูปทั้งหมด $1 รูป','Xem tất cả $1 ảnh'],
+[/^\+(\d+) extra mattress available$/,'可加 $1 张床垫','Boleh tambah $1 tilam','追加マットレス $1 枚まで可','추가 매트리스 $1개 가능','เสริมที่นอนได้ $1 ชุด','Có thể thêm $1 nệm phụ'],
 [/^(\d+) nights?$/,'$1 晚','$1 malam','$1泊','$1박','$1 คืน','$1 đêm'],
 [/^(\d+) rooms?$/,'$1 间','$1 bilik','$1室','객실 $1개','$1 ห้อง','$1 phòng'],
 [/^(\d+) guests?$/,'$1 位客人','$1 tetamu','$1名','$1명','$1 คน','$1 khách'],
@@ -524,6 +543,8 @@ const DEF={
   {id:'ukiyo',region:'Klang Valley',ptype:'hotel',name:'Ukiyo Hotel',city:'Petaling Jaya',hue:'#dfe4f3',acc:'#2b4fb3',fee:5,feeLabel:'Selangor sustainability fee',pets:false,near:'Petaling Jaya',address:'Ukiyo Hotel, 17/47 Jalan Harapan, Seksyen 17, 46400 Petaling Jaya, Selangor',waze:'',map:'',facilities:['Fast check-in, no deposit'],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
   {id:'h103',region:'Klang Valley',ptype:'hotel',name:'103 Hotel',city:'Kuala Lumpur · Cheras',hue:'#efe0dc',acc:'#9b2c2c',fee:0,feeLabel:'',pets:false,near:'Malls, public transport, hospitals and universities nearby',address:'103 Hotel, Lot 1.03, Level 1, Tower 2, Menara PGRM, 6 Jalan Pudu Ulu, 56100 Kuala Lumpur',waze:'',map:'',facilities:['Pool (access card required)','Gym'],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
   {id:'baron',region:'Klang Valley',ptype:'condo',name:'Baron Residence @ Lake City',city:'Kuala Lumpur North',hue:'#e6e1d5',acc:'#6b5a2e',fee:0,feeLabel:'',pets:false,near:'Lake City, KL North',address:'Baron Residence @ Lake City, Jalan Sibu, Kepong, 68100 Kuala Lumpur',waze:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'r121',region:'Klang Valley',ptype:'condo',name:'121 Residences',city:'Petaling Jaya · Kayu Ara',hue:'#e9e2d6',acc:'#7a5b2e',fee:0,feeLabel:'',pets:false,near:'Kayu Ara, Petaling Jaya',address:'121 Residences, Jalan Teratai, Jalan PJU 6A/3A, Kayu Ara, 47400 Petaling Jaya, Selangor',waze:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
+  {id:'drapport',region:'Klang Valley',ptype:'condo',name:'D’Rapport Residences',city:'Kuala Lumpur · Ampang Hilir',hue:'#dfe6ea',acc:'#2f5d73',fee:0,feeLabel:'',pets:false,near:'Ampang Hilir (Embassy Row), Kuala Lumpur',address:'D\'Rapport Residences, Jalan Nipah, Ampang Hilir, 55000 Kuala Lumpur',waze:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']},
   {id:'dinara',region:'Negeri Sembilan',ptype:'resort',name:'D’INaRA Jelebu',city:'Negeri Sembilan',hue:'#dde9d6',acc:'#3f6b2a',fee:0,feeLabel:'',pets:false,near:'Kuala Klawang, Jelebu',address:'D\'INaRA, Lot 1830, Batu 19 1/2, Kampung Gedang Ulu Klawang, 71600 Kuala Klawang, Negeri Sembilan',waze:'',map:'',facilities:[],parking:'',checkin:'3:00 PM',checkout:'12:00 PM',rules:['No smoking','No parties or events','Quiet hours 10 PM – 8 AM']}
  ],
  rooms:[],
@@ -555,13 +576,15 @@ const DEF={
  add('h103','Hotel suite','500 sq ft','1 king bed · living & dining area',2,1,0,false,'flexible',10,L(['Premier King'],210));
  add('h103','Hotel suite','500 sq ft','2 single beds · living & dining area',2,1,0,false,'flexible',4,L(['Deluxe Twin'],210));
  add('baron','2–4-pax suite','62 m²','2 bedrooms',4,2,60,true,'moderate',1,L(['The Oakline Suite'],200));
+ add('r121','2–4-pax suite','','Ask for details',4,1,60,false,'moderate',1,L(['Brown Dream Lodge'],200));
+ add('drapport','2–4-pax suite','','Ask for details',4,1,80,false,'moderate',1,L(['Shidai Tennō Sky Suite'],300));
  add('dinara','Nature stay','—','Ask for details',2,1,80,false,'firm',1,L(['Bunker A','Bunker B'],250));
  add('dinara','Nature stay','—','Ask for details',4,1,80,false,'firm',1,L(['Glasshouse','Traditional House'],350));
- const AM={hub:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],una:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],baron:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Essentials'],ukiyo:['Wi-Fi','Air-conditioning','TV','Hair dryer','Essentials'],h103:['Wi-Fi','Air-conditioning','Kitchenette: microwave & sink (no cooking)','Minibar','TV'],dinara:['Essentials']};
+ const AM={r121:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Essentials'],drapport:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Essentials'],hub:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],una:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Iron','Hair dryer','Essentials'],baron:['Fibre Wi-Fi','Air-conditioning','Kitchen','Washer','TV','Essentials'],ukiyo:['Wi-Fi','Air-conditioning','TV','Hair dryer','Essentials'],h103:['Wi-Fi','Air-conditioning','Kitchenette: microwave & sink (no cooking)','Minibar','TV'],dinara:['Essentials']};
  for(const r of DEF.rooms){const hotel=/hotel/i.test(r.type),st=/studio|dual-key/i.test(r.type+r.name);
   r.bedrooms=r.b==='dinara'?'':hotel?'Hotel room':st?'Studio':String(r.max<=2?1:r.max<=4?2:3);
   r.baths=r.b==='dinara'?'':String(hotel||st||r.max<=2?1:2);
-  r.amen=AM[r.b].slice();r.about=`${r.type[0].toUpperCase()+r.type.slice(1)} with ${r.beds.toLowerCase()}, sleeps ${r.max}.`;
+  r.amen=(AM[r.b]||[]).slice();r.about=`${r.type[0].toUpperCase()+r.type.slice(1)} with ${r.beds.toLowerCase()}, sleeps ${r.max}.`;
   r.great=r.max>=4?['Families','Friends travelling together','Long stays']:['Couples','Business travellers','Solo travellers']}
 }
 const KEY='mtd-booking-v5';
@@ -764,14 +787,69 @@ const CAT={
  facilities:[['Building facilities',['Pool','Pool (access card required)','Gym','Free parking on premises','Paid parking','Lift','24-hour security','Playground','BBQ area','Sky lounge','Convenience store','Fast check-in, no deposit']]],
  rules:[['House rules',['No smoking','No parties or events','Quiet hours 10 PM – 8 AM','No shoes inside','No durian','No cooking','ID required at check-in']]]
 };
+const ICP={wifi:'<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2"/>',
+snow:'<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h2M20 10h2M9 6c0-1.5 1-2 1-3M13 6c0-1.5 1-2 1-3"/>',
+washer:'<rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7.5 6h.01M10.5 6h.01"/>',
+tv:'<rect x="2.5" y="5" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 17.5V21"/>',
+iron:'<path d="M3 17h17v-4a5 5 0 0 0-5-5H9M3 17l2-7h10M7 13h.01"/>',
+wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/>',
+box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>',
+towel:'<path d="M6 3h12v13H6zM6 16v5h12v-5M9 7h6"/>',
+bath:'<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V5a2 2 0 0 1 4 0M7 20l-1 2M17 20l1 2"/>',
+drop:'<path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/>',
+fridge:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 10h14M8 6v1.5M8 13v2"/>',
+micro:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5.5" y="8" width="10" height="8" rx="1"/><path d="M18.5 9v.01M18.5 12v.01"/>',
+cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+fork:'<path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 2-2.5 5-2 9h2v11"/>',
+table:'<path d="M3 9h18M5 9v11M19 9v11M8 9V6h8v3"/>',
+sofa:'<path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M3 12a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 17v2M19 17v2"/>',
+play:'<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/>',
+grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.8"/>',
+shield:'<path d="M12 2.5 4 5.5v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10v-6z"/><path d="m9 12 2 2 4-4"/>',
+flame:'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4-9.5-1.5 2-2 3.5-2 5-1.5-1-2.5-3-2.5-5C7 8 5 11.5 5 15a7 7 0 0 0 7 7z"/>',
+plus:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M12 9v7M8.5 12.5h7M9 5V3h6v2"/>',
+key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.5 11.5 9-9M17 6l3 3M14.5 8.5l2 2"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+city:'<path d="M3 21h18M5 21V8l5-3v16M10 21V10h9v11M13 13h3M13 16h3M7 10v.01M7 13v.01M7 16v.01"/>',
+baby:'<path d="M4 10h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM4 10V6M20 10V6M8 19l-1 3M16 19l1 3"/>',
+pool:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>',
+gym:'<path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/>',
+car:'<path d="M5 17h14v-5l-2-5H7l-2 5zM5 12h14M5 17v2.5M19 17v2.5M8 14.5h.01M16 14.5h.01"/>',
+lift:'<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/>',
+tree:'<path d="M12 22v-6M7 16h10L12 3z"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+bag:'<path d="M5 7h14l-1 14H6zM9 7V5a3 3 0 0 1 6 0v2"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ruler:'<path d="M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2"/>',
+bed:'<path d="M3 18V6M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-3 0-5.5 3.5-5.5 6 0 1.5 1.5 2 3 1.5s3.5-.5 5 0 3 0 3-1.5c0-2.5-2.5-6-5.5-6z"/>',
+dot:'<circle cx="12" cy="12" r="3"/>'};
+const ICR=[[/wi-?fi|internet/i,'wifi'],[/air-?con/i,'snow'],[/kitchenette|microwave/i,'micro'],[/hair dryer/i,'wind'],[/kitchen|cook|induction/i,'pot'],[/washer|washing/i,'washer'],[/dryer|drying/i,'wind'],[/smart tv|^tv\b/i,'tv'],[/netflix|stream/i,'play'],[/iron/i,'iron'],[/towel/i,'towel'],[/toiletr|shampoo|body wash/i,'drop'],[/bathtub|bath\b/i,'bath'],[/heater/i,'drop'],[/fridge|minibar/i,'fridge'],[/kettle|water dispenser/i,'cup'],[/dishes|cutlery|cooking basics/i,'fork'],[/dining|table|workspace/i,'table'],[/sofa/i,'sofa'],[/smoke|fire ext/i,'flame'],[/first aid/i,'plus'],[/keyless|key/i,'key'],[/balcony/i,'sun'],[/view/i,'city'],[/baby|cot/i,'baby'],[/pool|swim/i,'pool'],[/gym|fitness/i,'gym'],[/parking|car park/i,'car'],[/lift|elevator/i,'lift'],[/security|guard/i,'shield'],[/playground|garden|park/i,'tree'],[/bbq|barbecue/i,'flame'],[/lounge|sky/i,'star'],[/store|shop|mart/i,'bag'],[/fast check|check-in/i,'bolt'],[/wardrobe|essential/i,'box'],[/pet/i,'paw']];
+const ic=(k,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICP[k]||ICP.dot}</svg>`;
+const icFor=t=>{for(const [re,k] of ICR)if(re.test(t))return k;return 'dot'};
+const icList=(t,arr)=>arr&&arr.length?`<h4>${t}</h4><ul class="icl">${[...new Set(arr)].map(x=>`<li>${ic(icFor(x))}<span>${esc(x)}</span></li>`).join('')}</ul>`:'';
 const catAll=k=>CAT[k].flatMap(g=>g[1]);
 const phSrc=p=>LOCALPH[p]||(/^(https?:|\/|data:|blob:)/.test(p)?p:'photos/'+encodeURI(p));
 const mapsUrl=B=>B.map||(B.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(B.address):'');
 const wazeUrl=B=>B.waze||(B.address?'https://waze.com/ul?q='+encodeURIComponent(B.address)+'&navigate=yes':'');
 const navBtns=B=>(mapsUrl(B)||wazeUrl(B))?`<div class="nav2">${mapsUrl(B)?`<a class="btn alt" href="${esc(mapsUrl(B))}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Google Maps</a>`:''}${wazeUrl(B)?`<a class="btn alt" href="${esc(wazeUrl(B))}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c-1-6 3-11 9-11 5 0 8 4 8 8 0 3-2 5-4 6M7 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="19" r="1.6" fill="currentColor"/><circle cx="16" cy="19" r="1.6" fill="currentColor"/><circle cx="11" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>Waze</a>`:''}</div>`:'';
 const sizeTxt=r=>r.sizeM2?`${Math.round(r.sizeM2)} m² · ${Math.round(r.sizeM2*10.7639).toLocaleString('en')} sq ft`:'—';
-const cover=r=>{const ph=(r.photos&&r.photos.length?r.photos:(bld(r.b)?.photos||[]));return ph.length?`<img class="cov" src="${esc(phSrc(ph[0]))}" alt="${esc(r.name)}" loading="lazy" data-fb="1" data-room="${esc(r.id)}">`:pic(r)};
-const galArr=(arr,alt,rid)=>`<div class="gal">${arr.map((p,k)=>`<div><img src="${esc(phSrc(p))}" alt="${esc(alt)} photo ${k+1}" loading="lazy" data-fb="1" ${rid?`data-room="${esc(rid)}"`:''}><span>${k+1} / ${arr.length}</span></div>`).join('')}</div>`;
+const cover=r=>{const ph=(r.photos&&r.photos.length?r.photos:(bld(r.b)?.photos||[]));return ph.length?`<div class="covw"><img class="cov" src="${esc(phSrc(ph[0]))}" alt="${esc(r.name)}" loading="lazy" data-fb="1" data-room="${esc(r.id)}">${ph.length>1?`<span class="pcount">${ic('camera')}${ph.length}</span>`:''}</div>`:pic(r)};
+const GAL={};let GALN=0;
+const galArr=(arr,alt,rid)=>{if(!arr||!arr.length)return'';const g='g'+(++GALN);GAL[g]={arr:arr.map(phSrc),alt};const n=arr.length,sh=arr.slice(0,5);
+ return `<div class="mos n${Math.min(n,5)}">${sh.map((p,k)=>`<button type="button" class="mt" data-act="lbOpen" data-g="${g}" data-k="${k}" aria-label="${esc(alt)}: photo ${k+1} of ${n}"><img src="${esc(phSrc(p))}" alt="" loading="lazy" data-fb="1" ${rid?`data-room="${esc(rid)}"`:''}>${k===sh.length-1&&n>sh.length?`<span class="more">+${n-sh.length}</span>`:''}${k===2&&n>3?`<span class="more mob">+${n-3}</span>`:''}</button>`).join('')}${n>1?`<button type="button" class="mall" data-act="lbOpen" data-g="${g}" data-k="0">${ic('grid')}<span>Show all ${n} photos</span></button>`:''}</div>`};
+function openLB(g,k){const G=GAL[g];if(!G)return;let i=k||0,box=document.getElementById('lb');if(!box){box=document.createElement('div');box.id='lb';document.body.appendChild(box)}
+ const draw=()=>{box.innerHTML=`<div class="lbw" role="dialog" aria-modal="true" aria-label="${esc(G.alt)} photos"><div class="lbt"><span>${i+1} / ${G.arr.length}</span><button type="button" class="lbx" aria-label="Close">✕</button></div>${G.arr.length>1?`<button type="button" class="lbp" aria-label="Previous photo">‹</button>`:''}<img src="${esc(G.arr[i])}" alt="${esc(G.alt)} photo ${i+1}">${G.arr.length>1?`<button type="button" class="lbn" aria-label="Next photo">›</button>`:''}<div class="lbs">${G.arr.map((p,j)=>`<button type="button" data-j="${j}" class="${j===i?'on':''}" aria-label="Photo ${j+1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;try{box.querySelector('.lbs .on').scrollIntoView({block:'nearest',inline:'center'})}catch(e){}};
+ const close=()=>{box.remove();document.removeEventListener('keydown',kh,true);document.body.style.overflow=''};
+ const go=d=>{i=(i+d+G.arr.length)%G.arr.length;draw()};
+ const kh=e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}else if(e.key==='Escape'){close();e.stopImmediatePropagation();e.preventDefault()}};
+ box.onclick=e=>{e.stopPropagation();const t=e.target;if(t.closest('.lbx'))return close();if(t.closest('.lbp'))return go(-1);if(t.closest('.lbn'))return go(1);const j=t.closest('[data-j]');if(j){i=+j.dataset.j;return draw()}if(t.classList.contains('lbw')||t.classList.contains('lbt'))close()};
+ let sx=null;box.ontouchstart=e=>{sx=e.touches[0].clientX};box.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40)go(dx<0?1:-1)};
+ document.addEventListener('keydown',kh,true);document.body.style.overflow='hidden';draw()}
+
 const gallery=r=>r.photos&&r.photos.length?galArr(r.photos,r.name,r.id):(bld(r.b)?.photos||[]).length?galArr(bld(r.b).photos,bld(r.b).name,r.id):pic(r);
 function pic(r){
  const B=bld(r.b)||{hue:'#ddd',acc:'#555'};r={...r,hue:B.hue,acc:B.acc};
@@ -801,7 +879,7 @@ function detHTML(r){
  <div class="facts">${fact('Room type',r.type)}${fact('Size',sizeTxt(r))}${fact('Bedrooms',r.bedrooms)}${fact('Bathrooms',r.baths)}${fact('Beds',r.beds)}${fact('Sleeps',r.max+(r.matMax?` (+${r.matMax} with extra mattress)`:''))}${fact('Check-in',B.checkin)}${fact('Checkout',B.checkout)}</div>
  ${r.great&&r.great.length?`<h4>Great for</h4><div class="chips">${r.great.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}
  <h4>About this home</h4><p>${esc(r.about)}</p>
- ${list('In the room',r.amen)}${list('Building facilities',B.facilities)}${r.photos&&r.photos.length&&(B.photos||[]).length?`<div style="margin-top:10px">${galArr(B.photos,B.name,'')}</div>`:''}${B.parking?`<h4>Parking</h4><p>${esc(B.parking)}</p>`:''}
+ ${icList('In the room',r.amen)}${icList('Building facilities',B.facilities)}${r.photos&&r.photos.length&&(B.photos||[]).length?`<div style="margin-top:10px">${galArr(B.photos,B.name,'')}</div>`:''}${B.parking?`<h4>Parking</h4><p>${esc(B.parking)}</p>`:''}
  <h4>House rules</h4><ul>${(B.rules||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>${pets?`Pets allowed · ${rm(S.cfg.fees.pet)} per pet per stay, max ${S.cfg.fees.petMax}`:'No pets'}</li></ul>
  <h4>Location</h4><p>${B.address?`<b>${esc(B.address)}</b><br>`:''}<span class="mut sm">${esc(B.city)}${B.near?` · ${esc(B.near)}`:''}</span>${B.address&&B.ptype!=='hotel'?'<br><span class="mut sm">Unit number is shared after booking.</span>':''}</p>${navBtns(B)}
  <h4>Price & policy</h4><p>${rm(r.price)} per night${r.clean?` · cleaning fee ${rm(r.clean)} per stay`:''}${B.fee?` · ${esc(B.feeLabel)} ${rm(B.fee)} per room per night`:''}<br><span class="mut sm">${POL[r.policy].name} cancellation: ${POL[r.policy].text}</span></p></div>
@@ -827,7 +905,7 @@ function vBook(){
   <div class="row" style="margin:22px 0 14px"><h2 style="margin:0">${esc(bd.name)} · ${n} night${n>1?'s':''}</h2><label class="opt" style="min-height:44px"><input type="checkbox" data-act2="free" ${Q.onlyFree?'checked':''}>Only show available</label></div>
   ${bd.fee?`<p class="pol">${esc(bd.feeLabel)}: ${rm(bd.fee)} per room per night, charged separately.</p>`:''}
   <div class="rooms">${list.map(({r,a})=>{const q=Q.cart[r.id]||0,est=r.price*n+r.clean;
-   return `<article class="room"><div data-act="det" data-id="${r.id}" style="cursor:pointer">${cover(r)}</div><div class="b"><h3 style="margin:0">${esc(r.name)}</h3><div class="mut sm">${esc(r.type)} · ${esc(sizeTxt(r))} · ${esc(r.beds)} · up to ${r.max} guests${r.matMax?` (+${r.matMax} with extra mattress)`:''}</div>
+   return `<article class="room"><div data-act="det" data-id="${r.id}" style="cursor:pointer">${cover(r)}</div><div class="b"><div class="eyb">${esc(r.type)}</div><h3 style="margin:0">${esc(r.name)}</h3><div class="rmeta"><span>${ic('user')}<span>up to ${r.max} guests</span></span>${sizeTxt(r)&&sizeTxt(r)!=='—'?`<span>${ic('ruler')}<span>${esc(sizeTxt(r))}</span></span>`:''}${r.beds?`<span>${ic('bed')}<span>${esc(r.beds)}</span></span>`:''}</div>${r.matMax?`<div class="mut sm">+${r.matMax} extra mattress available</div>`:''}
    <div class="chips"><span class="chip ${rPets(r)?'':'no'}">${rPets(r)?'Pets allowed':'No pets'}</span><span class="chip">${r.bedrooms?esc(r.bedrooms==='Studio'||r.bedrooms==='Hotel room'?r.bedrooms:r.bedrooms+' bedroom'+(r.bedrooms>1?'s':'')):'Details to confirm'}</span><span class="chip">${POL[r.policy].name} cancellation</span></div><button class="lnk" data-act="det" data-id="${r.id}" style="justify-self:start;padding:0">View details →</button>
    <div class="p"><div><div class="price">${rm(r.price)}<span class="mut sm" style="font-weight:400"> / night</span></div><div class="mut sm">${rm(est)} for ${n} night${n>1?'s':''}${r.clean?' + cleaning':''}, before tax</div>
    <div class="sm ${a>0?'okc':'err'}">${a>0?(r.units>1?`${a} room${a>1?'s':''} left`:'Available'):'Sold out for these dates'}</div></div>
@@ -996,7 +1074,7 @@ function validate2(){
  for(const d of S.cfg.deco){const x=Q.deco[d.id];if(x&&x.on){if(!x.date||!x.time)return`Please set when the ${d.name} decoration should be ready.`;if((pdt(x.date+'T'+x.time)-new Date())/36e5<lead)return`Decoration must be booked at least ${lead} hours ahead.`}}
  return'';
 }
-const ACT={
+const ACT={lbOpen:t=>openLB(t.dataset.g,+t.dataset.k||0),
  bld:t=>{if(Q.building!==t.dataset.id){Q.building=t.dataset.id;Q.cart={}}render()},
  rq:t=>{const id=t.dataset.id,a=avail(id,Q.ci,Q.co);Q.cart[id]=Math.max(0,Math.min(a,(Q.cart[id]||0)+Number(t.dataset.d)));if(!Q.cart[id])delete Q.cart[id];render()},
  toX:()=>{const g=Q.adults+Q.children,cp=cap(Q);Q.mat=Math.min(matCap(Q),Math.max(Q.mat,g-cp,0));if(!petsOk(Q))Q.pets=0;Q.detail=null;go(2)},
